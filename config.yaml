@@ -25,3 +25,7 @@ strict_mode: false
 
 # アンケート回答に使う GitHub Models の無料モデル(上から順に試す)。課金設定は不要・しないこと
 llm_models: ["openai/gpt-4o", "openai/gpt-4o-mini"]
+
+# Lucky Dip!(lucky.jp)も収集元にする。新着一覧を何ページ(1ページ50件)見るか
+use_lucky: true
+lucky_pages: 6

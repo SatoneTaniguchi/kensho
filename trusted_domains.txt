@@ -106,3 +106,9 @@ kracie.co.jp
 unicharm.co.jp
 rohto.co.jp
 meito.co.jp
+# --- 追加: Lucky Dip! で見つかった大手のキャンペーン用ドメイン ---
+housefoods.jp
+toshocard.com
+kirin.jp
+gorogura.jp
+k-tounyu.jp

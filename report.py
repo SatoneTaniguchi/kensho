@@ -21,6 +21,16 @@ for st in ["entered", "entered?", "failed", "approved"]:
             if qa:
                 out += [f"<details><summary>アンケート回答: {(r['title'] or '')[:40]}</summary>", ""]
                 out += [f"- **Q** {x['q']}\n  - **A** {x['a']}" for x in qa] + ["", "</details>", ""]
+# 許可リスト外で見送った応募先(信頼できる大手なら trusted_domains.txt に追加すると応募対象になる)
+rows = db.execute("SELECT note, title, entry_url FROM campaigns WHERE note LIKE '許可リスト外%' ORDER BY updated DESC").fetchall()
+if rows:
+    from collections import OrderedDict
+    doms = OrderedDict()
+    for r in rows:
+        d = r["note"].split(":")[-1].strip(); doms.setdefault(d, []).append((r["title"] or "")[:40])
+    out += ["## 🔎 許可リスト外で見送った応募先", "", "信頼できる大手・公式なら、ドメインを trusted_domains.txt に1行追加すると次回から応募対象になります。", "",
+            "| ドメイン | 件数 | 懸賞の例 |", "|---|---|---|"]
+    out += [f"| {d} | {len(t)} | {t[0].replace('|', '/')} |" for d, t in list(doms.items())[:40]] + [""]
 n = db.execute("SELECT status, COUNT(*) FROM campaigns GROUP BY status").fetchall()
 out += ["## 集計", "", " / ".join(f"{s}: {c}" for s, c in n)]
 open("results.md", "w").write("\n".join(out) + "\n")

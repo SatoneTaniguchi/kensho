@@ -1,4 +1,5 @@
-"""koubo.jp のサイトマップから公募ページを辿り、会員登録不要の懸賞を収集する。
+"""収集: koubo.jp(サイトマップ)と Lucky Dip!(lucky.jp 新着一覧)。
+koubo.jp のサイトマップから公募ページを辿り、会員登録不要の懸賞を収集する。
 robots.txt の許可範囲(/contest/<id>)のみ、間隔を空けて取得する。"""
 import re, time, datetime, argparse, yaml, httpx
 from bs4 import BeautifulSoup
@@ -78,6 +79,10 @@ def main():
         db.execute("INSERT OR IGNORE INTO campaigns(id,koubo_url,title,deadline,entry_url,no_signup,status,priority)"
                    " VALUES(:id,:koubo_url,:title,:deadline,:entry_url,:no_signup,:status,:priority)", c)
         db.commit(); n += c["status"] == "new"; print("+" if c["status"] == "new" else "-", c["title"], c["entry_url"])
-    print(f"応募対象の新着(登録不要・許可ドメイン): {n}件")
+    print(f"[koubo] 応募対象の新着(登録不要・許可ドメイン): {n}件")
+    if cfg.get("use_lucky", True):
+        import source_lucky
+        m = source_lucky.collect(cfg, db, host_ok, prio)
+        print(f"[lucky] 応募対象の新着: {m}件")
 
 if __name__ == "__main__": main()
