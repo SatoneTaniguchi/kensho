@@ -12,6 +12,9 @@ SCAN_JS = r"""() => {
     const tr = e.closest('tr'); if (tr && tr.querySelector('th')) return txt(tr.querySelector('th').innerText);
     const dl = e.closest('dl'); if (dl && dl.querySelector('dt')) return txt(dl.querySelector('dt').innerText);
     const fs = e.closest('fieldset'); if (fs && fs.querySelector('legend')) return txt(fs.querySelector('legend').innerText);
+    const al = e.getAttribute('aria-labelledby'); if (al && document.getElementById(al)) return txt(document.getElementById(al).innerText);
+    const prev = e.previousElementSibling || (e.parentElement && e.parentElement.previousElementSibling);
+    if (prev && txt(prev.innerText) && txt(prev.innerText).length < 40) return txt(prev.innerText);
     const r = rowOf(e); return r ? txt(r.innerText).slice(0, 60) : '';
   };
   const out = []; let rid = 0; const rows = new Map();

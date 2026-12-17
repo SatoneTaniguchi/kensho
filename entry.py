@@ -121,16 +121,27 @@ def radio_groups(page):
 def is_form(page):
     return count_inputs(page) >= 3 or (radio_groups(page) >= 1 and find_submit(page) is not None) or count_inputs(page) + radio_groups(page) >= 2
 
+def is_form_any(page, cfg):
+    if is_form(page): return True
+    for f in page.frames[1:]:
+        try:
+            if form_host_ok(f.url, cfg) and (count_inputs(f) >= 2 or radio_groups(f) >= 1): return True
+        except Exception: continue
+    return False
+
 def find_form_page(page, cfg):
     """フォームがないページなら「応募する」等のリンクを1回だけたどる(公式ドメインか応募フォームサービスのみ)。"""
-    if is_form(page): return ""
+    if is_form_any(page, cfg): return ""
+    start = page.url
     for a in page.query_selector_all("a[href], button"):
         try:
-            if not a.is_visible(): continue
+            if not a.get_attribute("href") and not a.is_visible(): continue
             t = (a.inner_text() or "").strip()[:30]
             if not t: t = " ".join(filter(None, [i.get_attribute("alt") for i in a.query_selector_all("img")]))[:30]
             href0 = a.get_attribute("href") or ""
             if not t and re.search(r"(form|entry|apply|oubo|enquete|answer)", href0, re.I): t = "応募"
+            hh = (urlparse(urljoin(page.url, href0)).hostname or "") if href0 else ""
+            if href0 and any(under(hh, d) for d in FORM_PLATFORMS): t = "応募フォーム"
         except Exception: continue
         if not t or not ENTRY_LINK.search(t) or re.search(r"(結果|当選者|発表|規約|終了)", t): continue
         href = a.get_attribute("href")
@@ -140,8 +151,8 @@ def find_form_page(page, cfg):
             goto(page, url, cfg)
         else:
             a.click(); time.sleep(cfg["request_interval_sec"])
-        if is_form(page): return t
-        page.go_back() if href else None
+        if is_form_any(page, cfg): return t
+        if href and page.url != start: goto(page, start, cfg)
     return ""
 
 def form_frame(page, cfg):
