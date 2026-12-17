@@ -39,10 +39,13 @@ def parse(html, url):
     dl = re.search(r"募集期間\s*\n?\s*[^\d]*(\d{4})年(\d+)月(\d+)日", text)
     deadline = f"{dl[1]}-{int(dl[2]):02d}-{int(dl[3]):02d}" if dl else ""
     # 作品募集(漫画・川柳・写真などのコンテスト)は除外し、プレゼント懸賞だけにする
-    present_tag = any(re.search(r"/category/present/(?!all)", a["href"]) for a in s.find_all("a", href=True))
-    contest_tag = any(re.search(r"/category/(?!present)[a-z-]+/(?!all)", a["href"]) for a in s.find_all("a", href=True))
-    contest_word = re.search(r"(コンテスト|作品|原稿|川柳|俳句|短歌|フォトコン|投稿|大賞|新人賞|コンペ|審査)", title)
-    is_present = present_tag or (not contest_tag and not contest_word and re.search(r"(抽選で|名様|プレゼント|当たる)", text))
+    # サイドバーの一覧にもカテゴリリンクがあるため、タイトルと本文の語で判定する
+    contest_word = re.search(r"(コンテスト|コンクール|作品|原稿|川柳|俳句|短歌|フォトコン|投稿|大賞|新人賞|コンペ|審査|"
+                             r"名称|ネーミング|愛称|エッセイ|作文|小説|論文|標語|スローガン|デザイン|イラスト|写真|"
+                             r"賞$|賞[\s　(（]|募集)", title)
+    contest_body = re.search(r"((作品|原稿)(を|の)?(応募|募集|規定|提出)|審査員|選考方法|応募規定|作品規定)", text)
+    present_word = re.search(r"(抽選で|名様|プレゼント|当たる|当選)", title + text)
+    is_present = bool(present_word) and not contest_word and not contest_body
     if not is_present: return dict(id=url.rsplit("/", 1)[1], koubo_url=url, title=title, entry_url="", deadline="", no_signup=0, contest=True)
     pr = prio(title + text)
     return dict(priority=pr, id=url.rsplit("/", 1)[1], koubo_url=url, title=title, entry_url=src,
@@ -63,6 +66,8 @@ def main():
         if c and c.get("contest"):
             db.execute("INSERT OR IGNORE INTO campaigns(id,koubo_url,title,status,note) VALUES(?,?,?,'skipped','作品募集(コンテスト)のため対象外')", (cid, u, c["title"]))
             db.commit(); print("- [作品募集のため除外]", c["title"]); continue
+        if c and re.search(r"\.(pdf|docx?|xlsx?|zip)(\?|#|$)", c.get("entry_url", ""), re.I):
+            c = None  # 応募先が書類ファイル(郵送・作品応募用)
         if not c or not c["entry_url"] or c["deadline"] < today:
             # 締切済み・応募先不明も記録して、次回は取りに行かない
             db.execute("INSERT OR IGNORE INTO campaigns(id,koubo_url,status,note) VALUES(?,?,'expired','締切済み/応募先不明')", (cid, u))
