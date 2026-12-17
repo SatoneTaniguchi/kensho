@@ -84,5 +84,8 @@ def main():
         import source_lucky
         m = source_lucky.collect(cfg, db, host_ok, prio)
         print(f"[lucky] 応募対象の新着: {m}件")
+    import source_pages
+    k = source_pages.collect(cfg, db, host_ok, prio)
+    print(f"[pages] 応募対象の新着: {k}件")
 
 if __name__ == "__main__": main()

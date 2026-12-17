@@ -139,6 +139,14 @@ def diag(page):
         return f"[フォーム{len(page.query_selector_all('form'))}個/入力欄{count_inputs(page)}/iframe{len(page.query_selector_all('iframe'))}] {page.url[:80]}"
     except Exception: return ""
 
+def load_already():
+    try: return [l.split() for l in open("already_entered.txt", encoding="utf-8") if l.strip() and not l.startswith("#")]
+    except FileNotFoundError: return []
+
+def already_entered(c, rules):
+    text = " ".join(str(c[k] or "") for k in ("title", "entry_url", "koubo_url")).lower()
+    return any(all(w.lower() in text for w in ws) for ws in rules)
+
 def run(args):
     cfg = yaml.safe_load(open("config.yaml")); prof = yaml.safe_load(open("profile.yaml")); db = connect()
     if not isinstance(prof, dict) or not prof.get("email"):
@@ -160,9 +168,12 @@ def run(args):
     auto = cfg["auto_submit"] and not args.review
     with sync_playwright() as p:
         b = p.chromium.launch(headless=auto)
-        sent = 0
+        sent = 0; already = load_already()
         for c in rows:
             if sent >= limit: break
+            if already_entered(c, already):
+                db.execute("UPDATE campaigns SET status='skipped', note='他のサービス等で応募済み(already_entered.txt)' WHERE id=?", (c["id"],))
+                db.commit(); print("skip(応募済み)", c["title"]); continue
             page = top = b.new_page(user_agent=cfg["user_agent"]); qa = []
             try:
                 ok, why = host_ok(c["entry_url"], cfg)

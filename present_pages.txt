@@ -1,0 +1,5 @@
+# 雑誌・テレビ局・JA・自治体などの「プレゼント一覧ページ」(1行1URL)。
+# ここから個別のプレゼント記事を集めます。robots.txt で禁止されたページは取得しません。
+https://www.biteki.com/present/
+https://baila.hpplus.jp/present/
+https://360life.shinyusha.co.jp/

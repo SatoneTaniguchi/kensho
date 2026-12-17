@@ -112,3 +112,14 @@ toshocard.com
 kirin.jp
 gorogura.jp
 k-tounyu.jp
+# --- 追加: 雑誌・美容・テレビ・地域の公式サイト(.co.jp 以外) ---
+biteki.com
+cancam.jp
+oggi.jp
+hpplus.jp
+i-voce.jp
+lululun.com
+manara.jp
+tokyogrown.jp
+tvk-yokohama.com
+the360.life
