@@ -61,4 +61,4 @@ jobs:
           python3 report.py
           git config user.name "kensho-bot"; git config user.email "kensho-bot@users.noreply.github.com"
           git add results.md
-          git diff --cached --quiet || (git commit -m "応募記録を更新" && git push)
+          git diff --cached --quiet || (git commit -m "応募記録を更新" && (git push || (git pull --rebase -X theirs origin main && git push)))

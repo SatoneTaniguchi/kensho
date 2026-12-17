@@ -56,7 +56,8 @@ def collect(cfg, db, host_ok, prio, log=print):
             status, note = "new", ""
             if re.search(r"(受付は終了|応募は締め切り|応募受付を終了|終了いたしました)", txt): status, note = "expired", "受付終了"
             elif deadline and deadline < time.strftime("%Y-%m-%d"): status, note = "expired", "締切済み"
-            elif not re.search(r"(名様|名に|抽選|プレゼント)", txt): status, note = "skipped", "プレゼント記事ではない"
+            elif not re.search(r"(プレゼント|名様|名に|当たる|応募|クイズ|アンケート)", title) or re.search(r"(記事一覧|一覧|調査|ランキング|物件|運勢)", title):
+                status, note = "skipped", "プレゼント記事ではない"
             db.execute("INSERT OR IGNORE INTO campaigns(id,koubo_url,title,deadline,entry_url,no_signup,status,priority,note)"
                        " VALUES(?,?,?,?,?,1,?,?,?)", (cid, index, title, deadline, u, status, prio(title + txt[:2000]), note))
             db.commit()

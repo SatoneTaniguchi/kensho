@@ -57,8 +57,16 @@ def host_ok(url, cfg):
     if not cfg.get("strict_mode", True) and h.endswith(TRUSTED_SUFFIX): return True, ""
     return False, f"許可リスト外のドメイン: {h}"
 
+# 公式ページからリンクされた応募フォーム専用サービス(主催者ではなくフォームの置き場所)
+FORM_PLATFORMS = ("questant.jp", "form.run", "forms.gle", "docs.google.com", "secure.okbiz.jp", "f.msgs.jp", "form.qooker.jp")
+def form_host_ok(url, cfg):
+    h = (urlparse(url).hostname or "").lower()
+    if urlparse(url).scheme == "https" and any(under(h, d) for d in FORM_PLATFORMS):
+        return (not h.endswith("docs.google.com")) or "/forms/" in url
+    return host_ok(url, cfg)[0]
+
 def check_blockers(page, cfg):
-    ok, why = host_ok(page.url, cfg) if page.url.startswith("http") else (True, "")
+    ok, why = (form_host_ok(page.url, cfg), f"許可外ドメインへ移動: {urlparse(page.url).hostname}") if page.url.startswith("http") else (True, "")
     if not ok: return why
     body0 = re.sub(r"送料(無料|は?(当社|弊社|主催者|当方)(が)?負担|込み)", "", page.inner_text("body"))
     for w in PAY_TERMS:
@@ -103,9 +111,16 @@ def goto(page, url, cfg):
     except Exception: pass
     time.sleep(cfg["request_interval_sec"])
 
+def radio_groups(page):
+    try: return page.evaluate("() => new Set([...document.querySelectorAll('input[type=radio]')].filter(e => e.offsetParent !== null || e.getClientRects().length).map(e => e.name)).size")
+    except Exception: return 0
+
+def is_form(page):
+    return count_inputs(page) >= 3 or (radio_groups(page) >= 1 and find_submit(page) is not None) or count_inputs(page) + radio_groups(page) >= 2
+
 def find_form_page(page, cfg):
-    """フォームがないページなら「応募する」等のリンクを1回だけたどる(許可ドメイン内のみ)。"""
-    if count_inputs(page) >= 3: return ""
+    """フォームがないページなら「応募する」等のリンクを1回だけたどる(公式ドメインか応募フォームサービスのみ)。"""
+    if is_form(page): return ""
     for a in page.query_selector_all("a[href], button"):
         try:
             if not a.is_visible(): continue
@@ -118,11 +133,11 @@ def find_form_page(page, cfg):
         href = a.get_attribute("href")
         if href:
             url = urljoin(page.url, href)
-            if not host_ok(url, cfg)[0]: continue
+            if not form_host_ok(url, cfg): continue
             goto(page, url, cfg)
         else:
             a.click(); time.sleep(cfg["request_interval_sec"])
-        if count_inputs(page) >= 3: return t
+        if is_form(page): return t
         page.go_back() if href else None
     return ""
 
@@ -131,15 +146,21 @@ def form_frame(page, cfg):
     best, bn = page, count_inputs(page)
     for f in page.frames[1:]:
         try:
-            if not host_ok(f.url, cfg)[0]: continue  # https・許可ドメインのみ
-            n = count_inputs(f)
+            if not form_host_ok(f.url, cfg): continue  # https・許可ドメイン/フォームサービスのみ
+            n = count_inputs(f) + radio_groups(f)
             if n > bn: best, bn = f, n
         except Exception: continue
     return best
 
+def entry_links(page):
+    try:
+        return page.evaluate("""() => [...document.querySelectorAll('a[href]')].map(a => [(a.innerText||a.querySelector('img')?.alt||'').trim().slice(0,15), a.href])
+            .filter(([t,h]) => /応募|エントリー|クイズ|アンケート|プレゼント|form|entry|apply|quiz|enquete/i.test(t + ' ' + h)).slice(0,4)""")
+    except Exception: return []
+
 def diag(page):
     try:
-        return f"[フォーム{len(page.query_selector_all('form'))}個/入力欄{count_inputs(page)}/iframe{len(page.query_selector_all('iframe'))}] {page.url[:80]}"
+        return f"[フォーム{len(page.query_selector_all('form'))}個/入力欄{count_inputs(page)}/iframe{len(page.query_selector_all('iframe'))}] {page.url[:70]} 候補リンク:{entry_links(page)}"
     except Exception: return ""
 
 def load_already():
@@ -150,6 +171,52 @@ def already_entered(c, rules):
     text = " ".join(str(c[k] or "") for k in ("title", "entry_url", "koubo_url")).lower()
     return any(all(w.lower() in text for w in ws) for ws in rules)
 
+DONE = re.compile(r"(応募(が|を)?(完了|受け付け)|受け付けました|受付けました|受付完了|送信(が)?完了|送信しました|ご応募ありがとう|ありがとうございました|thank you)", re.I)
+ERR = re.compile(r"(入力してください|選択してください|正しく入力|入力エラー|エラーがあります|入力内容に誤り|不正解|正解ではありません)")
+
+def safe_click(el):
+    try: el.click(timeout=10000)
+    except Exception: el.evaluate("e => e.click()")
+
+def wizard(top, page, c, prof, cfg, auto):
+    """クイズ→個人情報入力→確認→完了 のような複数画面を最大5画面まで進める。"""
+    context = (c["title"] or "") + "\n" + top.inner_text("body")[:4000]
+    filled_total, qa_all = 0, []
+    for step in range(5):
+        page = form_frame(top, cfg) if not is_form(top) else top
+        if why := check_blockers(top, cfg): raise RuntimeError(why)
+        if page is not top and (why := check_blockers(page, cfg)): raise RuntimeError("iframe: " + why)
+        n = fill(page, prof, cfg); filled_total += n
+        qs = survey.collect(page, None)
+        if qs:
+            if not os.environ.get("GITHUB_TOKEN") and any(q["required"] for q in qs):
+                raise RuntimeError("アンケート必須(AI未設定のため見送り)")
+            try: ans = survey.answer(qs, context + "\n" + page.inner_text("body"), c["title"] or "", prof, cfg)
+            except Exception as ex:
+                if any(q["required"] for q in qs): raise
+                ans = {}; print("  (任意のアンケートは空欄で送信)", str(ex)[:80])
+            qa, missing = survey.apply(page, qs, ans); qa_all += qa
+            if missing: raise RuntimeError(f"本人の事実が必要な質問があり見送り: {missing[:2]}")
+        empty = [hint(el)[:25] for el in page.query_selector_all("[required]:not([type=checkbox]):not([type=radio])")
+                 if el.is_visible() and not el.evaluate("e => e.value")]
+        if empty: raise RuntimeError(f"未入力の必須項目あり(自動では埋められない): {empty[:3]}")
+        if step == 0 and n == 0 and not qs: raise RuntimeError(f"入力欄を十分に特定できず見送り(0項目) {diag(top)}")
+        btn = find_submit(page) or (find_submit(top) if page is not top else None)
+        if not btn: raise RuntimeError(f"送信ボタンが見つからない(画面{step + 1}) {top.url[:70]}")
+        if not auto:
+            input(f"[{c['title']}] 内容を確認して送信し、Enterで次へ ▶ "); return "entered", "手動送信", qa_all
+        safe_click(btn)
+        try: top.wait_for_load_state("domcontentloaded", timeout=20000)
+        except Exception: pass
+        time.sleep(3)
+        body = top.inner_text("body") + (" " + page.inner_text("body") if page is not top else "")
+        if DONE.search(body) and filled_total >= 3: return "entered", f"自動送信(完了画面を確認・{step + 1}画面)", qa_all
+        if m := ERR.search(body):
+            raise RuntimeError("送信時のエラー表示: " + re.search(r".{0,30}" + re.escape(m.group(0)) + r".{0,20}", body).group(0))
+        context += "\n" + body[:2000]
+    if filled_total >= 3: return "entered?", f"送信したが完了画面を確認できず {top.url[:80]}", qa_all
+    raise RuntimeError(f"個人情報の入力欄にたどり着けず {diag(top)}")
+
 def run(args):
     cfg = yaml.safe_load(open("config.yaml")); prof = yaml.safe_load(open("profile.yaml")); db = connect()
     if not isinstance(prof, dict) or not prof.get("email"):
@@ -159,7 +226,7 @@ def run(args):
         ok, why = host_ok(r_["entry_url"], cfg)
         if not ok: db.execute("UPDATE campaigns SET status='skipped', note=? WHERE id=?", (why, r_["id"]))
     db.commit()
-    db.execute("UPDATE campaigns SET status='approved', note='再挑戦' WHERE status='failed' AND (note LIKE '入力欄%' OR note LIKE 'Page.goto%' OR note LIKE '%送料%' OR note LIKE '%NoneType%')")
+    db.execute("UPDATE campaigns SET status='approved', note='再挑戦' WHERE status='failed' AND (note LIKE '入力欄%' OR note LIKE 'Page.goto%' OR note LIKE '%送料%' OR note LIKE '%NoneType%' OR note LIKE 'AIの%' OR note LIKE 'ElementHandle%')")
     if cfg.get("auto_approve"): db.execute("UPDATE campaigns SET status='approved' WHERE status='new'"); db.commit()
     done_today = db.execute("SELECT COUNT(*) FROM campaigns WHERE status IN ('entered','entered?') "
                             "AND date(updated, '+9 hours') = date('now', '+9 hours')").fetchone()[0]
@@ -184,48 +251,9 @@ def run(args):
                 goto(page, c["entry_url"], cfg)
                 if why := check_blockers(page, cfg): raise RuntimeError(why)
                 if find_form_page(page, cfg):
-                    if not host_ok(page.url, cfg)[0]: raise RuntimeError("フォームが許可外ドメインに移動")
+                    if not form_host_ok(page.url, cfg): raise RuntimeError("フォームが許可外ドメインに移動")
                     if why := check_blockers(page, cfg): raise RuntimeError(why)
-                page = form_frame(page, cfg) if count_inputs(page) < 3 else page
-                if page is not top:
-                    if why := check_blockers(page, cfg): raise RuntimeError("iframe: " + why)
-                n = fill(page, prof, cfg)
-                qa = []
-                qs = survey.collect(page, None)
-                if qs:
-                    if not os.environ.get("GITHUB_TOKEN") and any(q["required"] for q in qs):
-                        raise RuntimeError("アンケート必須(AI未設定のため見送り)")
-                    try: ans = survey.answer(qs, page.inner_text("body"), c["title"] or "", prof, cfg)
-                    except Exception as ex:
-                        if any(q["required"] for q in qs): raise
-                        ans = {}; print("  (任意のアンケートは空欄で送信)", str(ex)[:80])
-                    qa, missing = survey.apply(page, qs, ans)
-                    if missing: raise RuntimeError(f"本人の事実が必要な質問があり見送り: {missing[:2]}")
-                empty = [hint(el)[:25] for el in page.query_selector_all("[required]:not([type=checkbox]):not([type=radio])")
-                         if el.is_visible() and not el.evaluate("e => e.value")]
-                if empty: raise RuntimeError(f"未入力の必須項目あり(自動では埋められない): {empty[:3]}")
-                if n < 3: raise RuntimeError(f"入力欄を十分に特定できず見送り({n}項目) {diag(page)}")
-                btn = find_submit(page)
-                if auto and btn:
-                    body = ""
-                    for step in range(3):
-                        btn.click()
-                        try: top.wait_for_load_state("domcontentloaded", timeout=20000)
-                        except Exception: pass
-                        time.sleep(3)
-                        body = top.inner_text("body") + (" " + page.inner_text("body") if page is not top else "")
-                        if re.search(r"(完了|ありがとう|受け付けました|受付けました|受付完了|応募を受け付け|送信しました)", body): break
-                        if why := check_blockers(top, cfg): raise RuntimeError("送信途中で停止: " + why)
-                        nxt = find_submit(top) or (find_submit(page) if page is not top else None)
-                        if not nxt: break
-                        btn = nxt
-                    if re.search(r"(完了|ありがとう|受け付けました|受付けました|受付完了|応募を受け付け|送信しました)", body):
-                        status, note = "entered", "自動送信(完了画面を確認)"
-                    elif re.search(r"(入力してください|選択してください|正しく入力|入力エラー|エラーがあります|入力内容に誤り)", body):
-                        raise RuntimeError("送信時に入力エラー: " + re.search(r".{0,30}(入力してください|選択してください|正しく入力|入力エラー|エラーがあります|入力内容に誤り).{0,20}", body).group(0))
-                    else: status, note = "entered?", f"送信したが完了画面を確認できず {top.url[:80]}"
-                else:
-                    input(f"[{c['title']}] 内容を確認して送信し、Enterで次へ ▶ "); status, note = "entered", "手動送信"
+                status, note, qa = wizard(top, page, c, prof, cfg, auto)
             except Exception as e:
                 status, note = "failed", str(e)[:200]
                 if c["note"] == "再挑戦": note = "[再] " + note   # 再挑戦は1回まで

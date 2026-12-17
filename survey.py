@@ -44,7 +44,8 @@ def collect(page, filled_ids):
         except Exception: continue
     return [q for q in qs if q["id"] and q["question"]]
 
-SYSTEM = """あなたは懸賞応募者本人に代わってアンケートに回答します。次のルールを厳守してください。
+SYSTEM = """あなたは懸賞応募者本人に代わってアンケートやクイズに回答します。次のルールを厳守してください。
+0. クイズは campaign_page に書かれた情報から正解を選ぶ。ページから正解が分からない場合は null にする。
 1. 各質問にそのまま答える。質問の意図から外れた内容・宣伝文句の羅列・関係ない話は書かない。
 2. 内容はキャンペーンページに書かれた商品・サービス・企画に即したものにする。
 3. 本人の事実(購入歴、使用年数、家族構成、職業、住んでいる地域の体験など)は「本人メモ」に書かれた範囲だけを使う。メモに無い事実は絶対に作らない。
@@ -55,7 +56,8 @@ SYSTEM = """あなたは懸賞応募者本人に代わってアンケートに�
 
 def _call(model, system, user, token):
     r = httpx.post("https://models.github.ai/inference/chat/completions", timeout=120,
-                   headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"},
+                   headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json",
+                            "Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"},
                    json=dict(model=model, temperature=0.7,
                              messages=[{"role": "system", "content": system}, {"role": "user", "content": user}]))
     r.raise_for_status()
