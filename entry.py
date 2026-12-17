@@ -51,6 +51,9 @@ def host_ok(url, cfg):
     if any(under(h, d) for d in cfg.get("blocked_domains", [])): return False, "ブロック対象ドメイン"
     allowed = load_trusted() + [d.lower() for d in cfg.get("allowed_domains", [])]
     if any(under(h, d) for d in allowed): return True, ""
+    # 都道府県・市区町村(pref.xxx.jp / city.xxx.jp)と JA(農協)の公式サイト
+    if re.match(r"^(www\.)?(pref|city|town|vill)\.[a-z0-9-]+(\.[a-z0-9-]+)?\.jp$", h): return True, ""
+    if re.match(r"^(www\.)?ja-[a-z0-9-]+\.(or\.)?jp$", h): return True, ""
     if not cfg.get("strict_mode", True) and h.endswith(TRUSTED_SUFFIX): return True, ""
     return False, f"許可リスト外のドメイン: {h}"
 

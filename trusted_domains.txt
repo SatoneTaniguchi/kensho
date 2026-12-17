@@ -123,3 +123,9 @@ manara.jp
 tokyogrown.jp
 tvk-yokohama.com
 the360.life
+# --- 追加: チャンスイットで多く見かけた主催者(参考調査 2026-12-18) ---
+marudai.jp
+ecorica.jp
+fmworld.net
+finasee.jp
+pref.ibaraki.jp

@@ -41,7 +41,9 @@ def collect(cfg, db, host_ok, prio, log=print):
             deadline = f"{dl[2]}-{int(dl[3]):02d}-{int(dl[4]):02d}" if dl else ""
             rec = dict(id=cid, koubo_url="https://lucky.jp/" + a["href"].lstrip("./"), title=f"{title} ({sponsor})" if sponsor else title,
                        deadline=deadline, entry_url="", no_signup=1, status="skipped", priority=prio(rt), note="")
-            if SKIP.search(title) or SKIP.search(rt[:400]):
+            chk = re.sub(r"会員登録(は)?不要|ログイン不要", "", rt[:400])
+            if re.search(r"(WEB|ウェブ|フォーム|ネット)", chk): chk = re.sub(r"(はがき|ハガキ|葉書|郵送)", "", chk)
+            if SKIP.search(title) or SKIP.search(chk):
                 rec["note"] = "SNS・会員登録・購入・作品募集などのため対象外"
             else:
                 try:
