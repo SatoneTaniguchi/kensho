@@ -13,12 +13,12 @@ forms = s.find_all("form"); print("forms:", [(f.get("action"), [(i.get("name"), 
 for sel in s.find_all("select"):
     print("select", sel.get("name"), [(o.get("value"), o.get_text(strip=True)) for o in sel.find_all("option")][:20])
 rows = [(urljoin("https://lucky.jp/", a["href"]), a.get_text(" ", strip=True)[:60]) for a in s.find_all("a", href=True)]
-shows = [r for r in rows if "show.php" in r[0]]
-print("show links:", len(shows)); [print("  ", r) for r in shows[:8]]
-print("next/page links:", [r for r in rows if "startpage" in r[0]][:5])
-# 一覧の1件分のHTML断片
-i = h.find("show.php"); print("--- 一覧HTML断片 ---\n", h[max(0, i-1500):i+800])
-# 詳細ページ
-for u, _ in shows[:2]:
-    d = get(u); i = d.find("応募"); 
-    print("--- 詳細HTML断片 ---\n", re.sub(r"\s+", " ", d[d.find("<body"):][:4000]))
+import collections
+from urllib.parse import urlparse
+g = collections.Counter(urlparse(u).netloc + urlparse(u).path for u, t in rows)
+print("リンク先の内訳(上位):"); [print("  ", n, k) for k, n in g.most_common(25)]
+print("--- 例(lucky.jp 以外・テキスト付き) ---"); [print("  ", r) for r in [r for r in rows if "lucky.jp" not in r[0] and r[1]][:15]]
+print("--- 例(lucky.jp 内の cgi/php) ---"); [print("  ", r) for r in [r for r in rows if "lucky.jp" in r[0] and re.search(r"\.(cgi|php)", r[0])][:15]]
+i = h.find("締切"); print("--- 一覧の1件分 ---\n", re.sub(r"\s+", " ", h[max(0, i-2500):i+600]))
+h2 = get("https://lucky.jp/search.cgi?key=&oh=%B1%DD%B9%B0%C4&sh=&on=&st=1")
+s2 = BeautifulSoup(h2, "lxml"); t2 = s2.get_text(" ", strip=True); print("アンケート+st=1 件数表示:", re.findall(r".{0,20}件.{0,20}", t2)[:3])
