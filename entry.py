@@ -67,6 +67,7 @@ def check_blockers(page, cfg):
         if w in body and re.search(w + r".{0,20}(禁止|無効|失格|ご遠慮)|(禁止|無効|失格).{0,20}" + w, body, re.S):
             return f"自動応募を禁止する記載の可能性: {w}"
     if page.query_selector("input[name*='card' i], input[autocomplete*='cc-']"): return "クレジットカード入力欄"
+    if page.query_selector("input[type=file]"): return "ファイル添付(作品提出など)が必要"
     return ""
 
 def fill(page, prof, cfg):
@@ -122,6 +123,17 @@ def find_form_page(page, cfg):
         page.go_back() if href else None
     return ""
 
+def form_frame(page, cfg):
+    """入力欄が最も多いフレーム(本体または許可ドメインの iframe)を返す。"""
+    best, bn = page, count_inputs(page)
+    for f in page.frames[1:]:
+        try:
+            if not host_ok(f.url, cfg)[0]: continue  # https・許可ドメインのみ
+            n = count_inputs(f)
+            if n > bn: best, bn = f, n
+        except Exception: continue
+    return best
+
 def diag(page):
     try:
         return f"[フォーム{len(page.query_selector_all('form'))}個/入力欄{count_inputs(page)}/iframe{len(page.query_selector_all('iframe'))}] {page.url[:80]}"
@@ -144,7 +156,7 @@ def run(args):
     with sync_playwright() as p:
         b = p.chromium.launch(headless=auto)
         for c in rows:
-            page = b.new_page(user_agent=cfg["user_agent"]); qa = []
+            page = top = b.new_page(user_agent=cfg["user_agent"]); qa = []
             try:
                 ok, why = host_ok(c["entry_url"], cfg)
                 if not ok: raise RuntimeError(why)
@@ -153,6 +165,9 @@ def run(args):
                 if find_form_page(page, cfg):
                     if not host_ok(page.url, cfg)[0]: raise RuntimeError("フォームが許可外ドメインに移動")
                     if why := check_blockers(page, cfg): raise RuntimeError(why)
+                page = form_frame(page, cfg) if count_inputs(page) < 3 else page
+                if page is not top:
+                    if why := check_blockers(page, cfg): raise RuntimeError("iframe: " + why)
                 n = fill(page, prof, cfg)
                 qa = []
                 qs = survey.collect(page, None)
@@ -183,7 +198,7 @@ def run(args):
                 if c["note"] == "再挑戦": note = "[再] " + note   # 再挑戦は1回まで
             db.execute("UPDATE campaigns SET status=?, note=?, answers=?, updated=CURRENT_TIMESTAMP WHERE id=?",
                        (status, note, json.dumps(locals().get("qa") or [], ensure_ascii=False), c["id"]))
-            db.commit(); print(status, c["title"], note); page.close()
+            db.commit(); print(status, c["title"], note); top.close()
         b.close()
 
 def main():

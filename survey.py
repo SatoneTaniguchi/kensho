@@ -59,7 +59,8 @@ def _call(model, system, user, token):
                    json=dict(model=model, temperature=0.7,
                              messages=[{"role": "system", "content": system}, {"role": "user", "content": user}]))
     r.raise_for_status()
-    return r.json()["choices"][0]["message"]["content"]
+    try: return r.json()["choices"][0]["message"]["content"]
+    except Exception: raise RuntimeError(f"AIの応答が不正(HTTP {r.status_code}): {r.text[:120]!r}")
 
 def answer(qs, page_text, title, prof, cfg):
     """GitHub Models(無料枠)で回答。Actions の GITHUB_TOKEN を使うので追加の登録・課金は不要。
@@ -79,8 +80,9 @@ def answer(qs, page_text, title, prof, cfg):
             raise
     else:
         raise RuntimeError(f"アンケート回答AIの無料枠が上限か利用不可: {last}")
-    m = re.search(r"\{.*\}", text, re.S)
-    data = json.loads(m.group(0)) if m else {"answers": []}
+    m = re.search(r"\{.*\}", text or "", re.S)
+    try: data = json.loads(m.group(0)) if m else {"answers": []}
+    except json.JSONDecodeError: raise RuntimeError(f"AIの回答を読み取れず: {(text or '')[:80]!r}")
     return {a["id"]: a.get("value") for a in data.get("answers", []) if a.get("id")}
 
 def apply(page, qs, ans):
