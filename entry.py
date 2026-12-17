@@ -24,6 +24,8 @@ RULES = [
     ("age", r"(age|年齢)"),
     ("x_account", r"(twitter|x.?アカウント|Xアカウント|ツイッター|SNS.*(ID|アカウント))"),
 ]
+CAPTCHA_SELECTORS = ["iframe[src*='recaptcha']", "iframe[src*='hcaptcha']", ".g-recaptcha", ".h-captcha", "[class*='captcha' i]"]
+class CaptchaNeeded(RuntimeError): pass
 BLOCK_SELECTORS = ["iframe[src*='recaptcha']", "iframe[src*='hcaptcha']", ".g-recaptcha",
                    ".h-captcha", "[class*='captcha' i]", "input[type=password]"]
 
@@ -71,8 +73,9 @@ def check_blockers(page, cfg):
     body0 = re.sub(r"送料(無料|は?(当社|弊社|主催者|当方)(が)?負担|込み)", "", page.inner_text("body"))
     for w in PAY_TERMS:
         if w in body0: return f"購入・決済・費用の可能性: {w}"
-    for sel in BLOCK_SELECTORS:
-        if page.query_selector(sel): return f"CAPTCHA/ログイン検知: {sel}"
+    if page.query_selector("input[type=password]"): return "ログインが必要(パスワード欄あり)"
+    for sel in CAPTCHA_SELECTORS:
+        if page.query_selector(sel): raise CaptchaNeeded("reCAPTCHAなどの確認あり: 手動で仕上げ")
     body = page.inner_text("body")
     for w in (cfg["forbidden_terms"] if cfg.get("respect_bot_ban", True) else []):
         if w in body and re.search(w + r".{0,20}(禁止|無効|失格|ご遠慮)|(禁止|無効|失格).{0,20}" + w, body, re.S):
@@ -227,6 +230,13 @@ def run(args):
         if not ok: db.execute("UPDATE campaigns SET status='skipped', note=? WHERE id=?", (why, r_["id"]))
     db.commit()
     db.execute("UPDATE campaigns SET status='approved', note='再挑戦' WHERE status='failed' AND (note LIKE '入力欄%' OR note LIKE 'Page.goto%' OR note LIKE '%送料%' OR note LIKE '%NoneType%' OR note LIKE 'AIの%' OR note LIKE 'ElementHandle%')")
+    # 以前の記録で CAPTCHA により失敗扱いだったものは「手動で仕上げ」に移す
+    db.execute("UPDATE campaigns SET status='captcha', note='reCAPTCHAなどの確認あり: 手動で仕上げ' WHERE status='failed' AND note LIKE '%captcha%'")
+    # 手動で送信済み(manual_done.txt にURLを書いたもの)は応募済みにする
+    try:
+        for u in [l.strip() for l in open("manual_done.txt", encoding="utf-8") if l.strip() and not l.startswith("#")]:
+            db.execute("UPDATE campaigns SET status='entered', note='手動で送信(CAPTCHA)' WHERE entry_url=? AND status!='entered'", (u,))
+    except FileNotFoundError: pass
     if cfg.get("auto_approve"): db.execute("UPDATE campaigns SET status='approved' WHERE status='new'"); db.commit()
     done_today = db.execute("SELECT COUNT(*) FROM campaigns WHERE status IN ('entered','entered?') "
                             "AND date(updated, '+9 hours') = date('now', '+9 hours')").fetchone()[0]
@@ -254,6 +264,8 @@ def run(args):
                     if not form_host_ok(page.url, cfg): raise RuntimeError("フォームが許可外ドメインに移動")
                     if why := check_blockers(page, cfg): raise RuntimeError(why)
                 status, note, qa = wizard(top, page, c, prof, cfg, auto)
+            except CaptchaNeeded as e:
+                status, note = "captcha", str(e)
             except Exception as e:
                 status, note = "failed", str(e)[:200]
                 if c["note"] == "再挑戦": note = "[再] " + note   # 再挑戦は1回まで

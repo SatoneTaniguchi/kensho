@@ -2,9 +2,9 @@
 import json, os
 from db import connect
 db = connect()
-LABEL = {"entered": "✅ 応募済み", "entered?": "⚠️ 送信したが完了未確認", "failed": "❌ 失敗", "approved": "⏳ 応募待ち"}
+LABEL = {"captcha": "🧩 手動で仕上げ(reCAPTCHAあり。入力は Claude がChromeで代行、チェックと送信はご自身で)", "entered": "✅ 応募済み", "entered?": "⚠️ 送信したが完了未確認", "failed": "❌ 失敗", "approved": "⏳ 応募待ち"}
 out = ["# 懸賞 応募記録", "", "失敗・未確認のものは、URLから手動で応募できます。", ""]
-for st in ["entered", "entered?", "failed", "approved"]:
+for st in ["captcha", "entered", "entered?", "failed", "approved"]:
     rows = db.execute("SELECT * FROM campaigns WHERE status=? ORDER BY updated DESC", (st,)).fetchall()
     out += [f"## {LABEL[st]}({len(rows)}件)", ""]
     if not rows: out += ["なし", ""]; continue

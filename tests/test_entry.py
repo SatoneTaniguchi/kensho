@@ -11,7 +11,9 @@ with sync_playwright() as p:
     print(v); assert v["sei_x"] == "山田" and v["mei_x"] == "太郎" and v["kana1"] == "ヤマダ" and v["kana2"] == "タロウ"
     assert v["mail"] == "you@example.com" and v["zip"] == "1000001" and v["pref"] == "東京都"
     assert pg.query_selector("input[type=checkbox]").is_checked()
-    pg.goto(f"file://{T}/captcha.html"); print(entry.check_blockers(pg, cfg)); assert "CAPTCHA" in entry.check_blockers(pg, cfg)
+    pg.goto(f"file://{T}/captcha.html")
+    try: entry.check_blockers(pg, cfg); raise SystemExit("captcha not detected")
+    except entry.CaptchaNeeded: print("captcha ok")
     b.close()
 print("PASS")
 cfg2 = yaml.safe_load(open("config.yaml"))
