@@ -1,0 +1,92 @@
+# 懸賞 応募記録
+
+失敗・未確認のものは、URLから手動で応募できます。
+
+## ✅ 応募済み(0件)
+
+なし
+
+## ⚠️ 送信したが完了未確認(1件)
+
+| 更新 | 懸賞 | 締切 | 結果・理由 | 応募先 |
+|---|---|---|---|---|
+| 2026-12-17 17:02 | [歴史を創った名車達2027年カレンダープレゼント](https://koubo.jp/contest/421564) | 2026-12-20 | 送信したが完了画面を確認できず https://www.susochu-ds.co.jp/present/ | [開く](https://www.susochu-ds.co.jp/calendar2027/#046) |
+
+## ❌ 失敗(45件)
+
+| 更新 | 懸賞 | 締切 | 結果・理由 | 応募先 |
+|---|---|---|---|---|
+| 2026-12-17 17:03 | [【美的GRAND・年間ベストコスメ2026】肌も、髪も、メイクも。あなたの悩みに](https://www.biteki.com/present/) | 2027-10-04 | CAPTCHA/ログイン検知: iframe[src*='recaptcha'] | [開く](https://www.biteki.com/3058716/) |
+| 2026-12-17 17:03 | [第22回文芸思潮エッセイ賞](https://koubo.jp/contest/423482) | 2027-03-31 | [再] Page.goto: Download is starting Call log:   - navigating to "https://www.asiawave.co.jp/bungeishichoo/essaysyoubosyu | [開く](https://www.asiawave.co.jp/bungeishichoo/essaysyoubosyu2027.pdf) |
+| 2026-12-17 17:03 | [イベント参加応募](https://www.biteki.com/present/) | 2027-02-26 | CAPTCHA/ログイン検知: iframe[src*='recaptcha'] | [開く](https://www.biteki.com/present/11625/) |
+| 2026-12-17 17:03 | [米原市（仮称）磯公園 名称募集](https://koubo.jp/contest/423655) | 2027-01-31 | [再] Page.goto: Download is starting Call log:   - navigating to "https://www.city.maibara.lg.jp/material/files/group/29/ | [開く](https://www.city.maibara.lg.jp/soshiki/matiseibi/toshi_keikaku/kouen/24474.html) |
+| 2026-12-17 17:03 | [KURU KURAお散歩クイズ](https://koubo.jp/contest/421552) | 2027-01-03 | CAPTCHA/ログイン検知: iframe[src*='recaptcha'] | [開く](https://cp.jafmw.co.jp/osampo_quiz/index.php#288) |
+| 2026-12-17 17:03 | [カロフルキャンペーン第4弾](https://koubo.jp/contest/421708) | 2026-12-31 | 入力欄を十分に特定できず見送り(0項目) [フォーム0個/入力欄0/iframe0] https://www.corolla-si.co.jp/coroful_cp/index.html | [開く](https://www.corolla-si.co.jp/coroful_cp/index.html) |
+| 2026-12-17 17:02 | [お食事券プレゼントキャンペーン](https://koubo.jp/contest/424183) | 2026-12-27 | [再] 入力欄を十分に特定できず見送り(0項目) [フォーム0個/入力欄0/iframe0] https://www.akindo-sushiro.co.jp/campaign/detail.php?id=4626#959 | [開く](https://www.akindo-sushiro.co.jp/campaign/detail.php?id=4626#959) |
+| 2026-12-17 17:02 | [ルル75周年 かぜのマストアイテム プレゼントキャンペーン](https://koubo.jp/contest/421530) | 2026-12-23 | 入力欄を十分に特定できず見送り(0項目) [フォーム0個/入力欄0/iframe0] https://www.daiichisankyo-hc.co.jp/site_lulu/lulu-a/75th/#418 | [開く](https://www.daiichisankyo-hc.co.jp/site_lulu/lulu-a/75th/#418) |
+| 2026-12-17 17:02 | [#トーキョー・オリジナルス プレゼントキャンペーン](https://koubo.jp/contest/423457) | 2026-12-20 | [再] Page.goto: Timeout 45000ms exceeded. Call log:   - navigating to "https://retail.jr-cross.co.jp/hanagataya/special/s | [開く](https://retail.jr-cross.co.jp/hanagataya/special/snscp.html) |
+| 2026-12-17 17:01 | [【埼玉タワマン】「バウス志木タワー」志木駅3分＆商業施設直結！ 子育て環境充実の](https://baila.hpplus.jp/present/) |  | 購入・決済・費用の可能性: 有料 | [開く](https://baila.hpplus.jp/lifestyle/society/84737) |
+| 2026-12-17 17:01 | [【風水×干支】干支別の総合運・金運・仕事運・対人運・開運アイテム〈2026年12](https://baila.hpplus.jp/present/) |  | CAPTCHA/ログイン検知: iframe[src*='recaptcha'] | [開く](https://baila.hpplus.jp/fortune/fengshui/85862) |
+| 2026-12-17 17:01 | [【100名プレゼント】植物の生命力×先端テクノロジーでハリ艶肌へ導く「アスレティ](https://www.biteki.com/present/) |  | CAPTCHA/ログイン検知: iframe[src*='recaptcha'] | [開く](https://www.biteki.com/3054215/) |
+| 2026-12-17 17:01 | [【100名プレゼント】落としながらハリを与える、「ロアリブ」赤のクレイマスクをプ](https://www.biteki.com/present/) |  | CAPTCHA/ログイン検知: iframe[src*='recaptcha'] | [開く](https://www.biteki.com/3054222/) |
+| 2026-12-17 17:00 | [【200名プレゼント】SAILの最上級ライン「TERRA」のモイスチャライザーを](https://www.biteki.com/present/) |  | CAPTCHA/ログイン検知: iframe[src*='recaptcha'] | [開く](https://www.biteki.com/3088432/) |
+| 2026-12-17 17:00 | [【50名プレゼント】SUQQUの名品クリームファンデを50人にプレゼント](https://www.biteki.com/present/) |  | CAPTCHA/ログイン検知: iframe[src*='recaptcha'] | [開く](https://www.biteki.com/3095008/) |
+| 2026-12-17 17:00 | [美的プレゼント](https://www.biteki.com/present/) |  | CAPTCHA/ログイン検知: iframe[src*='recaptcha'] | [開く](https://www.biteki.com/present/11623/) |
+| 2026-12-17 17:00 | [モニター募集](https://www.biteki.com/present/) |  | CAPTCHA/ログイン検知: iframe[src*='recaptcha'] | [開く](https://www.biteki.com/present/11626/) |
+| 2026-12-17 17:00 | [Web限定プレゼント](https://www.biteki.com/present/) |  | 入力欄を十分に特定できず見送り(0項目) [フォーム1個/入力欄1/iframe11] https://www.biteki.com/present/11624/ | [開く](https://www.biteki.com/present/11624/) |
+| 2026-12-17 16:59 | [梨のお茶5種類セット(5名様) (鳥取県)](https://lucky.jp/rdou.php?oid=35562) |  | ElementHandle.click: Timeout 30000ms exceeded. Call log:   - attempting click action     2 × waiting for element to be v | [開く](https://www.pref.tottori.lg.jp/dayorip/) |
+| 2026-12-17 16:58 | [伯方の塩 バスソルト (10名様) (伯方塩業)](https://lucky.jp/rdou.php?oid=40685) |  | 入力欄を十分に特定できず見送り(0項目) [フォーム0個/入力欄0/iframe0] https://www.hakatanoshio.co.jp/topics/ | [開く](https://www.hakatanoshio.co.jp/topics/) |
+| 2026-12-17 16:58 | [JA松本ハイランドのナガイモ(4名様) (ＪＡ全農長野「僕らはおいしい応援団」)](https://lucky.jp/rdou.php?oid=3243) |  | AIの応答が不正(HTTP 200): 'OK\r\n' | [開く](https://oishii.iijan.or.jp/present) |
+| 2026-12-17 16:58 | [冬アスパラガス（400g）(2名様) (JA新いわて)](https://lucky.jp/rdou.php?oid=8862) |  | 入力欄を十分に特定できず見送り(0項目) [フォーム2個/入力欄3/iframe0] https://www.jaiwate.or.jp/shin-iwate/present/ | [開く](https://www.jaiwate.or.jp/shin-iwate/present/) |
+| 2026-12-17 16:58 | [新潟県産促成山菜３種（たらの芽、うるい、ふきのとう）詰め合わせ(10名様) (Ｊ](https://lucky.jp/rdou.php?oid=40203) |  | 入力欄を十分に特定できず見送り(0項目) [フォーム2個/入力欄1/iframe0] https://www.zennoh.or.jp/nt/news/2026/111890.html | [開く](https://www.zennoh.or.jp/nt/news/2026/111890.html) |
+| 2026-12-17 16:58 | [プロ クオリティシリーズ3種セット(50名様) (ハウス食品)](https://lucky.jp/rdou.php?oid=40753) |  | 入力欄を十分に特定できず見送り(0項目) [フォーム2個/入力欄0/iframe0] https://housefoods.jp/products/special/proquality/promo.html | [開く](https://housefoods.jp/products/special/proquality/promo.html) |
+| 2026-12-17 16:58 | [SKYWARD今月のアンケート・プレゼント](https://koubo.jp/contest/423260) | 2027-01-05 | 購入・決済・費用の可能性: 送料 | [開く](https://www.jalbrand.co.jp/skyward202612/#155) |
+| 2026-12-17 16:57 | [図書カードNEXT 今月のクイズ](https://koubo.jp/contest/421609) | 2027-01-04 | 入力欄を十分に特定できず見送り(0項目) [フォーム0個/入力欄0/iframe1] https://www.toshocard.com/booktopics/quiz/ | [開く](https://www.toshocard.com/booktopics/quiz/) |
+| 2026-12-17 16:57 | [めんつゆ選びで重視するのは「味」67.1％「値段」62.5%｜LDK読者1,04](https://360life.shinyusha.co.jp/) |  | CAPTCHA/ログイン検知: iframe[src*='recaptcha'] | [開く](https://360life.shinyusha.co.jp/articles/-/57117) |
+| 2026-12-17 16:57 | [「ネット通販・ギフト品・プレゼント選び」記事一覧](https://360life.shinyusha.co.jp/) |  | 購入・決済・費用の可能性: 手数料 | [開く](https://360life.shinyusha.co.jp/list/online-shopping) |
+| 2026-12-17 15:51 | [カミカゼ賞　2027春](https://koubo.jp/contest/424385) | 2027-04-30 | [再] 入力欄を十分に特定できず見送り(0項目) [フォーム0個/入力欄0/iframe0] https://inquiry.futabasha.co.jp/action_post/kamikaze2027/about | [開く](https://inquiry.futabasha.co.jp/action_post/kamikaze2027/about) |
+| 2026-12-17 15:50 | [最新＆人気アイテムプレゼントキャンペーン](https://koubo.jp/contest/424381) | 2026-12-31 | [再] 入力欄を十分に特定できず見送り(0項目) [フォーム0個/入力欄0/iframe3] https://www.golfdigest.co.jp/special/discover/sansan/2026/quiz/12/#096 | [開く](https://www.golfdigest.co.jp/special/discover/sansan/2026/quiz/12/#096) |
+| 2026-12-17 15:38 | [ハッピー家事シェア！KAJI-Share フォトコンテスト](https://koubo.jp/contest/424612) | 2027-01-31 | Expecting value: line 1 column 1 (char 0) | [開く](https://www.pref.ishikawa.lg.jp/kenmin/danjo/happykajishare/photo-contest.html) |
+| 2026-12-17 15:38 | [(名称未取得)](https://koubo.jp/contest/425206) | 2027-01-04 | [再] 購入・決済・費用の可能性: 手数料 | [開く](https://ja-yokosukahayama.or.jp/news/whatsnew/photocontest_2027.html) |
+| 2026-12-17 15:38 | [(名称未取得)](https://koubo.jp/contest/425274) | 2026-12-31 | [再] 入力欄を十分に特定できず見送り(0項目) [フォーム0個/入力欄0/iframe0] https://www.mothers.or.jp/newssingle/20261215campaign | [開く](https://www.mothers.or.jp/newssingle/20261215campaign) |
+| 2026-12-17 15:38 | [(名称未取得)](https://koubo.jp/contest/425306) | 2026-12-30 | [再] 入力欄を十分に特定できず見送り(0項目) [フォーム3個/入力欄1/iframe1] https://www.kadokawa.co.jp/topics/18734/ | [開く](https://www.kadokawa.co.jp/topics/18734/) |
+| 2026-12-17 15:38 | [(名称未取得)](https://koubo.jp/contest/425112) | 2026-12-20 | [再] Page.goto: Timeout 45000ms exceeded. Call log:   - navigating to "https://foods.jr-cross.co.jp/matsuri/topics/archiv | [開く](https://foods.jr-cross.co.jp/matsuri/topics/archives/10.html) |
+| 2026-12-17 15:37 | [(名称未取得)](https://koubo.jp/contest/425043) | 2027-02-28 | [再] Expecting value: line 1 column 1 (char 0) | [開く](https://www.8020zaidan.or.jp/campaign/#299) |
+| 2026-12-17 15:04 | [(名称未取得)](https://koubo.jp/contest/425041) | 2026-12-19 | 許可リスト外のドメイン: x.com | [開く](https://x.com/tsueken_JP#252) |
+| 2026-12-17 15:04 | [(名称未取得)](https://koubo.jp/contest/425083) | 2026-12-18 | 許可リスト外のドメイン: x.com | [開く](https://x.com/yamada_official/status/2132717297189929292#250) |
+| 2026-12-17 15:04 | [(名称未取得)](https://koubo.jp/contest/425240) | 2026-12-31 | 許可リスト外のドメイン: www.instagram.com | [開く](https://www.instagram.com/p/DhAf-nzIE0T/) |
+| 2026-12-17 15:04 | [(名称未取得)](https://koubo.jp/contest/425045) | 2026-12-27 | 許可リスト外のドメイン: www.nichinan.tv | [開く](https://www.nichinan.tv/2026/12/14/present-60/#228) |
+| 2026-12-17 15:04 | [(名称未取得)](https://koubo.jp/contest/425076) | 2026-12-20 | 許可リスト外のドメイン: x.com | [開く](https://x.com/SootangHobby/status/2132400209019998471#708) |
+| 2026-12-17 15:04 | [(名称未取得)](https://koubo.jp/contest/425074) | 2026-12-28 | 許可リスト外のドメイン: www.yunker.jp | [開く](https://www.yunker.jp/quiz_cp/#153) |
+| 2026-12-17 15:04 | [(名称未取得)](https://koubo.jp/contest/425047) | 2026-12-20 | 許可リスト外のドメイン: x.com | [開く](https://x.com/denfaminicogame/status/2132309618412208585#536) |
+| 2026-12-17 15:04 | [(名称未取得)](https://koubo.jp/contest/425046) | 2026-12-22 | 許可リスト外のドメイン: x.com | [開く](https://x.com/Genshin_7#260) |
+| 2026-12-17 15:04 | [(名称未取得)](https://koubo.jp/contest/425042) | 2026-12-22 | 許可リスト外のドメイン: x.com | [開く](https://x.com/ggene_eternal#086) |
+
+## ⏳ 応募待ち(0件)
+
+なし
+
+## 🔎 許可リスト外で見送った応募先
+
+信頼できる大手・公式なら、ドメインを trusted_domains.txt に1行追加すると次回から応募対象になります。
+
+| ドメイン | 件数 | 懸賞の例 |
+|---|---|---|
+| www.keibalovechikusan.com | 1 | 【第5期】銘柄和牛１万円相当(20名様) (馬事畜産振興協議会) |
+| minicraft.la.coocan.jp | 1 | 図書カード5000円分(5名様) (ミニクラフト) |
+| www.jbrc-mob.com | 1 | JCBギフトカード1万円分(50名様) (JBRC) |
+| kogeisha.com | 1 | 腕輪念珠「花好み・初日の出」(12名様) (宗教工芸社) |
+| www.shutoko.jp | 1 | 茶器＋高級茶セットや静岡のお菓子盛り合わせ、首都高サーモタンブラー、檜扇菖蒲の刺 |
+| my.kao-kirei.com | 2 | 『エマール リフレッシュグリーンの香り』と『ハミング消臭実感 リフレッシュグリー |
+| fs224.formasp.jp | 1 | ハイサワースンチー杏仁檸檬(あんにんれもん)(360ml)  計 6本（10名様 |
+| x.com | 20 | 公募/コンテスト/コンペ情報なら「Koubo」 |
+| www.instagram.com | 11 | 公募/コンテスト/コンペ情報なら「Koubo」 |
+| www.nichinan.tv | 1 | 公募/コンテスト/コンペ情報なら「Koubo」 |
+| www.yunker.jp | 1 | 公募/コンテスト/コンペ情報なら「Koubo」 |
+| nack5.biz | 1 | 公募/コンテスト/コンペ情報なら「Koubo」 |
+| www.shika-town.com | 1 | 公募/コンテスト/コンペ情報なら「Koubo」 |
+| maquia.hpplus.jp | 1 | 公募/コンテスト/コンペ情報なら「Koubo」 |
+
+## 集計
+
+entered?: 1 / expired: 111 / failed: 45 / skipped: 328
