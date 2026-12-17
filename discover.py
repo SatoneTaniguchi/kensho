@@ -46,11 +46,18 @@ def main():
     cfg = yaml.safe_load(open("config.yaml")); db = connect()
     client = httpx.Client(headers={"User-Agent": cfg["user_agent"]})
     today = datetime.date.today().isoformat(); n = 0
-    for u in contest_urls(client, cfg)[: cfg["max_discover_pages"]]:
-        if db.execute("SELECT 1 FROM campaigns WHERE id=?", (u.rsplit("/",1)[1],)).fetchone(): continue
+    fetched = 0
+    for u in contest_urls(client, cfg):
+        if fetched >= cfg["max_discover_pages"]: break
+        cid = u.rsplit("/", 1)[1]
+        if db.execute("SELECT 1 FROM campaigns WHERE id=?", (cid,)).fetchone(): continue  # 既に見たものは数えない
+        fetched += 1
         try: c = parse(get(client, u, cfg), u)
         except Exception as e: print("skip", u, e); continue
-        if not c or not c["entry_url"] or c["deadline"] < today: continue
+        if not c or not c["entry_url"] or c["deadline"] < today:
+            # 締切済み・応募先不明も記録して、次回は取りに行かない
+            db.execute("INSERT OR IGNORE INTO campaigns(id,koubo_url,status,note) VALUES(?,?,'expired','締切済み/応募先不明')", (cid, u))
+            db.commit(); continue
         ok, why = host_ok(c["entry_url"], cfg)
         c["status"] = "new" if (c["no_signup"] and ok) else "skipped"
         if c["no_signup"] and not ok: print("  応募先を除外:", why)

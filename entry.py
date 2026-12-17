@@ -30,7 +30,7 @@ def hint(el):
     return " ".join(filter(None, [el.get_attribute(a) for a in ("name", "id", "placeholder", "aria-label", "title")]) ) + " " + \
            (el.evaluate("e => (e.labels && e.labels[0] ? e.labels[0].innerText : '') || (e.closest('tr,dl,.form-group,div')||{}).innerText || ''")[:60])
 
-from urllib.parse import urlparse
+from urllib.parse import urlparse, urljoin
 TRUSTED_SUFFIX = (".co.jp", ".or.jp", ".go.jp", ".lg.jp", ".ac.jp", ".ne.jp")
 SHORTENERS = ("bit.ly", "t.co", "tinyurl.com", "goo.gl", "ow.ly", "is.gd")
 PAY_TERMS = ["クレジットカード", "カード番号", "セキュリティコード", "お支払い方法", "お支払方法", "決済", "代金引換", "代引",
@@ -56,7 +56,7 @@ def host_ok(url, cfg):
 def check_blockers(page, cfg):
     ok, why = host_ok(page.url, cfg) if page.url.startswith("http") else (True, "")
     if not ok: return why
-    body0 = page.inner_text("body")
+    body0 = re.sub(r"送料(無料|は?(当社|弊社|主催者|当方)(が)?負担|込み)", "", page.inner_text("body"))
     for w in PAY_TERMS:
         if w in body0: return f"購入・決済・費用の可能性: {w}"
     for sel in BLOCK_SELECTORS:
@@ -87,6 +87,43 @@ def fill(page, prof, cfg):
             if cb.is_visible() and re.search(r"(同意|規約|個人情報|プライバシー)", hint(cb)): cb.check()
     return filled
 
+ENTRY_LINK = re.compile(r"(応募(する|フォーム|はこちら|画面|ページ)?|エントリー|ご応募|応募に進む|今すぐ応募)")
+
+def count_inputs(page):
+    return len([el for el in page.query_selector_all("input:not([type=hidden]):not([type=submit]):not([type=checkbox]):not([type=radio]), textarea")
+                if el.is_visible()])
+
+def goto(page, url, cfg):
+    page.goto(url, timeout=45000, wait_until="domcontentloaded")
+    try: page.wait_for_load_state("networkidle", timeout=10000)
+    except Exception: pass
+    time.sleep(cfg["request_interval_sec"])
+
+def find_form_page(page, cfg):
+    """フォームがないページなら「応募する」等のリンクを1回だけたどる(許可ドメイン内のみ)。"""
+    if count_inputs(page) >= 3: return ""
+    for a in page.query_selector_all("a[href], button"):
+        try:
+            if not a.is_visible(): continue
+            t = (a.inner_text() or "").strip()[:30]
+        except Exception: continue
+        if not t or not ENTRY_LINK.search(t) or re.search(r"(結果|当選者|発表|規約|終了)", t): continue
+        href = a.get_attribute("href")
+        if href:
+            url = urljoin(page.url, href)
+            if not host_ok(url, cfg)[0]: continue
+            goto(page, url, cfg)
+        else:
+            a.click(); time.sleep(cfg["request_interval_sec"])
+        if count_inputs(page) >= 3: return t
+        page.go_back() if href else None
+    return ""
+
+def diag(page):
+    try:
+        return f"[フォーム{len(page.query_selector_all('form'))}個/入力欄{count_inputs(page)}/iframe{len(page.query_selector_all('iframe'))}] {page.url[:80]}"
+    except Exception: return ""
+
 def run(args):
     cfg = yaml.safe_load(open("config.yaml")); prof = yaml.safe_load(open("profile.yaml")); db = connect()
     if not isinstance(prof, dict) or not prof.get("email"):
@@ -96,6 +133,7 @@ def run(args):
         ok, why = host_ok(r_["entry_url"], cfg)
         if not ok: db.execute("UPDATE campaigns SET status='skipped', note=? WHERE id=?", (why, r_["id"]))
     db.commit()
+    db.execute("UPDATE campaigns SET status='approved', note='再挑戦' WHERE status='failed' AND (note LIKE '入力欄%' OR note LIKE 'Page.goto%' OR note LIKE '%送料%' OR note LIKE '%NoneType%')")
     if cfg.get("auto_approve"): db.execute("UPDATE campaigns SET status='approved' WHERE status='new'"); db.commit()
     rows = db.execute("SELECT * FROM campaigns WHERE status='approved' ORDER BY priority DESC, deadline LIMIT ?",
                       (cfg["max_entries_per_run"],)).fetchall()
@@ -107,19 +145,31 @@ def run(args):
             try:
                 ok, why = host_ok(c["entry_url"], cfg)
                 if not ok: raise RuntimeError(why)
-                page.goto(c["entry_url"], timeout=30000); time.sleep(cfg["request_interval_sec"])
+                goto(page, c["entry_url"], cfg)
                 if why := check_blockers(page, cfg): raise RuntimeError(why)
+                if find_form_page(page, cfg):
+                    if not host_ok(page.url, cfg)[0]: raise RuntimeError("フォームが許可外ドメインに移動")
+                    if why := check_blockers(page, cfg): raise RuntimeError(why)
                 n = fill(page, prof, cfg)
                 empty = [hint(el)[:25] for el in page.query_selector_all("[required]:not([type=checkbox]):not([type=radio])")
                          if el.is_visible() and not el.evaluate("e => e.value")]
                 if empty: raise RuntimeError(f"未入力の必須項目あり(自動では埋められない): {empty[:3]}")
-                if n < 3: raise RuntimeError(f"入力欄を十分に特定できず見送り({n}項目)")
+                if n < 3: raise RuntimeError(f"入力欄を十分に特定できず見送り({n}項目) {diag(page)}")
                 btn = page.query_selector("button[type=submit], input[type=submit]")
                 if auto and btn:
-                    btn.click(); page.wait_for_load_state(); status, note = "entered", "自動送信"
+                    btn.click(); page.wait_for_load_state(); time.sleep(3)
+                    # 確認画面があれば、もう一度だけ送信
+                    body = page.inner_text("body")
+                    if re.search(r"(確認|内容をご確認)", body) and not re.search(r"(完了|ありがとう|受け付け)", body):
+                        b2 = page.query_selector("button[type=submit], input[type=submit]")
+                        if b2: b2.click(); page.wait_for_load_state(); time.sleep(3); body = page.inner_text("body")
+                    if re.search(r"(完了|ありがとう|受け付けました|受付けました|応募が完了)", body): status, note = "entered", "自動送信(完了画面を確認)"
+                    else: status, note = "entered?", f"送信したが完了画面を確認できず {page.url[:80]}"
                 else:
                     input(f"[{c['title']}] 内容を確認して送信し、Enterで次へ ▶ "); status, note = "entered", "手動送信"
-            except Exception as e: status, note = "failed", str(e)[:200]
+            except Exception as e:
+                status, note = "failed", str(e)[:200]
+                if c["note"] == "再挑戦": note = "[再] " + note   # 再挑戦は1回まで
             db.execute("UPDATE campaigns SET status=?, note=?, updated=CURRENT_TIMESTAMP WHERE id=?", (status, note, c["id"]))
             db.commit(); print(status, c["title"], note); page.close()
         b.close()
