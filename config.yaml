@@ -1,0 +1,23 @@
+user_agent: "kensho-personal-tool/1.0 (personal use; polite crawler)"
+request_interval_sec: 3        # サイトへのアクセス間隔
+max_discover_pages: 60         # 1回の収集で見る公募ページ数
+max_entries_per_run: 10        # 1回の実行で応募する上限
+# 自動応募を許可するか。false なら入力まででブラウザを開いて止まる(確認して自分で送信)
+auto_submit: true
+# 規約に次の語があるキャンペーンは自動応募しない
+forbidden_terms: ["自動", "ツール", "マクロ", "bot", "ボット", "プログラム", "機械的"]
+# ページ内にあれば応募を見送る語(ログイン・決済が必要なもの)
+skip_terms: ["ログイン", "会員登録", "新規登録", "クレジット", "カード番号", "LINE", "Instagram", "X(Twitter)", "リポスト", "フォロー"]
+
+# 収集した「会員登録不要」の候補を承認なしで応募対象にする
+auto_approve: true
+# true: 規約に自動応募禁止らしき記載があれば見送る / false: 警告だけ出して応募する
+respect_bot_ban: false
+
+# 応募先として許可する追加ドメイン(.co.jp等の企業ドメイン以外で、信頼できる大手のみ手動で追加)
+allowed_domains: []
+# 常に除外するドメイン
+blocked_domains: []
+
+# false: https かつ 企業・団体ドメイン(.co.jp .or.jp .go.jp .lg.jp .ac.jp .ne.jp)+許可リストを許可 / true: 許可リストのみ
+strict_mode: false

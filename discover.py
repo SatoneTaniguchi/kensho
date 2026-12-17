@@ -1,0 +1,56 @@
+"""koubo.jp のサイトマップから公募ページを辿り、会員登録不要の懸賞を収集する。
+robots.txt の許可範囲(/contest/<id>)のみ、間隔を空けて取得する。"""
+import re, time, datetime, argparse, yaml, httpx
+from bs4 import BeautifulSoup
+from db import connect
+
+def get(client, url, cfg):
+    time.sleep(cfg["request_interval_sec"])
+    r = client.get(url, timeout=30, follow_redirects=True); r.raise_for_status(); return r.text
+
+def contest_urls(client, cfg):
+    idx = get(client, "https://koubo.jp/sitemap/index.xml", cfg)
+    maps = re.findall(r"<loc>([^<]+)</loc>", idx)
+    urls = []
+    for m in maps:
+        if "contest" not in m: continue
+        urls += [u for u in re.findall(r"<loc>([^<]+)</loc>", get(client, m, cfg))
+                 if re.search(r"/contest/\d+$", u)]
+    return sorted(urls, key=lambda u: -int(u.rsplit("/", 1)[1]))  # 新しい順
+
+def field(text, label):
+    m = re.search(label + r"\s*[-\s]*\s*([^\n]+)", text); return m.group(1).strip() if m else ""
+
+PRIZE_WORDS = ["QUOカード", "クオカード", "図書カード", "読書カード", "商品券", "ギフト券", "ギフトカード", "金券", "電子マネー", "現金", "ポイント", "e-GIFT", "デジタルギフト"]
+def prio(text):
+    return sum(w.lower() in text.lower() for w in PRIZE_WORDS)
+
+def parse(html, url):
+    s = BeautifulSoup(html, "lxml"); text = s.get_text("\n", strip=True)
+    if "締切済み" in text[:600]: return None
+    h1 = s.find("h1"); title = h1.get_text(strip=True) if h1 else ""
+    signup = re.search(r"応募時の会員登録\s*\n?\s*(不要|必要)", text)
+    src = next((a["href"] for a in s.find_all("a", href=True)
+                if "主催者サイト" in a.get_text() and a["href"].startswith("http")), "")
+    dl = re.search(r"募集期間\s*\n?\s*[^\d]*(\d{4})年(\d+)月(\d+)日", text)
+    deadline = f"{dl[1]}-{int(dl[2]):02d}-{int(dl[3]):02d}" if dl else ""
+    pr = prio(title + text)
+    return dict(priority=pr, id=url.rsplit("/", 1)[1], koubo_url=url, title=title, entry_url=src,
+                deadline=deadline, no_signup=int(bool(signup and signup[1] == "不要")))
+
+def main():
+    cfg = yaml.safe_load(open("config.yaml")); db = connect()
+    client = httpx.Client(headers={"User-Agent": cfg["user_agent"]})
+    today = datetime.date.today().isoformat(); n = 0
+    for u in contest_urls(client, cfg)[: cfg["max_discover_pages"]]:
+        if db.execute("SELECT 1 FROM campaigns WHERE id=?", (u.rsplit("/",1)[1],)).fetchone(): continue
+        try: c = parse(get(client, u, cfg), u)
+        except Exception as e: print("skip", u, e); continue
+        if not c or not c["entry_url"] or c["deadline"] < today: continue
+        c["status"] = "new" if c["no_signup"] else "skipped"
+        db.execute("INSERT OR IGNORE INTO campaigns(id,koubo_url,title,deadline,entry_url,no_signup,status,priority)"
+                   " VALUES(:id,:koubo_url,:title,:deadline,:entry_url,:no_signup,:status,:priority)", c)
+        db.commit(); n += c["no_signup"]; print("+" if c["no_signup"] else "-", c["title"])
+    print(f"登録不要の新着: {n}件")
+
+if __name__ == "__main__": main()

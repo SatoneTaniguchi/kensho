@@ -1,1 +1,40 @@
-# kensho
+# kensho: 会員登録不要の懸賞を集めて応募する個人用ツール
+
+## 流れ
+1. `cp profile.example.yaml profile.yaml` → 本名・実在の情報を記入(`agree_terms: true` も設定)
+2. `python3 discover.py` … koubo.jp から「応募時の会員登録: 不要」で締切前のものを収集
+3. `python3 entry.py list` … 候補を確認。主催者サイトで規約を読み、よければ
+4. `python3 entry.py approve <ID> ...` … 承認したものだけが応募対象
+5. `python3 entry.py run --review` … 入力まで自動、送信は自分で押す(既定)
+   `config.yaml` の `auto_submit: true` にすると承認済みのみ自動送信
+
+## 安全設計
+- CAPTCHA・ログイン・カード入力・SNS連携が出たら見送る(回避しない)
+- 規約に自動応募の禁止らしき記載があれば見送る
+- 偽情報は使わない。同意チェックは profile の `agree_terms: true` のときだけ
+- 取得は robots.txt で許可された /contest/<ID> のみ、3秒間隔
+- 1回の応募数に上限
+
+## 注意
+- 多くの懸賞は規約で自動応募を禁止しており、発覚すると当選無効になり得ます。承認前に必ず規約を確認してください。
+- 主催者サイトごとにフォームが違うため、入力は項目名からの推定です。入力項目が3つ未満なら見送ります。
+- 実サイトでの動作はこの環境から確認できていません(ローカルのテストフォームのみ検証済み)。
+
+## 全自動モード(現在の既定)
+`config.yaml`: auto_submit / auto_approve = true、respect_bot_ban = false。
+`./run_daily.sh` を cron などで毎日実行すれば、収集→応募まで無人で動きます。
+CAPTCHA・ログイン・カード入力が出たものだけは見送り、`entry.py list` や DB の note で確認できます。
+規約の確認と応募結果の責任は利用者本人にあります。
+
+## PCを付けっぱなしにしない(GitHub Actionsで毎日自動実行)
+1. このフォルダを **非公開(private)** の GitHub リポジトリに push
+2. Settings → Secrets and variables → Actions → New repository secret
+   名前 `PROFILE_YAML`、値に profile.yaml の中身をそのまま貼る
+3. Actions タブで `kensho-daily` を有効化。毎日9:00(JST)に自動実行、手動実行も可
+※ profile.yaml 自体はコミットしないこと(.gitignore済み)
+
+## 購入・怪しいサイトの除外(常時有効)
+- 応募先は https かつ企業・団体ドメイン(.co.jp .or.jp .go.jp .lg.jp .ac.jp .ne.jp)+ trusted_domains.txt。厳しくしたい場合は config.yaml の strict_mode を true に(許可リストのみ)
+- それ以外(.com 等)は config.yaml の allowed_domains に自分で追加したものだけ許可
+- 短縮URL・http は除外。blocked_domains で個別除外も可
+- ページに「クレジットカード・決済・お支払い・購入・カート・送料・参加費・有料」等があれば応募しない
