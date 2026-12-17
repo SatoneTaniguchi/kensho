@@ -11,4 +11,5 @@ def connect(path="kensho.db"):
     c.executescript(SCHEMA)
     cols = [r[1] for r in c.execute("PRAGMA table_info(campaigns)")]
     if "priority" not in cols: c.execute("ALTER TABLE campaigns ADD COLUMN priority INTEGER DEFAULT 0")
+    if "answers" not in cols: c.execute("ALTER TABLE campaigns ADD COLUMN answers TEXT DEFAULT '[]'")
     return c

@@ -3,6 +3,8 @@ on:
   schedule:
     - cron: "0 0 * * *"   # 毎日 9:00 JST
   workflow_dispatch: {}
+permissions:
+  contents: write
 jobs:
   run:
     runs-on: ubuntu-latest
@@ -21,7 +23,7 @@ jobs:
         run: |
           python3 - <<'PY'
           import os, yaml
-          keys = ['LAST_NAME', 'FIRST_NAME', 'LAST_NAME_KANA', 'FIRST_NAME_KANA', 'EMAIL', 'PHONE', 'ZIP', 'PREFECTURE', 'CITY', 'ADDRESS', 'BUILDING', 'BIRTH_YEAR', 'BIRTH_MONTH', 'BIRTH_DAY', 'GENDER', 'AGE', 'AGREE_TERMS', 'X_ACCOUNT']
+          keys = ['LAST_NAME', 'FIRST_NAME', 'LAST_NAME_KANA', 'FIRST_NAME_KANA', 'EMAIL', 'PHONE', 'ZIP', 'PREFECTURE', 'CITY', 'ADDRESS', 'BUILDING', 'BIRTH_YEAR', 'BIRTH_MONTH', 'BIRTH_DAY', 'GENDER', 'AGE', 'AGREE_TERMS', 'X_ACCOUNT', 'SURVEY_NOTES']
           p = {k.lower(): os.environ.get(k, '') for k in keys}
           p['agree_terms'] = p['agree_terms'].strip().lower() in ('true', 'yes', '1', 'はい')
           yaml.safe_dump(p, open('profile.yaml', 'w'), allow_unicode=True)
@@ -46,5 +48,14 @@ jobs:
           AGE: ${{ secrets.AGE }}
           AGREE_TERMS: ${{ secrets.AGREE_TERMS }}
           X_ACCOUNT: ${{ secrets.X_ACCOUNT }}
+          SURVEY_NOTES: ${{ secrets.SURVEY_NOTES }}
       - run: sh run_daily.sh
-      - run: sqlite3 kensho.db "select status,title,note from campaigns order by updated desc limit 30" || true
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      - name: 応募記録を results.md に保存
+        if: always()
+        run: |
+          python3 report.py
+          git config user.name "kensho-bot"; git config user.email "kensho-bot@users.noreply.github.com"
+          git add results.md
+          git diff --cached --quiet || (git commit -m "応募記録を更新" && git push)

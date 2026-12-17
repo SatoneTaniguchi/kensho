@@ -38,3 +38,11 @@ CAPTCHA・ログイン・カード入力が出たものだけは見送り、`ent
 - それ以外(.com 等)は config.yaml の allowed_domains に自分で追加したものだけ許可
 - 短縮URL・http は除外。blocked_domains で個別除外も可
 - ページに「クレジットカード・決済・お支払い・購入・カート・送料・参加費・有料」等があれば応募しない
+
+## 応募記録(results.md)
+毎回の実行後、リポジトリ直下の results.md に「応募済み・未確認・失敗(理由)・応募待ち」とアンケート回答が保存されます。
+Actions の実行ページの Summary にも同じ内容が出ます。
+
+## アンケート回答(任意)
+Secret `ANTHROPIC_API_KEY`(console.anthropic.com で発行、従量課金)を登録すると、アンケート欄を Claude が回答します。
+Secret `SURVEY_NOTES` に本人の事実(家族構成、よく使う商品、趣味など)を書くと、その範囲だけ回答に使います。書いていない経験は作らず、答えられない必須質問があれば見送ります。

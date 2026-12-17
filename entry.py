@@ -3,9 +3,10 @@
 - 規約に自動応募禁止の語があれば見送る
 - auto_submit=false(既定)は入力後ブラウザを開いたまま止まり、本人が確認して送信
 """
-import re, sys, time, yaml, argparse
+import os, re, sys, time, yaml, argparse
 from playwright.sync_api import sync_playwright
 from db import connect
+import json, survey
 
 # (プロフィールのキー, フォーム項目の手がかりとなる語)  上から順に評価
 RULES = [
@@ -72,6 +73,7 @@ def fill(page, prof, cfg):
     filled = 0
     for el in page.query_selector_all("input:not([type=hidden]):not([type=submit]):not([type=checkbox]):not([type=radio]), select, textarea"):
         if not el.is_visible(): continue
+        if el.evaluate("e => e.tagName") == "TEXTAREA" and not re.search(r"(住所|address)", hint(el), re.I): continue
         h = hint(el)
         for key, pat in RULES:
             if re.search(pat, h, re.I):
@@ -81,6 +83,7 @@ def fill(page, prof, cfg):
                     try: el.select_option(label=v)
                     except Exception: el.select_option(value=v)
                 else: el.fill(v)
+                el.evaluate("e => e.dataset.kenshoFilled = '1'")
                 filled += 1; break
     if prof.get("agree_terms"):
         for cb in page.query_selector_all("input[type=checkbox]"):
@@ -141,7 +144,7 @@ def run(args):
     with sync_playwright() as p:
         b = p.chromium.launch(headless=auto)
         for c in rows:
-            page = b.new_page(user_agent=cfg["user_agent"])
+            page = b.new_page(user_agent=cfg["user_agent"]); qa = []
             try:
                 ok, why = host_ok(c["entry_url"], cfg)
                 if not ok: raise RuntimeError(why)
@@ -151,6 +154,14 @@ def run(args):
                     if not host_ok(page.url, cfg)[0]: raise RuntimeError("フォームが許可外ドメインに移動")
                     if why := check_blockers(page, cfg): raise RuntimeError(why)
                 n = fill(page, prof, cfg)
+                qa = []
+                qs = survey.collect(page, None)
+                if qs:
+                    if not os.environ.get("ANTHROPIC_API_KEY") and any(q["required"] for q in qs):
+                        raise RuntimeError("アンケート必須(APIキー未設定のため見送り)")
+                    ans = survey.answer(qs, page.inner_text("body"), c["title"] or "", prof, cfg)
+                    qa, missing = survey.apply(page, qs, ans)
+                    if missing: raise RuntimeError(f"本人の事実が必要な質問があり見送り: {missing[:2]}")
                 empty = [hint(el)[:25] for el in page.query_selector_all("[required]:not([type=checkbox]):not([type=radio])")
                          if el.is_visible() and not el.evaluate("e => e.value")]
                 if empty: raise RuntimeError(f"未入力の必須項目あり(自動では埋められない): {empty[:3]}")
@@ -170,7 +181,8 @@ def run(args):
             except Exception as e:
                 status, note = "failed", str(e)[:200]
                 if c["note"] == "再挑戦": note = "[再] " + note   # 再挑戦は1回まで
-            db.execute("UPDATE campaigns SET status=?, note=?, updated=CURRENT_TIMESTAMP WHERE id=?", (status, note, c["id"]))
+            db.execute("UPDATE campaigns SET status=?, note=?, answers=?, updated=CURRENT_TIMESTAMP WHERE id=?",
+                       (status, note, json.dumps(locals().get("qa") or [], ensure_ascii=False), c["id"]))
             db.commit(); print(status, c["title"], note); page.close()
         b.close()
 
