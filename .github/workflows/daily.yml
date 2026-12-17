@@ -1,0 +1,25 @@
+name: kensho-daily
+on:
+  schedule:
+    - cron: "0 0 * * *"   # 毎日 9:00 JST
+  workflow_dispatch: {}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt && playwright install --with-deps chromium
+      - name: 応募履歴(DB)を復元
+        uses: actions/cache@v4
+        with:
+          path: kensho.db
+          key: kensho-db-${{ github.run_id }}
+          restore-keys: kensho-db-
+      - name: プロフィールを Secret から作成
+        run: echo "$PROFILE_YAML" > profile.yaml
+        env:
+          PROFILE_YAML: ${{ secrets.PROFILE_YAML }}
+      - run: sh run_daily.sh
+      - run: sqlite3 kensho.db "select status,title,note from campaigns order by updated desc limit 30" || true
