@@ -6,7 +6,6 @@ on:
   workflow_dispatch: {}
 permissions:
   contents: write
-  models: read
 concurrency: { group: kensho, cancel-in-progress: false }
 jobs:
   run:
@@ -52,18 +51,7 @@ jobs:
           AGREE_TERMS: ${{ secrets.AGREE_TERMS }}
           X_ACCOUNT: ${{ secrets.X_ACCOUNT }}
           SURVEY_NOTES: ${{ secrets.SURVEY_NOTES }}
-      - name: アンケート用AI(GitHub Models)の接続確認
-        continue-on-error: true
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          curl -sS -o /tmp/ai.txt -w "HTTP %{http_code}\n" https://models.github.ai/inference/chat/completions \
-            -H "Authorization: Bearer $GITHUB_TOKEN" -H "Content-Type: application/json" \
-            -d '{"model":"openai/gpt-4o-mini","messages":[{"role":"user","content":"Say hi"}]}'
-          head -c 300 /tmp/ai.txt; echo
       - run: sh run_daily.sh
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: 応募記録を results.md に保存
         if: always()
         run: |

@@ -26,6 +26,7 @@ RULES = [
 ]
 CAPTCHA_SELECTORS = ["iframe[src*='recaptcha']", "iframe[src*='hcaptcha']", ".g-recaptcha", ".h-captcha", "[class*='captcha' i]"]
 class CaptchaNeeded(RuntimeError): pass
+class ManualNeeded(RuntimeError): pass
 BLOCK_SELECTORS = ["iframe[src*='recaptcha']", "iframe[src*='hcaptcha']", ".g-recaptcha",
                    ".h-captcha", "[class*='captcha' i]", "input[type=password]"]
 
@@ -203,12 +204,10 @@ def wizard(top, page, c, prof, cfg, auto):
         n = fill(page, prof, cfg); filled_total += n
         qs = survey.collect(page, None)
         if qs:
-            if not os.environ.get("GITHUB_TOKEN") and any(q["required"] for q in qs):
-                raise RuntimeError("アンケート必須(AI未設定のため見送り)")
-            try: ans = survey.answer(qs, context + "\n" + page.inner_text("body"), c["title"] or "", prof, cfg)
-            except Exception as ex:
-                if any(q["required"] for q in qs): raise
-                ans = {}; print("  (任意のアンケートは空欄で送信)", str(ex)[:80])
+            # アンケート・クイズの必須回答は、自動では作らず「Claudeがチャットで仕上げる」枠に回す
+            req = [q for q in qs if q["required"]]
+            if req: raise ManualNeeded(f"アンケート/クイズあり({len(req)}問): Claudeが仕上げ")
+            ans = {}
             qa, missing = survey.apply(page, qs, ans); qa_all += qa
             if missing: raise RuntimeError(f"本人の事実が必要な質問があり見送り: {missing[:2]}")
         empty = [hint(el)[:25] for el in page.query_selector_all("[required]:not([type=checkbox]):not([type=radio])")
@@ -275,7 +274,7 @@ def run(args):
                     if not form_host_ok(page.url, cfg): raise RuntimeError("フォームが許可外ドメインに移動")
                     if why := check_blockers(page, cfg): raise RuntimeError(why)
                 status, note, qa = wizard(top, page, c, prof, cfg, auto)
-            except CaptchaNeeded as e:
+            except (CaptchaNeeded, ManualNeeded) as e:
                 status, note = "captcha", str(e)
             except Exception as e:
                 status, note = "failed", str(e)[:200]
