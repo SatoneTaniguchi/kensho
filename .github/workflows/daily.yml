@@ -18,8 +18,33 @@ jobs:
           key: kensho-db-${{ github.run_id }}
           restore-keys: kensho-db-
       - name: プロフィールを Secret から作成
-        run: echo "$PROFILE_YAML" > profile.yaml
+        run: |
+          python3 - <<'PY'
+          import os, yaml
+          keys = ['LAST_NAME', 'FIRST_NAME', 'LAST_NAME_KANA', 'FIRST_NAME_KANA', 'EMAIL', 'PHONE', 'ZIP', 'PREFECTURE', 'CITY', 'ADDRESS', 'BUILDING', 'BIRTH_YEAR', 'BIRTH_MONTH', 'BIRTH_DAY', 'GENDER', 'AGE', 'AGREE_TERMS', 'X_ACCOUNT']
+          p = {k.lower(): os.environ.get(k, '') for k in keys}
+          p['agree_terms'] = p['agree_terms'].strip().lower() in ('true', 'yes', '1', 'はい')
+          yaml.safe_dump(p, open('profile.yaml', 'w'), allow_unicode=True)
+          print('profile keys set:', [k for k, v in p.items() if v not in ('', None)])
+          PY
         env:
-          PROFILE_YAML: ${{ secrets.PROFILE_YAML }}
+          LAST_NAME: ${{ secrets.LAST_NAME }}
+          FIRST_NAME: ${{ secrets.FIRST_NAME }}
+          LAST_NAME_KANA: ${{ secrets.LAST_NAME_KANA }}
+          FIRST_NAME_KANA: ${{ secrets.FIRST_NAME_KANA }}
+          EMAIL: ${{ secrets.EMAIL }}
+          PHONE: ${{ secrets.PHONE }}
+          ZIP: ${{ secrets.ZIP }}
+          PREFECTURE: ${{ secrets.PREFECTURE }}
+          CITY: ${{ secrets.CITY }}
+          ADDRESS: ${{ secrets.ADDRESS }}
+          BUILDING: ${{ secrets.BUILDING }}
+          BIRTH_YEAR: ${{ secrets.BIRTH_YEAR }}
+          BIRTH_MONTH: ${{ secrets.BIRTH_MONTH }}
+          BIRTH_DAY: ${{ secrets.BIRTH_DAY }}
+          GENDER: ${{ secrets.GENDER }}
+          AGE: ${{ secrets.AGE }}
+          AGREE_TERMS: ${{ secrets.AGREE_TERMS }}
+          X_ACCOUNT: ${{ secrets.X_ACCOUNT }}
       - run: sh run_daily.sh
       - run: sqlite3 kensho.db "select status,title,note from campaigns order by updated desc limit 30" || true

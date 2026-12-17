@@ -3,6 +3,7 @@ robots.txt の許可範囲(/contest/<id>)のみ、間隔を空けて取得する
 import re, time, datetime, argparse, yaml, httpx
 from bs4 import BeautifulSoup
 from db import connect
+from entry import host_ok
 
 def get(client, url, cfg):
     time.sleep(cfg["request_interval_sec"])
@@ -28,7 +29,10 @@ def prio(text):
 def parse(html, url):
     s = BeautifulSoup(html, "lxml"); text = s.get_text("\n", strip=True)
     if "締切済み" in text[:600]: return None
-    h1 = s.find("h1"); title = h1.get_text(strip=True) if h1 else ""
+    cands = [m.get("content", "") for m in s.select("meta[property='og:title']")]
+    cands += [h.get_text(strip=True) for h in s.find_all(["h1", "h2"])]
+    cands += [s.title.get_text(strip=True).split("|")[0].strip()] if s.title else []
+    title = next((t for t in cands if t and "コンペ情報なら" not in t and t != "Koubo"), "")
     signup = re.search(r"応募時の会員登録\s*\n?\s*(不要|必要)", text)
     src = next((a["href"] for a in s.find_all("a", href=True)
                 if "主催者サイト" in a.get_text() and a["href"].startswith("http")), "")
@@ -47,10 +51,12 @@ def main():
         try: c = parse(get(client, u, cfg), u)
         except Exception as e: print("skip", u, e); continue
         if not c or not c["entry_url"] or c["deadline"] < today: continue
-        c["status"] = "new" if c["no_signup"] else "skipped"
+        ok, why = host_ok(c["entry_url"], cfg)
+        c["status"] = "new" if (c["no_signup"] and ok) else "skipped"
+        if c["no_signup"] and not ok: print("  応募先を除外:", why)
         db.execute("INSERT OR IGNORE INTO campaigns(id,koubo_url,title,deadline,entry_url,no_signup,status,priority)"
                    " VALUES(:id,:koubo_url,:title,:deadline,:entry_url,:no_signup,:status,:priority)", c)
-        db.commit(); n += c["no_signup"]; print("+" if c["no_signup"] else "-", c["title"])
-    print(f"登録不要の新着: {n}件")
+        db.commit(); n += c["status"] == "new"; print("+" if c["status"] == "new" else "-", c["title"], c["entry_url"])
+    print(f"応募対象の新着(登録不要・許可ドメイン): {n}件")
 
 if __name__ == "__main__": main()

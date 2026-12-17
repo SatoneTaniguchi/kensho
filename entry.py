@@ -89,6 +89,13 @@ def fill(page, prof, cfg):
 
 def run(args):
     cfg = yaml.safe_load(open("config.yaml")); prof = yaml.safe_load(open("profile.yaml")); db = connect()
+    if not isinstance(prof, dict) or not prof.get("email"):
+        sys.exit("profile.yaml が空です。GitHub の Secret「PROFILE_YAML」が未登録か、名前が違います。応募を中止しました。")
+    # 以前に許可外ドメインで承認済みになったものを除外
+    for r_ in db.execute("SELECT id, entry_url FROM campaigns WHERE status IN ('new','approved')").fetchall():
+        ok, why = host_ok(r_["entry_url"], cfg)
+        if not ok: db.execute("UPDATE campaigns SET status='skipped', note=? WHERE id=?", (why, r_["id"]))
+    db.commit()
     if cfg.get("auto_approve"): db.execute("UPDATE campaigns SET status='approved' WHERE status='new'"); db.commit()
     rows = db.execute("SELECT * FROM campaigns WHERE status='approved' ORDER BY priority DESC, deadline LIMIT ?",
                       (cfg["max_entries_per_run"],)).fetchall()
