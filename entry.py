@@ -157,8 +157,8 @@ def run(args):
                 qa = []
                 qs = survey.collect(page, None)
                 if qs:
-                    if not os.environ.get("ANTHROPIC_API_KEY") and any(q["required"] for q in qs):
-                        raise RuntimeError("アンケート必須(APIキー未設定のため見送り)")
+                    if not os.environ.get("GITHUB_TOKEN") and any(q["required"] for q in qs):
+                        raise RuntimeError("アンケート必須(AI未設定のため見送り)")
                     ans = survey.answer(qs, page.inner_text("body"), c["title"] or "", prof, cfg)
                     qa, missing = survey.apply(page, qs, ans)
                     if missing: raise RuntimeError(f"本人の事実が必要な質問があり見送り: {missing[:2]}")

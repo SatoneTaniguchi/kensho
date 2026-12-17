@@ -5,6 +5,7 @@ on:
   workflow_dispatch: {}
 permissions:
   contents: write
+  models: read
 jobs:
   run:
     runs-on: ubuntu-latest
@@ -51,7 +52,7 @@ jobs:
           SURVEY_NOTES: ${{ secrets.SURVEY_NOTES }}
       - run: sh run_daily.sh
         env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: 応募記録を results.md に保存
         if: always()
         run: |

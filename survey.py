@@ -1,5 +1,5 @@
-"""アンケート欄(自由記述・選択式)を Claude API で回答する。
-- ANTHROPIC_API_KEY が無ければ何もしない(従来どおり必須欄が残れば見送り)
+"""アンケート欄(自由記述・選択式)を GitHub Models(無料枠)で回答する。
+- GITHUB_TOKEN が無ければ何もしない(従来どおり必須欄が残れば見送り)
 - 質問にそのまま答え、ページ内容(キャンペーン・商品)に即した内容のみ書く
 - 本人の事実(購入歴・家族構成など)は profile.yaml の survey_notes にある範囲だけ使い、作り話はしない
 - 答えられない必須質問があれば応募を見送る
@@ -53,18 +53,32 @@ SYSTEM = """あなたは懸賞応募者本人に代わってアンケートに�
 6. 選択式は options の文字列を一字一句そのまま返す(checkbox は配列)。
 出力は JSON のみ: {"answers": [{"id": "...", "value": ... }]}"""
 
+def _call(model, system, user, token):
+    r = httpx.post("https://models.github.ai/inference/chat/completions", timeout=120,
+                   headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"},
+                   json=dict(model=model, temperature=0.7,
+                             messages=[{"role": "system", "content": system}, {"role": "user", "content": user}]))
+    r.raise_for_status()
+    return r.json()["choices"][0]["message"]["content"]
+
 def answer(qs, page_text, title, prof, cfg):
-    key = os.environ.get("ANTHROPIC_API_KEY")
-    if not key or not qs: return {}
+    """GitHub Models(無料枠)で回答。Actions の GITHUB_TOKEN を使うので追加の登録・課金は不要。
+    無料枠の上限に達した場合はエラーになるだけで課金はされない(有料化は自分で設定しない限り無効)。"""
+    token = os.environ.get("GITHUB_TOKEN")
+    if not token or not qs: return {}
     user = json.dumps(dict(campaign_title=title, campaign_page=page_text[:6000],
                            本人メモ=prof.get("survey_notes", ""), 年齢=prof.get("age"), 性別=prof.get("gender"),
                            都道府県=prof.get("prefecture"), questions=qs), ensure_ascii=False)
-    r = httpx.post("https://api.anthropic.com/v1/messages", timeout=120,
-                   headers={"x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json"},
-                   json=dict(model=cfg.get("llm_model", "claude-sonnet-5-5"), max_tokens=3000, system=SYSTEM,
-                             messages=[{"role": "user", "content": user}]))
-    r.raise_for_status()
-    text = "".join(b.get("text", "") for b in r.json()["content"])
+    last = None
+    for model in cfg.get("llm_models", ["openai/gpt-4o", "openai/gpt-4o-mini"]):
+        try:
+            text = _call(model, SYSTEM, user, token); break
+        except httpx.HTTPStatusError as e:
+            last = e
+            if e.response.status_code in (429, 404, 400): continue  # 上限・未対応なら次のモデル
+            raise
+    else:
+        raise RuntimeError(f"アンケート回答AIの無料枠が上限か利用不可: {last}")
     m = re.search(r"\{.*\}", text, re.S)
     data = json.loads(m.group(0)) if m else {"answers": []}
     return {a["id"]: a.get("value") for a in data.get("answers", []) if a.get("id")}

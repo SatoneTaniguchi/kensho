@@ -22,5 +22,5 @@ blocked_domains: []
 # false: https かつ 企業・団体ドメイン(.co.jp .or.jp .go.jp .lg.jp .ac.jp .ne.jp)+許可リストを許可 / true: 許可リストのみ
 strict_mode: false
 
-# アンケート回答に使う Claude のモデル(Secret ANTHROPIC_API_KEY が必要)
-llm_model: claude-sonnet-5-5
+# アンケート回答に使う GitHub Models の無料モデル(上から順に試す)。課金設定は不要・しないこと
+llm_models: ["openai/gpt-4o", "openai/gpt-4o-mini"]
