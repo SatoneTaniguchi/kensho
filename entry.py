@@ -6,7 +6,7 @@
 import os, re, sys, time, yaml, argparse
 from playwright.sync_api import sync_playwright
 from db import connect
-import json, survey
+import json, survey, formfill
 
 # (プロフィールのキー, フォーム項目の手がかりとなる語)  上から順に評価
 RULES = [
@@ -71,25 +71,22 @@ def check_blockers(page, cfg):
     return ""
 
 def fill(page, prof, cfg):
-    filled = 0
-    for el in page.query_selector_all("input:not([type=hidden]):not([type=submit]):not([type=checkbox]):not([type=radio]), select, textarea"):
-        if not el.is_visible(): continue
-        if el.evaluate("e => e.tagName") == "TEXTAREA" and not re.search(r"(住所|address)", hint(el), re.I): continue
-        h = hint(el)
-        for key, pat in RULES:
-            if re.search(pat, h, re.I):
-                v = str(prof.get(key, ""))
-                if not v: break
-                if el.evaluate("e => e.tagName") == "SELECT":
-                    try: el.select_option(label=v)
-                    except Exception: el.select_option(value=v)
-                else: el.fill(v)
-                el.evaluate("e => e.dataset.kenshoFilled = '1'")
-                filled += 1; break
-    if prof.get("agree_terms"):
-        for cb in page.query_selector_all("input[type=checkbox]"):
-            if cb.is_visible() and re.search(r"(同意|規約|個人情報|プライバシー)", hint(cb)): cb.check()
-    return filled
+    return formfill.fill(page, prof, agree=bool(prof.get("agree_terms")))
+
+SUBMIT_TEXT = re.compile(r"(送信|応募|確認|次へ|エントリー|申し込|申込|進む|完了|登録する)")
+def find_submit(page):
+    """送信ボタンを探す(type=submit が無い場合は文言で探す)。戻り値はクリック可能な要素か None。"""
+    for sel in ["button[type=submit]", "input[type=submit]", "input[type=image]"]:
+        for el in page.query_selector_all(sel):
+            if el.is_visible(): return el
+    for el in page.query_selector_all("button, a, input[type=button], [role=button]"):
+        try:
+            if not el.is_visible(): continue
+            t = (el.inner_text() or el.get_attribute("value") or "").strip()
+            if t and len(t) <= 20 and SUBMIT_TEXT.search(t) and not re.search(r"(戻る|修正|クリア|リセット|キャンセル|ログイン|会員)", t):
+                return el
+        except Exception: continue
+    return None
 
 ENTRY_LINK = re.compile(r"(応募(する|フォーム|はこちら|画面|ページ)?|エントリー|ご応募|応募に進む|今すぐ応募)")
 
@@ -110,6 +107,9 @@ def find_form_page(page, cfg):
         try:
             if not a.is_visible(): continue
             t = (a.inner_text() or "").strip()[:30]
+            if not t: t = " ".join(filter(None, [i.get_attribute("alt") for i in a.query_selector_all("img")]))[:30]
+            href0 = a.get_attribute("href") or ""
+            if not t and re.search(r"(form|entry|apply|oubo|enquete|answer)", href0, re.I): t = "応募"
         except Exception: continue
         if not t or not ENTRY_LINK.search(t) or re.search(r"(結果|当選者|発表|規約|終了)", t): continue
         href = a.get_attribute("href")
@@ -150,12 +150,19 @@ def run(args):
     db.commit()
     db.execute("UPDATE campaigns SET status='approved', note='再挑戦' WHERE status='failed' AND (note LIKE '入力欄%' OR note LIKE 'Page.goto%' OR note LIKE '%送料%' OR note LIKE '%NoneType%')")
     if cfg.get("auto_approve"): db.execute("UPDATE campaigns SET status='approved' WHERE status='new'"); db.commit()
+    done_today = db.execute("SELECT COUNT(*) FROM campaigns WHERE status IN ('entered','entered?') "
+                            "AND date(updated, '+9 hours') = date('now', '+9 hours')").fetchone()[0]
+    limit = max(0, min(cfg["max_entries_per_run"], cfg.get("daily_cap", 30) - done_today))
+    print(f"本日の応募済み {done_today} 件 / 今回の上限 {limit} 件")
+    # 送信まで行けなかった分を補うため、上限の3倍まで候補を試す
     rows = db.execute("SELECT * FROM campaigns WHERE status='approved' ORDER BY priority DESC, deadline LIMIT ?",
-                      (cfg["max_entries_per_run"],)).fetchall()
+                      (limit * 3,)).fetchall()
     auto = cfg["auto_submit"] and not args.review
     with sync_playwright() as p:
         b = p.chromium.launch(headless=auto)
+        sent = 0
         for c in rows:
+            if sent >= limit: break
             page = top = b.new_page(user_agent=cfg["user_agent"]); qa = []
             try:
                 ok, why = host_ok(c["entry_url"], cfg)
@@ -174,23 +181,35 @@ def run(args):
                 if qs:
                     if not os.environ.get("GITHUB_TOKEN") and any(q["required"] for q in qs):
                         raise RuntimeError("アンケート必須(AI未設定のため見送り)")
-                    ans = survey.answer(qs, page.inner_text("body"), c["title"] or "", prof, cfg)
+                    try: ans = survey.answer(qs, page.inner_text("body"), c["title"] or "", prof, cfg)
+                    except Exception as ex:
+                        if any(q["required"] for q in qs): raise
+                        ans = {}; print("  (任意のアンケートは空欄で送信)", str(ex)[:80])
                     qa, missing = survey.apply(page, qs, ans)
                     if missing: raise RuntimeError(f"本人の事実が必要な質問があり見送り: {missing[:2]}")
                 empty = [hint(el)[:25] for el in page.query_selector_all("[required]:not([type=checkbox]):not([type=radio])")
                          if el.is_visible() and not el.evaluate("e => e.value")]
                 if empty: raise RuntimeError(f"未入力の必須項目あり(自動では埋められない): {empty[:3]}")
                 if n < 3: raise RuntimeError(f"入力欄を十分に特定できず見送り({n}項目) {diag(page)}")
-                btn = page.query_selector("button[type=submit], input[type=submit]")
+                btn = find_submit(page)
                 if auto and btn:
-                    btn.click(); page.wait_for_load_state(); time.sleep(3)
-                    # 確認画面があれば、もう一度だけ送信
-                    body = page.inner_text("body")
-                    if re.search(r"(確認|内容をご確認)", body) and not re.search(r"(完了|ありがとう|受け付け)", body):
-                        b2 = page.query_selector("button[type=submit], input[type=submit]")
-                        if b2: b2.click(); page.wait_for_load_state(); time.sleep(3); body = page.inner_text("body")
-                    if re.search(r"(完了|ありがとう|受け付けました|受付けました|応募が完了)", body): status, note = "entered", "自動送信(完了画面を確認)"
-                    else: status, note = "entered?", f"送信したが完了画面を確認できず {page.url[:80]}"
+                    body = ""
+                    for step in range(3):
+                        btn.click()
+                        try: top.wait_for_load_state("domcontentloaded", timeout=20000)
+                        except Exception: pass
+                        time.sleep(3)
+                        body = top.inner_text("body") + (" " + page.inner_text("body") if page is not top else "")
+                        if re.search(r"(完了|ありがとう|受け付けました|受付けました|受付完了|応募を受け付け|送信しました)", body): break
+                        if why := check_blockers(top, cfg): raise RuntimeError("送信途中で停止: " + why)
+                        nxt = find_submit(top) or (find_submit(page) if page is not top else None)
+                        if not nxt: break
+                        btn = nxt
+                    if re.search(r"(完了|ありがとう|受け付けました|受付けました|受付完了|応募を受け付け|送信しました)", body):
+                        status, note = "entered", "自動送信(完了画面を確認)"
+                    elif re.search(r"(入力してください|選択してください|正しく入力|入力エラー|エラーがあります|入力内容に誤り)", body):
+                        raise RuntimeError("送信時に入力エラー: " + re.search(r".{0,30}(入力してください|選択してください|正しく入力|入力エラー|エラーがあります|入力内容に誤り).{0,20}", body).group(0))
+                    else: status, note = "entered?", f"送信したが完了画面を確認できず {top.url[:80]}"
                 else:
                     input(f"[{c['title']}] 内容を確認して送信し、Enterで次へ ▶ "); status, note = "entered", "手動送信"
             except Exception as e:
@@ -199,6 +218,7 @@ def run(args):
             db.execute("UPDATE campaigns SET status=?, note=?, answers=?, updated=CURRENT_TIMESTAMP WHERE id=?",
                        (status, note, json.dumps(locals().get("qa") or [], ensure_ascii=False), c["id"]))
             db.commit(); print(status, c["title"], note); top.close()
+            if status.startswith("entered"): sent += 1
         b.close()
 
 def main():

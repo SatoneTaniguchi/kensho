@@ -1,11 +1,13 @@
 name: kensho-daily
 on:
   schedule:
-    - cron: "0 0 * * *"   # 毎日 9:00 JST
+    - cron: "0 0 * * *"    # 毎日 9:00 JST
+    - cron: "0 12 * * *"   # 毎日 21:00 JST(1日の上限30件は共通)
   workflow_dispatch: {}
 permissions:
   contents: write
   models: read
+concurrency: { group: kensho, cancel-in-progress: false }
 jobs:
   run:
     runs-on: ubuntu-latest
