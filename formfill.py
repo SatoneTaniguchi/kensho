@@ -46,7 +46,7 @@ def classify(f):
         if f["ph"].strip().startswith(k): return v
     a = (f["attrs"] + " " + f["ph"]).lower(); lab = f["label"] + " " + f["own"]; both = a + " " + lab
     if f["tag"] == "select" and re.search(r"(職業|occupation|job)", both, re.I): return "occupation"
-    if f["type"] == "radio" and re.search(r"(メルマガ|メールマガジン|配信|ご案内|お知らせメール|newsletter)", lab + " " + f.get("ctx", ""), re.I): return "optout"
+    if f["type"] == "radio" and re.search(r"(メルマガ|メールマガジン|配信|ご案内|お知らせメール|newsletter|会員登録|ファンクラブ|入会)", lab + " " + f.get("ctx", ""), re.I): return "optout"
     if re.search(NOT_PERSONAL, lab, re.I): return None
     if f["type"] == "radio":
         return "gender" if re.search(r"(性別|gender|sex)", both, re.I) or f["own"] in ("男性", "女性", "男", "女") else None
@@ -161,7 +161,7 @@ def fill(page, prof, agree=False):
                 page.check(f'[data-kensho-i="{f["i"]}"]', force=True); filled += 1
             page.eval_on_selector(f'[data-kensho-i="{f["i"]}"]', "e => e.dataset.kenshoFilled = '1'")
     for f_ in fields:
-        if f_["key"] == "optout" and re.search(r"(希望しない|受け取らない|不要|いいえ|しない)", f_["own"] or ""):
+        if f_["key"] == "optout" and re.search(r"(希望しない|受け取らない|登録しない|入会しない|不要|いいえ|しない)", f_["own"] or ""):
             page.check(f'[data-kensho-i="{f_["i"]}"]', force=True)
             page.eval_on_selector(f'[data-kensho-i="{f_["i"]}"]', "e => e.dataset.kenshoFilled = '1'")
         elif f_["key"] == "optout":

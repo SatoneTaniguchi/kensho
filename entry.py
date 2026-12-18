@@ -200,7 +200,7 @@ def already_entered(c, rules):
     text = " ".join(str(c[k] or "") for k in ("title", "entry_url", "koubo_url")).lower()
     return any(all(w.lower() in text for w in ws) for ws in rules)
 
-DONE = re.compile(r"(回答を記録しました|応募(が|を)?(完了|受け付け)|受け付けました|受付けました|受付完了|送信(が)?完了|送信しました|ご応募ありがとう|ありがとうございました|thank you)", re.I)
+DONE = re.compile(r"(回答を記録しました|応募日時|ご協力ありがとうございました|応募(が|を)?(完了|受け付け)|受け付けました|受付けました|受付完了|送信(が)?完了|送信しました|ご応募ありがとう|ありがとうございました|thank you)", re.I)
 ERR = re.compile(r"(入力してください|選択してください|正しく入力|入力エラー|エラーがあります|入力内容に誤り|不正解|正解ではありません)")
 
 def safe_click(el):

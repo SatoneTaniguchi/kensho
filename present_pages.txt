@@ -6,3 +6,4 @@ monthly:https://www.nakabayashi.co.jp/product/present/
 monthly:https://www.yamasa-tokei.co.jp/top_category/present.html
 monthly:https://www.toshocard.com/booktopics/quiz/
 monthly:https://www.iwasakishoten.co.jp/news/nc2010.html
+monthly:https://www.yamagata.nmai.org/present.html
