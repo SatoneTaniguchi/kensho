@@ -9,3 +9,8 @@ monthly:https://www.iwasakishoten.co.jp/news/nc2010.html
 monthly:https://www.yamagata.nmai.org/present.html
 monthly:https://www.marinfood.co.jp/campaign/monthly/
 monthly:https://oishii.iijan.or.jp/present/
+# 2026-12-18 Chrome で応募して見つけた定期プレゼント(毎月・毎週)
+https://jakikuchi.jp/category/break-time/present-quiz
+monthly:https://www.fs-fukuoka.com/enjoy/present
+https://www.ibaraki-shokusai.net/present/
+https://www.eat-and.jp/foods/enjoy/information/

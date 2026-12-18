@@ -15,6 +15,9 @@ Q_JS = """e => {
   return t(q).slice(0, 300);
 }"""
 
+# 選択肢の文字: <label> が無いサイト(「<input type=radio> 同意する」のように直後の文字だけ)にも対応
+OPT_JS = "e => { if (e.labels && e.labels[0] && e.labels[0].innerText.trim()) return e.labels[0].innerText; let n = e.nextSibling; while (n && !(n.textContent||'').trim()) n = n.nextSibling; const s = n ? (n.textContent||'').trim() : ''; return s && s.length < 60 ? s : e.value; }"
+
 def collect(page, filled_ids):
     """未入力の質問を集める。filled_ids は個人情報で埋めた要素を除くため。"""
     qs, seen = [], set()
@@ -30,7 +33,7 @@ def collect(page, filled_ids):
                 if typ == "checkbox" and re.search(r"(同意|規約|個人情報|プライバシー|メール.*(受け取|配信)|メルマガ)", lab_txt or ""): continue
                 seen.add(name)
                 group = page.query_selector_all(f"input[name='{name}']")
-                opts = [g.evaluate("e => (e.labels && e.labels[0] ? e.labels[0].innerText : e.value)").strip() for g in group]
+                opts = [g.evaluate(OPT_JS).strip() for g in group]
                 qs.append(dict(id=name, kind=typ, question=el.evaluate(Q_JS), options=opts,
                                required=any(g.get_attribute("required") is not None for g in group)))
             elif typ == "select":
@@ -133,7 +136,7 @@ def apply(page, qs, ans):
             if q["kind"] in ("radio", "checkbox"):
                 vals = v if isinstance(v, list) else [v]
                 for g in page.query_selector_all(f"input[name='{q['id']}']"):
-                    lab = g.evaluate("e => (e.labels && e.labels[0] ? e.labels[0].innerText : e.value)").strip()
+                    lab = g.evaluate(OPT_JS).strip()
                     if lab in vals: g.check(force=True)
             elif q["kind"] == "select":
                 page.select_option(f"select[name='{q['id']}']", label=str(v))
