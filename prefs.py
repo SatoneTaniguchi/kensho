@@ -16,7 +16,7 @@ def excluded(text):
         if w in t: return f"賞品の好みで除外: {w}"
     if not is_cute(t):
         for w in cfg().get("anime_game_words", []):
-            if w.lower() in t.lower(): return f"アニメ・ゲーム関連のため除外: {w}"
+            if w.lower() in t.lower(): return f"興味のないジャンルのため除外: {w}"
     return ""
 
 def boost(text):
