@@ -42,6 +42,8 @@ def parse(html, url):
     deadline = f"{dl[1]}-{int(dl[2]):02d}-{int(dl[3]):02d}" if dl else ""
     # 作品募集(漫画・川柳・写真などのコンテスト)は除外し、プレゼント懸賞だけにする
     # サイドバーの一覧にもカテゴリリンクがあるため、タイトルと本文の語で判定する
+    if re.search(r"(^X|Ｘ|ツイッター|Twitter|インスタ|Instagram|LINE|TikTok)\s*(プレゼント|キャンペーン|企画)|フォロー&|フォロー＆|リポスト", title):
+        return dict(id=url.rsplit("/", 1)[1], koubo_url=url, title=title, entry_url="", deadline="", no_signup=0, contest=True)
     contest_word = re.search(r"(コンテスト|コンクール|作品|原稿|川柳|俳句|短歌|フォトコン|投稿|大賞|新人賞|コンペ|審査|"
                              r"名称|ネーミング|愛称|エッセイ|作文|小説|論文|標語|スローガン|デザイン|イラスト|写真|"
                              r"賞$|賞[\s　(（]|募集)", title)

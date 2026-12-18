@@ -28,7 +28,21 @@ def collect(cfg, db, host_ok, prio, log=print):
         time.sleep(cfg["request_interval_sec"]); return c.get(u)
     added = 0
     per_page = cfg.get("present_links_per_page", 15)
+    # 毎月入れ替わる「今月のプレゼント」ページ(monthly: で始まる行)は、月ごとに1件の懸賞として登録する
+    ym = time.strftime("%Y%m")
+    for line in load_pages():
+        if not line.startswith("monthly:"): continue
+        u = line[len("monthly:"):].strip()
+        cid = "monthly-" + re.sub(r"[^0-9a-zA-Z]+", "-", u)[-100:] + "-" + ym
+        if db.execute("SELECT 1 FROM campaigns WHERE id=?", (cid,)).fetchone(): continue
+        if not host_ok(u, cfg)[0] or not allowed(u): continue
+        try: d = get(u); title = (BeautifulSoup(d.text, "lxml").title or None); title = title.get_text(" ", strip=True)[:80] if title else u
+        except Exception: continue
+        db.execute("INSERT OR IGNORE INTO campaigns(id,koubo_url,title,deadline,entry_url,no_signup,status,priority,note)"
+                   " VALUES(?,?,?,?,?,1,'new',?,'')", (cid, u, f"{title}({ym[4:]}月)", "", u, prio(title)))
+        db.commit(); added += 1; log("+ [monthly]", title[:60], u)
     for index in load_pages():
+        if index.startswith("monthly:"): continue
         if not host_ok(index, cfg)[0]: log("- [pages] 許可外の一覧ページ:", index); continue
         if not allowed(index): log("- [pages] robots.txt で禁止:", index); continue
         try: r = get(index); r.raise_for_status()

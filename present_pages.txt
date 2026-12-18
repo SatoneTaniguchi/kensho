@@ -1,3 +1,8 @@
 # 雑誌・テレビ局・JA・自治体などの「プレゼント一覧ページ」(1行1URL)。
 # ここから個別のプレゼント記事を集めます。robots.txt で禁止されたページは取得しません。
 # ログイン(小学館IDなど)が必要なサイトは対象外: 美的(biteki.com)、BAILA(hpplus.jp) は外しました(2026-12-18)
+# --- 毎月の「今月のプレゼント」(ログイン不要・全国対象を確認済み 2026-12-18) ---
+monthly:https://www.nakabayashi.co.jp/product/present/
+monthly:https://www.yamasa-tokei.co.jp/top_category/present.html
+monthly:https://www.toshocard.com/booktopics/quiz/
+monthly:https://www.iwasakishoten.co.jp/news/nc2010.html
