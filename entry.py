@@ -6,7 +6,7 @@
 import os, re, sys, time, yaml, argparse
 from playwright.sync_api import sync_playwright
 from db import connect
-import json, survey, formfill, prefs, gforms
+import json, survey, formfill, prefs, gforms, region
 
 # (プロフィールのキー, フォーム項目の手がかりとなる語)  上から順に評価
 RULES = [
@@ -319,6 +319,7 @@ def run(args):
                 body0 = page.inner_text("body")[:20000].lower()
                 hit = next((ws for ws in already if all(w.lower() in body0 for w in ws)), None)
                 if hit: raise AlreadyEntered("他のサービス等で応募済み(ページ内に「" + " ".join(hit) + "」)")
+                if why := region.restricted(page.inner_text("body")[:20000], prof.get("prefecture", "")): raise AlreadyEntered(why)
                 if why := check_blockers(page, cfg): raise RuntimeError(why)
                 if find_form_page(page, cfg):
                     if not form_host_ok(page.url, cfg): raise RuntimeError("フォームが許可外ドメインに移動")
