@@ -6,7 +6,7 @@
 import os, re, sys, time, yaml, argparse
 from playwright.sync_api import sync_playwright
 from db import connect
-import json, survey, formfill
+import json, survey, formfill, prefs
 
 # (プロフィールのキー, フォーム項目の手がかりとなる語)  上から順に評価
 RULES = [
@@ -89,19 +89,23 @@ def fill(page, prof, cfg):
     return formfill.fill(page, prof, agree=bool(prof.get("agree_terms")))
 
 SUBMIT_TEXT = re.compile(r"(送信|応募|確認|次へ|エントリー|申し込|申込|進む|完了|登録する)")
+BACK_TEXT = re.compile(r"(戻る|もどる|修正|訂正|クリア|リセット|キャンセル|ログイン|会員|やり直|前へ|back)", re.I)
+GO_TEXT = re.compile(r"(送信|応募|確定|完了|登録する|申し込|申込|エントリー)")
 def find_submit(page):
-    """送信ボタンを探す(type=submit が無い場合は文言で探す)。戻り値はクリック可能な要素か None。"""
-    for sel in ["button[type=submit]", "input[type=submit]", "input[type=image]"]:
-        for el in page.query_selector_all(sel):
-            if el.is_visible(): return el
-    for el in page.query_selector_all("button, a, input[type=button], [role=button]"):
+    """送信ボタンを探す。「戻る」「修正」などは除外し、「送信」「応募」などの文言を優先する。"""
+    cands = []
+    for el in page.query_selector_all("button, input[type=submit], input[type=image], input[type=button], a, [role=button]"):
         try:
             if not el.is_visible(): continue
-            t = (el.inner_text() or el.get_attribute("value") or "").strip()
-            if t and len(t) <= 20 and SUBMIT_TEXT.search(t) and not re.search(r"(戻る|修正|クリア|リセット|キャンセル|ログイン|会員)", t):
-                return el
+            tag = el.evaluate("e => e.tagName.toLowerCase()"); typ = (el.get_attribute("type") or "").lower()
+            t = (el.inner_text() or el.get_attribute("value") or el.get_attribute("alt") or "").strip()
+            if BACK_TEXT.search(t): continue
+            if tag == "a" and not (t and len(t) <= 20 and SUBMIT_TEXT.search(t)): continue
+            score = (3 if GO_TEXT.search(t) else 2 if SUBMIT_TEXT.search(t) else 1 if typ in ("submit", "image") or (tag == "button" and typ != "button") else 0)
+            if score and (len(t) <= 20 or not t): cands.append((score, el))
         except Exception: continue
-    return None
+    cands.sort(key=lambda x: -x[0])
+    return cands[0][1] if cands else None
 
 ENTRY_LINK = re.compile(r"(応募(する|フォーム|はこちら|画面|ページ)?|エントリー|ご応募|応募に進む|今すぐ応募)")
 
@@ -227,7 +231,10 @@ def wizard(top, page, c, prof, cfg, auto):
         if m := ERR.search(body):
             raise RuntimeError("送信時のエラー表示: " + re.search(r".{0,30}" + re.escape(m.group(0)) + r".{0,20}", body).group(0))
         context += "\n" + body[:2000]
-    if filled_total >= 3: return "entered?", f"送信したが完了画面を確認できず {top.url[:80]}", qa_all
+    if filled_total >= 3:
+        last = re.sub(r"\s+", " ", top.inner_text("body"))[:120]
+        confirm = bool(re.search(r"(確認|confirm)", top.url + last, re.I))
+        return "entered?", ("確認画面で止まった可能性(未送信かも)" if confirm else "完了画面を確認できず") + f" {top.url[:70]} 最終画面:「{last}」", qa_all
     raise RuntimeError(f"個人情報の入力欄にたどり着けず {diag(top)}")
 
 def run(args):
@@ -261,6 +268,9 @@ def run(args):
         sent = 0; already = load_already()
         for c in rows:
             if sent >= limit: break
+            if why := prefs.excluded(c["title"] or ""):
+                db.execute("UPDATE campaigns SET status='skipped', note=? WHERE id=?", (why, c["id"]))
+                db.commit(); print("skip", c["title"], why); continue
             if already_entered(c, already):
                 db.execute("UPDATE campaigns SET status='skipped', note='他のサービス等で応募済み(already_entered.txt)' WHERE id=?", (c["id"],))
                 db.commit(); print("skip(応募済み)", c["title"]); continue

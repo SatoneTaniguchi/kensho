@@ -25,7 +25,8 @@ def field(text, label):
 
 PRIZE_WORDS = ["QUOカード", "クオカード", "図書カード", "読書カード", "商品券", "ギフト券", "ギフトカード", "金券", "電子マネー", "現金", "ポイント", "e-GIFT", "デジタルギフト"]
 def prio(text):
-    return sum(w.lower() in text.lower() for w in PRIZE_WORDS)
+    import prefs
+    return sum(w.lower() in text.lower() for w in PRIZE_WORDS) + prefs.boost(text)
 
 def parse(html, url):
     s = BeautifulSoup(html, "lxml"); text = s.get_text("\n", strip=True)
