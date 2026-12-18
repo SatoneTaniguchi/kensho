@@ -12,6 +12,10 @@ Q_JS = """e => {
   const f = e.closest('fieldset'); if (f && f.querySelector('legend')) q = f.querySelector('legend').innerText;
   if (!q && e.labels && e.labels[0] && !['radio','checkbox'].includes(e.type)) q = e.labels[0].innerText;
   if (!q) { const c = e.closest('tr,dl,li,.form-group,.question,[class*=question],[class*=item],div'); q = c ? c.innerText : ''; }
+  // 問題文が画像の alt に書かれているサイト(例: FARM STATION FUKUOKA)向けに、近くの画像の alt も加える
+  let box = e; for (let i = 0; i < 4 && box; i++) box = box.parentElement;
+  const alts = box ? [...box.querySelectorAll('img[alt]')].map(i => i.alt).filter(a => a.length > 8).join(' ') : '';
+  if (alts) q = alts + ' ' + q;
   return t(q).slice(0, 300);
 }"""
 
