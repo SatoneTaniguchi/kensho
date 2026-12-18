@@ -149,9 +149,9 @@ def radio_groups(page):
     try: return page.evaluate("() => new Set([...document.querySelectorAll('input[type=radio]')].filter(e => e.offsetParent !== null || e.getClientRects().length).map(e => e.name)).size")
     except Exception: return 0
 
-NOT_ENTRY = re.compile(r"(役に立ちましたか|見つけやすかったですか|このページに関する|ページの評価|サイト内検索|お問い合わせフォーム)")
+NOT_ENTRY = re.compile(r"(役に立ちましたか|見つけやすかったですか|このページに関する|ページの評価|サイト内検索|お問い合わせフォーム|配信停止|配信解除|購読解除|退会|登録解除|メールマガジン(の)?(登録|変更|解除))")
 def is_form(page):
-    if re.search(r"(feedback|enquete_site|contact|inquiry|toiawase|search)", page.url or "", re.I): return False
+    if re.search(r"(feedback|enquete_site|contact|inquiry|toiawase|search|optout|opt-out|unsubscribe|withdraw|taikai|mailmag|newsletter|member/regist|signup|sign-up)", page.url or "", re.I): return False
     try:
         forms = page.evaluate("() => [...document.querySelectorAll('form')].map(f => f.innerText.slice(0, 400))")
         if forms and all(NOT_ENTRY.search(t) for t in forms): return False
@@ -269,6 +269,15 @@ def audit(page, prof):
 def confirm_ok(body, prof):
     """確認画面に本人のメールアドレスか姓が表示されているか(別人・空欄で送らない)。"""
     return str(prof.get("email", "")) in body or str(prof.get("last_name", "")) in body
+
+SNS_STEP = re.compile(r"(公式アカウント.{0,20}フォロー|をフォロー|引用(RT|リポスト|ポスト)|リポスト|ハッシュタグ|#\S+.{0,10}(を)?(つけて|付けて)投稿|Instagram.{0,20}(投稿|フォロー)|LINE.{0,10}友(だち|達)追加)")
+WEB_FORM = re.compile(r"(応募フォーム|専用フォーム|WEB応募|Web応募|ウェブ応募|フォームから|フォームより|応募はこちら|応募する)")
+def sns_only(body):
+    """X・Instagram・LINE で応募するキャンペーン(Muse の担当)ならその理由を返す。Web 応募も選べるなら空。"""
+    steps = SNS_STEP.findall(body)
+    if len(steps) >= 2 and not WEB_FORM.search(re.sub(r"(当選者|ご当選|賞品送付先|発送先)[^。]{0,40}フォーム", "", body)):
+        return "SNS(X/Instagram/LINE)で応募する懸賞のため対象外(Museの担当)"
+    return ""
 
 def wizard(top, page, c, prof, cfg, auto):
     """クイズ→個人情報入力→確認→完了 のような複数画面を最大5画面まで進める。"""
@@ -408,6 +417,7 @@ def run(args):
                 hit = next((ws for ws in already if all(w.lower() in body0 for w in ws)), None)
                 if hit: raise AlreadyEntered("他のサービス等で応募済み(ページ内に「" + " ".join(hit) + "」)")
                 if why := notion_log.duplicate(c["title"] or "", page.url): raise AlreadyEntered(why)
+                if why := sns_only(page.inner_text("body")[:20000]): raise AlreadyEntered(why)
                 if why := region.restricted(page.inner_text("body")[:20000], prof.get("prefecture", "")): raise AlreadyEntered(why)
                 if re.search(r"フリーメール(アドレス)?(を除く|は(ご)?(利用|使用)?(不可|できません|お断り)|不可)", page.inner_text("body")[:20000]) and \
                    re.search(r"@(gmail|yahoo|ymail|outlook|hotmail|icloud|me|live|aol)\.", str(prof.get("email", "")), re.I):
