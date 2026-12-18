@@ -1,6 +1,6 @@
 user_agent: "kensho-personal-tool/1.0 (personal use; polite crawler)"
 request_interval_sec: 3        # サイトへのアクセス間隔
-max_discover_pages: 150        # 1回の収集で新しく見る公募ページ数(Actions の無料枠に収めるため)
+max_discover_pages: 250        # 1回の収集で新しく見る公募ページ数(公開リポジトリなので Actions は無制限)
 max_entries_per_run: 30       # 1回の実行で応募する上限
 daily_cap: 30                  # 1日(日本時間)に応募する上限
 # 自動応募を許可するか。false なら入力まででブラウザを開いて止まる(確認して自分で送信)
