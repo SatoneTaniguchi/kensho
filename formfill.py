@@ -69,6 +69,9 @@ def classify(f):
 
 def side(f):
     a = (f["attrs"] + " " + f["ph"]).lower(); own = f["own"] or ""
+    # 画面に見えるラベル・例文を属性名より優先(name="firstName" に「姓」と表示するフォームがある)
+    if re.search(r"^(姓|セイ|せい|苗字|名字)", own) or re.search(r"^(姓|セイ|せい|苗字|名字)$", f["ph"]) or f["ph"] in ("山田", "ヤマダ", "やまだ"): return "last"
+    if re.search(r"^(名|メイ|めい)(?!前)", own) or re.search(r"^(名|メイ|めい)$", f["ph"]) or f["ph"] in ("太郎", "タロウ", "たろう"): return "first"
     if re.search(r"(sei|last|family|_1\b|1$|01$)", a) or re.search(r"^(姓|セイ|せい)", own) or f["ph"] in ("山田", "ヤマダ", "やまだ"): return "last"
     if re.search(r"(mei|first|given|_2\b|2$|02$)", a) or re.search(r"^(名|メイ|めい)", own) or f["ph"] in ("太郎", "タロウ", "たろう"): return "first"
     return ""
