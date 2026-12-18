@@ -6,7 +6,7 @@
 import os, re, sys, time, yaml, argparse
 from playwright.sync_api import sync_playwright
 from db import connect
-import json, survey, formfill, prefs, gforms, region
+import json, survey, formfill, prefs, gforms, region, notion_log
 
 # (プロフィールのキー, フォーム項目の手がかりとなる語)  上から順に評価
 RULES = [
@@ -387,6 +387,9 @@ def run(args):
             if why := prefs.excluded(c["title"] or ""):
                 db.execute("UPDATE campaigns SET status='skipped', note=? WHERE id=?", (why, c["id"]))
                 db.commit(); print("skip", c["title"], why); continue
+            if (why := notion_log.duplicate(c["title"] or "", c["entry_url"])):
+                db.execute("UPDATE campaigns SET status='skipped', note=? WHERE id=?", (why, c["id"]))
+                db.commit(); print("skip(共有ログ)", c["title"], why); continue
             if already_entered(c, already):
                 db.execute("UPDATE campaigns SET status='skipped', note='他のサービス等で応募済み(already_entered.txt)' WHERE id=?", (c["id"],))
                 db.commit(); print("skip(応募済み)", c["title"]); continue
@@ -404,6 +407,7 @@ def run(args):
                 body0 = page.inner_text("body")[:20000].lower()
                 hit = next((ws for ws in already if all(w.lower() in body0 for w in ws)), None)
                 if hit: raise AlreadyEntered("他のサービス等で応募済み(ページ内に「" + " ".join(hit) + "」)")
+                if why := notion_log.duplicate(c["title"] or "", page.url): raise AlreadyEntered(why)
                 if why := region.restricted(page.inner_text("body")[:20000], prof.get("prefecture", "")): raise AlreadyEntered(why)
                 if re.search(r"フリーメール(アドレス)?(を除く|は(ご)?(利用|使用)?(不可|できません|お断り)|不可)", page.inner_text("body")[:20000]) and \
                    re.search(r"@(gmail|yahoo|ymail|outlook|hotmail|icloud|me|live|aol)\.", str(prof.get("email", "")), re.I):
@@ -424,7 +428,10 @@ def run(args):
             db.execute("UPDATE campaigns SET status=?, note=?, answers=?, updated=CURRENT_TIMESTAMP WHERE id=?",
                        (status, note, json.dumps(locals().get("qa") or [], ensure_ascii=False), c["id"]))
             db.commit(); print(status, c["title"], note); top.close()
-            if status.startswith("entered"): sent += 1
+            if status.startswith("entered"):
+                sent += 1
+                notion_log.add(c["title"] or "", c["entry_url"], "応募済み" if status == "entered" else "未確認",
+                               deadline=c["deadline"] or "", memo=("GitHub自動応募。" + note)[:200])
         b.close()
 
 def main():

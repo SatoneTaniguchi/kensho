@@ -56,6 +56,7 @@ jobs:
         continue-on-error: true
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
         run: |
           if [ -z "$GEMINI_API_KEY" ]; then echo "GEMINI_API_KEY: 未登録"; exit 0; fi
           python3 - <<'PY'
@@ -69,6 +70,7 @@ jobs:
       - run: sh run_daily.sh
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
       - name: 応募記録を results.md に保存
         if: always()
         run: |
