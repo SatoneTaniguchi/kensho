@@ -184,6 +184,7 @@ def find_form_page(page, cfg):
         href = a.get_attribute("href")
         if href:
             url = urljoin(page.url, href)
+            if url.split("#")[0] == page.url.split("#")[0]: continue   # 同じページ内のアンカー(#応募方法)は辿らない
             if not form_host_ok(url, cfg): continue
             goto(page, url, cfg)
         else:
