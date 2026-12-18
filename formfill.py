@@ -28,7 +28,7 @@ SCAN_JS = r"""() => {
     e.dataset.kenshoI = String(i);
     out.push({ i, tag: e.tagName.toLowerCase(), type: t,
       attrs: [e.name, e.id, e.getAttribute('autocomplete'), e.className].filter(Boolean).join(' '),
-      ph: e.placeholder || '', label: rowLabel(e), own: e.labels && e.labels[0] ? txt(e.labels[0].innerText) : '',
+      ph: e.placeholder || '', label: rowLabel(e), ctx: (() => { const r = rowOf(e); return r ? txt(r.innerText).slice(0, 80) : ''; })(), own: e.labels && e.labels[0] ? txt(e.labels[0].innerText) : '',
       row: r ? rows.get(r) : -1, maxlength: e.maxLength > 0 ? e.maxLength : null,
       options: e.tagName === 'SELECT' ? [...e.options].map(o => [txt(o.text), o.value]) : null,
       name: e.name || '', value: e.value || '' });
@@ -44,9 +44,10 @@ def classify(f):
     for k, v in PH_HINT.items():
         if f["ph"].strip().startswith(k): return v
     a = (f["attrs"] + " " + f["ph"]).lower(); lab = f["label"] + " " + f["own"]; both = a + " " + lab
+    if f["tag"] == "select" and re.search(r"(職業|occupation|job)", both, re.I): return "occupation"
+    if f["type"] == "radio" and re.search(r"(メルマガ|メールマガジン|配信|ご案内|お知らせメール|newsletter)", lab + " " + f.get("ctx", ""), re.I): return "optout"
     if re.search(NOT_PERSONAL, lab, re.I): return None
     if f["type"] == "radio":
-        if re.search(r"(メルマガ|メールマガジン|配信|ご案内|お知らせメール|newsletter)", lab, re.I): return "optout"
         return "gender" if re.search(r"(性別|gender|sex)", both, re.I) or f["own"] in ("男性", "女性", "男", "女") else None
     if re.search(r"(twitter|x.?アカウント|ツイッター)", both, re.I): return "x_account"
     if re.search(r"(mail|メール)", both, re.I): return "email"
