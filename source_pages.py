@@ -25,7 +25,13 @@ def collect(cfg, db, host_ok, prio, log=print):
         rp = robots[base]
         return True if rp is None else rp.can_fetch(cfg["user_agent"], u)
     def get(u):
-        time.sleep(cfg["request_interval_sec"]); return c.get(u)
+        time.sleep(cfg["request_interval_sec"]); r = c.get(u)
+        # Shift_JIS などヘッダーに文字コードが無いページの文字化け対策(meta charset を優先)
+        m = re.search(rb'charset=["\']?([A-Za-z0-9_-]+)', r.content[:3000])
+        if m:
+            try: r.encoding = m.group(1).decode().replace("x-sjis", "shift_jis")
+            except Exception: pass
+        return r
     added = 0
     per_page = cfg.get("present_links_per_page", 15)
     # 毎月入れ替わる「今月のプレゼント」ページ(monthly: で始まる行)は、月ごとに1件の懸賞として登録する
@@ -36,7 +42,11 @@ def collect(cfg, db, host_ok, prio, log=print):
         cid = "monthly-" + re.sub(r"[^0-9a-zA-Z]+", "-", u)[-100:] + "-" + ym
         if db.execute("SELECT 1 FROM campaigns WHERE id=?", (cid,)).fetchone(): continue
         if not host_ok(u, cfg)[0] or not allowed(u): continue
-        try: d = get(u); title = (BeautifulSoup(d.text, "lxml").title or None); title = title.get_text(" ", strip=True)[:80] if title else u
+        try:
+            d = get(u)
+            if d.status_code >= 400: log("skip monthly", u, d.status_code); continue
+            hh = BeautifulSoup(d.text, "lxml"); og = hh.select_one("meta[property='og:title']")
+            title = (og.get("content") if og and og.get("content") else (hh.title.get_text(" ", strip=True) if hh.title else u))[:80]
         except Exception: continue
         db.execute("INSERT OR IGNORE INTO campaigns(id,koubo_url,title,deadline,entry_url,no_signup,status,priority,note)"
                    " VALUES(?,?,?,?,?,1,'new',?,'')", (cid, u, f"{title}({ym[4:]}月)", "", u, prio(title)))
