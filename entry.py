@@ -36,6 +36,7 @@ def hint(el):
            (el.evaluate("e => (e.labels && e.labels[0] ? e.labels[0].innerText : '') || (e.closest('tr,dl,.form-group,div')||{}).innerText || ''")[:60])
 
 from urllib.parse import urlparse, urljoin
+import datetime
 TRUSTED_SUFFIX = (".co.jp", ".or.jp", ".go.jp", ".lg.jp", ".ac.jp", ".ne.jp")
 SHORTENERS = ("bit.ly", "t.co", "tinyurl.com", "goo.gl", "ow.ly", "is.gd")
 PAY_TERMS = ["クレジットカード", "カード番号", "セキュリティコード", "お支払い方法", "お支払方法", "決済", "代金引換", "代引",
@@ -47,9 +48,22 @@ def load_trusted():
 
 def under(h, d): return h == d or h.endswith("." + d)
 
-def host_ok(url, cfg):
-    """https かつ、trusted_domains.txt(公式・大手・老舗)か allowed_domains に載るドメインのみ許可。"""
+# 主催者が企業・団体と明記された懸賞は、そのドメインも候補にする(応募時にページ内の主催者名を確認してから入力)
+ORG_WORDS = r"(株式会社|有限会社|合同会社|（株）|\(株\)|協会|協議会|機構|組合|中央会|連合会|財団|社団|製薬|新聞社|放送|銀行|大学|[都道府県市区町村]役所|[都道府県]$|市$|町$|村$|庁|省)"
+FREE_HOSTS = ("x.com", "twitter.com", "instagram.com", "facebook.com", "tiktok.com", "line.me", "lin.ee", "youtube.com",
+              "ameblo.jp", "fc2.com", "coocan.jp", "wixsite.com", "jimdofree.com", "jimdo.com", "note.com", "hatenablog.com",
+              "blogspot.com", "wordpress.com", "livedoor.jp", "seesaa.net", "peraichi.com", "studio.site", "base.shop", "stores.jp")
+SESSION_TRUSTED = set()   # 応募中の懸賞で主催者名を確認できたドメイン
+
+def sponsor_core(s):
+    s = re.sub(r"(株式会社|有限会社|合同会社|（株）|\(株\)|一般|公益|社団法人|財団法人|[\s　・])", "", s or "")
+    return s[:6]
+
+def host_ok(url, cfg, sponsor=""):
+    """https かつ、trusted_domains.txt(公式・大手・老舗)か allowed_domains に載るドメインのみ許可。
+    sponsor(主催者表記)が企業・団体なら、SNS・無料ブログ以外のドメインも「主催者確認つき」で許可する。"""
     u = urlparse(url); h = (u.hostname or "").lower()
+    if u.scheme == "https" and h in SESSION_TRUSTED: return True, ""
     if u.scheme != "https": return False, "httpsではない"
     if h in SHORTENERS: return False, "短縮URL"
     if any(under(h, d) for d in cfg.get("blocked_domains", [])): return False, "ブロック対象ドメイン"
@@ -59,6 +73,9 @@ def host_ok(url, cfg):
     if re.match(r"^(www\.)?(pref|city|town|vill)\.[a-z0-9-]+(\.[a-z0-9-]+)?\.jp$", h): return True, ""
     if re.match(r"^(www\.)?ja-[a-z0-9-]+\.(or\.)?jp$", h): return True, ""
     if not cfg.get("strict_mode", True) and h.endswith(TRUSTED_SUFFIX): return True, ""
+    if sponsor and cfg.get("trust_by_sponsor", True) and re.search(ORG_WORDS, sponsor) and sponsor_core(sponsor) \
+       and not any(under(h, d) for d in FREE_HOSTS) and re.search(r"\.(jp|com|net|org|info|co)$", h):
+        return True, "主催者確認つき"
     return False, f"許可リスト外のドメイン: {h}"
 
 # 公式ページからリンクされた応募フォーム専用サービス(主催者ではなくフォームの置き場所)
@@ -172,6 +189,16 @@ def find_form_page(page, cfg):
             a.click(); time.sleep(cfg["request_interval_sec"])
         if is_form_any(page, cfg): return t
         if href and page.url != start: goto(page, start, cfg)
+    # お知らせ一覧(例: /topics/)が応募先のとき: 今月の「クイズ/プレゼント」記事に1回だけ入って、もう一度探す
+    if not getattr(page, "_kensho_hop", False):
+        month = f"{datetime.date.today().month}月"
+        for a in page.query_selector_all("a[href]"):
+            try: t = (a.inner_text() or "").strip()[:60]; href = urljoin(page.url, a.get_attribute("href"))
+            except Exception: continue
+            if month in t and re.search(r"(クイズ|プレゼント|キャンペーン|懸賞)", t) and href != start and form_host_ok(href, cfg):
+                goto(page, href, cfg); page._kensho_hop = True
+                if find_form_page(page, cfg) or is_form_any(page, cfg): return t
+                goto(page, start, cfg); break
     return ""
 
 def form_frame(page, cfg):
@@ -289,11 +316,13 @@ def run(args):
     if not isinstance(prof, dict) or not prof.get("email"):
         sys.exit("profile.yaml が空です。GitHub の Secret「PROFILE_YAML」が未登録か、名前が違います。応募を中止しました。")
     # 以前に許可外ドメインで承認済みになったものを除外
-    for r_ in db.execute("SELECT id, entry_url FROM campaigns WHERE status IN ('new','approved')").fetchall():
-        ok, why = host_ok(r_["entry_url"], cfg)
+    for r_ in db.execute("SELECT id, entry_url, sponsor FROM campaigns WHERE status IN ('new','approved')").fetchall():
+        ok, why = host_ok(r_["entry_url"], cfg, r_["sponsor"] or "")
         if not ok: db.execute("UPDATE campaigns SET status='skipped', note=? WHERE id=?", (why, r_["id"]))
     db.commit()
     db.execute("UPDATE campaigns SET status='approved', note='再挑戦' WHERE status='failed' AND (note LIKE '入力欄%' OR note LIKE 'Page.goto%' OR note LIKE '%送料%' OR note LIKE '%NoneType%' OR note LIKE 'AIの%' OR note LIKE 'ElementHandle%')")
+    # 旧AI(終了したサービス)が原因で失敗したものは、Gemini に切り替えたのでもう一度だけ試す
+    db.execute("UPDATE campaigns SET status='approved', note='再挑戦' WHERE status='failed' AND (note LIKE '[再] AIの応答が不正%' OR note LIKE '[再] 入力欄を十分に特定できず%')")
     # 以前の記録で CAPTCHA により失敗扱いだったものは「手動で仕上げ」に移す
     db.execute("UPDATE campaigns SET status='captcha', note='reCAPTCHAなどの確認あり: 手動で仕上げ' WHERE status='failed' AND note LIKE '%captcha%'")
     # 手動で送信済み(manual_done.txt にURLを書いたもの)は応募済みにする
@@ -322,10 +351,16 @@ def run(args):
                 db.execute("UPDATE campaigns SET status='skipped', note='他のサービス等で応募済み(already_entered.txt)' WHERE id=?", (c["id"],))
                 db.commit(); print("skip(応募済み)", c["title"]); continue
             page = top = b.new_page(user_agent=cfg["user_agent"]); qa = []
+            SESSION_TRUSTED.clear()
             try:
-                ok, why = host_ok(c["entry_url"], cfg)
+                ok, why = host_ok(c["entry_url"], cfg, c["sponsor"] or "")
                 if not ok: raise RuntimeError(why)
                 goto(page, c["entry_url"], cfg)
+                if why == "主催者確認つき":
+                    # 許可リスト外のドメインは、ページ内に主催者名がある(=公式ページ)ときだけ続ける
+                    core = sponsor_core(c["sponsor"])
+                    if core not in page.inner_text("body"): raise RuntimeError(f"主催者名({core})がページに見当たらないため見送り")
+                    SESSION_TRUSTED.add((urlparse(page.url).hostname or "").lower())
                 body0 = page.inner_text("body")[:20000].lower()
                 hit = next((ws for ws in already if all(w.lower() in body0 for w in ws)), None)
                 if hit: raise AlreadyEntered("他のサービス等で応募済み(ページ内に「" + " ".join(hit) + "」)")

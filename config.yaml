@@ -48,3 +48,7 @@ cute_characters: ["ちいかわ", "ハチワレ", "サンリオ", "ハローキ�
 
 # アンケート回答に使う Gemini の無料モデル(上から順に試す)。Secret GEMINI_API_KEY が無ければ「Claudeと仕上げる」に回す
 gemini_models: ["gemini-3.8-flash", "gemini-3.5-flash-lite"]
+# 以前のルールで見送った締切前の懸賞を、1回の実行で何件まで取り直して再判定するか
+rescan_per_run: 120
+# koubo の「主催者」が企業・団体のときは、許可リスト外のドメインでも候補にする(応募時にページ内の主催者名を確認)
+trust_by_sponsor: true

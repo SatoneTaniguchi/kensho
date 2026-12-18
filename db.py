@@ -12,4 +12,5 @@ def connect(path="kensho.db"):
     cols = [r[1] for r in c.execute("PRAGMA table_info(campaigns)")]
     if "priority" not in cols: c.execute("ALTER TABLE campaigns ADD COLUMN priority INTEGER DEFAULT 0")
     if "answers" not in cols: c.execute("ALTER TABLE campaigns ADD COLUMN answers TEXT DEFAULT '[]'")
+    if "rev" not in cols: c.execute("ALTER TABLE campaigns ADD COLUMN rev INTEGER DEFAULT 0")
     return c
