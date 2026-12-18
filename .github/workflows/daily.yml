@@ -52,6 +52,8 @@ jobs:
           X_ACCOUNT: ${{ secrets.X_ACCOUNT }}
           SURVEY_NOTES: ${{ secrets.SURVEY_NOTES }}
       - run: sh run_daily.sh
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       - name: 応募記録を results.md に保存
         if: always()
         run: |

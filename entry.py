@@ -210,10 +210,12 @@ def wizard(top, page, c, prof, cfg, auto):
         if qs:
             # アンケート・クイズの必須回答は、自動では作らず「Claudeがチャットで仕上げる」枠に回す
             req = [q for q in qs if q["required"]]
-            if req: raise ManualNeeded(f"アンケート/クイズあり({len(req)}問): Claudeが仕上げ")
-            ans = {}
+            try: ans = survey.answer(qs, context + "\n" + page.inner_text("body"), c["title"] or "", prof, cfg)
+            except Exception as ex:
+                if req: raise ManualNeeded(f"アンケート/クイズあり({len(req)}問): Claudeが仕上げ({str(ex)[:40]})")
+                ans = {}
             qa, missing = survey.apply(page, qs, ans); qa_all += qa
-            if missing: raise RuntimeError(f"本人の事実が必要な質問があり見送り: {missing[:2]}")
+            if missing: raise ManualNeeded(f"AIが答えられない必須質問あり: Claudeが仕上げ {missing[:2]}")
         empty = [hint(el)[:25] for el in page.query_selector_all("[required]:not([type=checkbox]):not([type=radio])")
                  if el.is_visible() and not el.evaluate("e => e.value")]
         if empty: raise RuntimeError(f"未入力の必須項目あり(自動では埋められない): {empty[:3]}")

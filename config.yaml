@@ -1,6 +1,6 @@
 user_agent: "kensho-personal-tool/1.0 (personal use; polite crawler)"
 request_interval_sec: 3        # サイトへのアクセス間隔
-max_discover_pages: 250        # 1回の収集で新しく見る公募ページ数(3秒間隔で約13分)
+max_discover_pages: 150        # 1回の収集で新しく見る公募ページ数(Actions の無料枠に収めるため)
 max_entries_per_run: 30       # 1回の実行で応募する上限
 daily_cap: 30                  # 1日(日本時間)に応募する上限
 # 自動応募を許可するか。false なら入力まででブラウザを開いて止まる(確認して自分で送信)
@@ -44,3 +44,6 @@ cute_characters: ["ちいかわ", "ハチワレ", "サンリオ", "ハローキ�
                   "シナモロール", "シナモン", "ポムポムプリン", "ポチャッコ", "けろけろけろっぴ", "リトルツインスターズ", "キキララ",
                   "バッドばつ丸", "ハンギョドン", "タキシードサム", "ぐでたま", "リラックマ", "コリラックマ", "すみっコぐらし",
                   "ミッフィー", "スヌーピー", "PEANUTS", "ムーミン", "パディントン", "ピーターラビット", "ハローキティ"]
+
+# アンケート回答に使う Gemini の無料モデル(上から順に試す)。Secret GEMINI_API_KEY が無ければ「Claudeと仕上げる」に回す
+gemini_models: ["gemini-3.8-flash", "gemini-3.5-flash-lite"]

@@ -1,5 +1,5 @@
-"""アンケート欄(自由記述・選択式)を GitHub Models(無料枠)で回答する。
-- GITHUB_TOKEN が無ければ何もしない(従来どおり必須欄が残れば見送り)
+"""アンケート欄(自由記述・選択式)を Gemini API の無料枠で回答する。
+- GEMINI_API_KEY が無ければ何もしない(従来どおり必須欄が残れば見送り)
 - 質問にそのまま答え、ページ内容(キャンペーン・商品)に即した内容のみ書く
 - 本人の事実(購入歴・家族構成など)は profile.yaml の survey_notes にある範囲だけ使い、作り話はしない
 - 答えられない必須質問があれば応募を見送る
@@ -54,38 +54,33 @@ SYSTEM = """あなたは懸賞応募者本人に代わってアンケートや�
 6. 選択式は options の文字列を一字一句そのまま返す(checkbox は配列)。
 出力は JSON のみ: {"answers": [{"id": "...", "value": ... }]}"""
 
-def _call(model, system, user, token):
-    r = httpx.post("https://models.github.ai/inference/chat/completions", timeout=120,
-                   headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json",
-                            "Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"},
-                   json=dict(model=model, temperature=0.7,
-                             messages=[{"role": "system", "content": system}, {"role": "user", "content": user}]))
-    r.raise_for_status()
-    try: return r.json()["choices"][0]["message"]["content"]
-    except Exception: raise RuntimeError(f"AIの応答が不正(HTTP {r.status_code}): {r.text[:120]!r}")
+GEMINI = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 
 def answer(qs, page_text, title, prof, cfg):
-    """GitHub Models(無料枠)で回答。Actions の GITHUB_TOKEN を使うので追加の登録・課金は不要。
-    無料枠の上限に達した場合はエラーになるだけで課金はされない(有料化は自分で設定しない限り無効)。"""
-    token = os.environ.get("GITHUB_TOKEN")
-    if not token or not qs: return {}
+    """Gemini API の無料枠で回答する(Secret GEMINI_API_KEY がある場合のみ)。
+    課金設定(請求先アカウント)のない無料枠のキーを使うこと。上限を超えるとエラーになるだけで課金はされない。
+    キーが無い・上限・エラーのときは例外を出し、呼び出し側が「Claudeと仕上げる」に回す。"""
+    key = os.environ.get("GEMINI_API_KEY")
+    if not key: raise RuntimeError("GEMINI_API_KEY 未設定")
+    if not qs: return {}
     user = json.dumps(dict(campaign_title=title, campaign_page=page_text[:6000],
                            本人メモ=prof.get("survey_notes", ""), 年齢=prof.get("age"), 性別=prof.get("gender"),
                            都道府県=prof.get("prefecture"), questions=qs), ensure_ascii=False)
     last = None
-    for model in cfg.get("llm_models", ["openai/gpt-4o", "openai/gpt-4o-mini"]):
+    for model in cfg.get("gemini_models", ["gemini-3.8-flash", "gemini-3.5-flash-lite"]):
         try:
-            text = _call(model, SYSTEM, user, token); break
-        except httpx.HTTPStatusError as e:
-            last = e
-            if e.response.status_code in (429, 404, 400): continue  # 上限・未対応なら次のモデル
-            raise
-    else:
-        raise RuntimeError(f"アンケート回答AIの無料枠が上限か利用不可: {last}")
-    m = re.search(r"\{.*\}", text or "", re.S)
-    try: data = json.loads(m.group(0)) if m else {"answers": []}
-    except json.JSONDecodeError: raise RuntimeError(f"AIの回答を読み取れず: {(text or '')[:80]!r}")
-    return {a["id"]: a.get("value") for a in data.get("answers", []) if a.get("id")}
+            r = httpx.post(GEMINI.format(model=model), timeout=120, headers={"x-goog-api-key": key, "Content-Type": "application/json"},
+                           json={"systemInstruction": {"parts": [{"text": SYSTEM}]},
+                                 "contents": [{"role": "user", "parts": [{"text": user}]}],
+                                 "generationConfig": {"responseMimeType": "application/json", "temperature": 0.7}})
+            if r.status_code in (404, 429, 400, 403, 503): last = f"{model}: HTTP {r.status_code}"; continue
+            r.raise_for_status()
+            text = "".join(p.get("text", "") for p in r.json()["candidates"][0]["content"]["parts"])
+            m = re.search(r"\{.*\}", text, re.S)
+            data = json.loads(m.group(0)) if m else {"answers": []}
+            return {a["id"]: a.get("value") for a in data.get("answers", []) if a.get("id")}
+        except Exception as e: last = f"{model}: {str(e)[:80]}"
+    raise RuntimeError(f"AIが使えない({last})")
 
 def apply(page, qs, ans):
     """回答を入力。戻り値: (記録用Q&A, 答えられなかった必須質問)"""
