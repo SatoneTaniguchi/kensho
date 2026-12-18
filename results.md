@@ -103,6 +103,7 @@
 
 | ドメイン | 件数 | 懸賞の例 |
 |---|---|---|
+| www.instagram.com | 12 | 新製品発売記念！自動調理鍋プレゼントキャンペーン |
 | www.keibalovechikusan.com | 1 | 【第5期】銘柄和牛１万円相当(20名様) (馬事畜産振興協議会) |
 | minicraft.la.coocan.jp | 1 | 図書カード5000円分(5名様) (ミニクラフト) |
 | www.jbrc-mob.com | 1 | JCBギフトカード1万円分(50名様) (JBRC) |
@@ -111,7 +112,6 @@
 | my.kao-kirei.com | 2 | 『エマール リフレッシュグリーンの香り』と『ハミング消臭実感 リフレッシュグリー |
 | fs224.formasp.jp | 1 | ハイサワースンチー杏仁檸檬(あんにんれもん)(360ml)  計 6本（10名様 |
 | x.com | 20 | 公募/コンテスト/コンペ情報なら「Koubo」 |
-| www.instagram.com | 11 | 公募/コンテスト/コンペ情報なら「Koubo」 |
 | www.nichinan.tv | 1 | 公募/コンテスト/コンペ情報なら「Koubo」 |
 | www.yunker.jp | 1 | 公募/コンテスト/コンペ情報なら「Koubo」 |
 | nack5.biz | 1 | 公募/コンテスト/コンペ情報なら「Koubo」 |
@@ -120,4 +120,4 @@
 
 ## 集計
 
-captcha: 15 / entered: 2 / entered?: 3 / expired: 502 / failed: 44 / skipped: 924
+captcha: 15 / entered: 2 / entered?: 3 / expired: 527 / failed: 44 / skipped: 951
