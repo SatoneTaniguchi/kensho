@@ -234,10 +234,25 @@ def wizard(top, page, c, prof, cfg, auto):
             raise RuntimeError("送信時のエラー表示: " + re.search(r".{0,30}" + re.escape(m.group(0)) + r".{0,20}", body).group(0))
         context += "\n" + body[:2000]
     if filled_total >= 3:
-        last = re.sub(r"\s+", " ", top.inner_text("body"))[:120]
+        last = re.sub(r"\s+", " ", top.inner_text("body"))[:300]
         confirm = bool(re.search(r"(確認|confirm)", top.url + last, re.I))
-        return "entered?", ("確認画面で止まった可能性(未送信かも)" if confirm else "完了画面を確認できず") + f" {top.url[:70]} 最終画面:「{last}」", qa_all
+        return "entered?", ("確認画面で止まった可能性(未送信かも)" if confirm else "完了画面を確認できず") + f" {top.url[:70]}", qa_all
     raise RuntimeError(f"個人情報の入力欄にたどり着けず {diag(top)}")
+
+def scrub(text, prof):
+    """記録・ログに個人情報が残らないようにする(リポジトリ公開に備えて)。URLのクエリも消す。"""
+    t = re.sub(r"(https?://[^\s?#'\]]+)[?#][^\s'\]]*", r"\1", str(text))
+    vals = set()
+    for k, v in (prof or {}).items():
+        if k in ("agree_terms", "gender", "age", "birth_year", "birth_month", "birth_day", "survey_notes") or v in (None, ""): continue
+        s = str(v).strip(); vals.add(s); vals.add(re.sub(r"\D", "", s) if re.search(r"\d{3,}", s) else s)
+        vals.update(p for p in re.split(r"[\s　\-]+", s) if len(p) >= 2)
+    for s in sorted((v for v in vals if v and len(v) >= 2), key=len, reverse=True):
+        t = t.replace(s, "＊")
+    t = re.sub(r"\d{2,4}[-－]\d{2,4}[-－]\d{3,4}", "＊", t)       # 電話番号らしきもの
+    t = re.sub(r"〒?\s?\d{3}[-－]\d{4}", "＊", t)                  # 郵便番号らしきもの
+    t = re.sub(r"[\w.+-]+@[\w-]+\.[\w.]+", "＊", t)              # メールアドレスらしきもの
+    return t
 
 def run(args):
     cfg = yaml.safe_load(open("config.yaml")); prof = yaml.safe_load(open("profile.yaml")); db = connect()
@@ -291,6 +306,7 @@ def run(args):
             except Exception as e:
                 status, note = "failed", str(e)[:200]
                 if c["note"] == "再挑戦": note = "[再] " + note   # 再挑戦は1回まで
+            note = scrub(note, prof)
             db.execute("UPDATE campaigns SET status=?, note=?, answers=?, updated=CURRENT_TIMESTAMP WHERE id=?",
                        (status, note, json.dumps(locals().get("qa") or [], ensure_ascii=False), c["id"]))
             db.commit(); print(status, c["title"], note); top.close()
