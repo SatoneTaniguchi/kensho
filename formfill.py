@@ -46,6 +46,7 @@ def classify(f):
     a = (f["attrs"] + " " + f["ph"]).lower(); lab = f["label"] + " " + f["own"]; both = a + " " + lab
     if re.search(NOT_PERSONAL, lab, re.I): return None
     if f["type"] == "radio":
+        if re.search(r"(メルマガ|メールマガジン|配信|ご案内|お知らせメール|newsletter)", lab, re.I): return "optout"
         return "gender" if re.search(r"(性別|gender|sex)", both, re.I) or f["own"] in ("男性", "女性", "男", "女") else None
     if re.search(r"(twitter|x.?アカウント|ツイッター)", both, re.I): return "x_account"
     if re.search(r"(mail|メール)", both, re.I): return "email"
@@ -53,6 +54,7 @@ def classify(f):
     if re.search(r"(zip|postal|郵便|〒|yubin|postcode)", both, re.I): return "zip"
     if re.search(r"(pref|都道府県|todofuken)", both, re.I): return "prefecture"
     if re.search(r"(birth|生年月日|誕生)", both, re.I): return "birth"
+    if re.search(r"(職業|occupation|job)", both, re.I): return "occupation"
     if re.search(r"年代", lab): return "age_range"
     if re.search(r"(\bage\b|年齢)", both, re.I): return "age"
     if re.search(r"(gender|\bsex\b|性別)", both, re.I): return "gender"
@@ -84,6 +86,12 @@ def pick_option(options, want, key=None):
             if t.startswith(want[:-1]) or v in (str(code), f"{code:02d}"): return v
     for t, v in options:
         if want and t and (t.startswith(want) or want.startswith(t)) and len(t) >= 1 and v: return v
+    if key in ("age", "age_range") and str(want).rstrip("代").isdigit():
+        a = int(str(want).rstrip("代")) if not str(want).endswith("代") else int(str(want)[:-1]) + 5
+        for t, v in options:
+            nums = [int(x) for x in re.findall(r"\d+", t)]
+            if len(nums) >= 2 and nums[0] <= a <= nums[1]: return v
+            if len(nums) == 1 and (("代" in t and nums[0] <= a < nums[0] + 10) or (re.search(r"(以下|未満)", t) and a <= nums[0] - ("未満" in t)) or ("以上" in t and a >= nums[0])): return v
     if key in ("birth_month", "birth_day", "birth_year"):
         for t, v in options:
             if re.sub(r"\D", "", t) == str(int(want)) or re.sub(r"\D", "", v) == str(int(want)): return v
@@ -150,6 +158,12 @@ def fill(page, prof, agree=False):
             if f["own"] and g and (f["own"].startswith(g[:1]) or g.startswith(f["own"][:1])):
                 page.check(f'[data-kensho-i="{f["i"]}"]', force=True); filled += 1
             page.eval_on_selector(f'[data-kensho-i="{f["i"]}"]', "e => e.dataset.kenshoFilled = '1'")
+    for f_ in fields:
+        if f_["key"] == "optout" and re.search(r"(希望しない|受け取らない|不要|いいえ|しない)", f_["own"] or ""):
+            page.check(f'[data-kensho-i="{f_["i"]}"]', force=True)
+            page.eval_on_selector(f'[data-kensho-i="{f_["i"]}"]', "e => e.dataset.kenshoFilled = '1'")
+        elif f_["key"] == "optout":
+            page.eval_on_selector(f'[data-kensho-i="{f_["i"]}"]', "e => e.dataset.kenshoFilled = '1'")
     # 同じ行・同じ種類でまとめる
     groups = {}
     for f in fields:

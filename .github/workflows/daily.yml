@@ -25,7 +25,7 @@ jobs:
         run: |
           python3 - <<'PY'
           import os, yaml
-          keys = ['LAST_NAME', 'FIRST_NAME', 'LAST_NAME_KANA', 'FIRST_NAME_KANA', 'EMAIL', 'PHONE', 'ZIP', 'PREFECTURE', 'CITY', 'ADDRESS', 'BUILDING', 'BIRTH_YEAR', 'BIRTH_MONTH', 'BIRTH_DAY', 'GENDER', 'AGE', 'AGREE_TERMS', 'X_ACCOUNT', 'SURVEY_NOTES']
+          keys = ['LAST_NAME', 'FIRST_NAME', 'LAST_NAME_KANA', 'FIRST_NAME_KANA', 'EMAIL', 'PHONE', 'ZIP', 'PREFECTURE', 'CITY', 'ADDRESS', 'BUILDING', 'BIRTH_YEAR', 'BIRTH_MONTH', 'BIRTH_DAY', 'GENDER', 'AGE', 'AGREE_TERMS', 'X_ACCOUNT', 'SURVEY_NOTES', 'OCCUPATION']
           p = {k.lower(): os.environ.get(k, '') for k in keys}
           p['agree_terms'] = p['agree_terms'].strip().lower() in ('true', 'yes', '1', 'はい')
           yaml.safe_dump(p, open('profile.yaml', 'w'), allow_unicode=True)
@@ -51,6 +51,7 @@ jobs:
           AGREE_TERMS: ${{ secrets.AGREE_TERMS }}
           X_ACCOUNT: ${{ secrets.X_ACCOUNT }}
           SURVEY_NOTES: ${{ secrets.SURVEY_NOTES }}
+          OCCUPATION: ${{ secrets.OCCUPATION }}
       - name: Gemini の接続確認(キーの中身は表示しない)
         continue-on-error: true
         env:
