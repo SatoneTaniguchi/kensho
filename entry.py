@@ -261,6 +261,10 @@ def audit(page, prof):
             if digits(val) and digits(val) not in phone: probs.append(f"電話欄の値が違う({lab[:12]})")
         elif re.search(r"(郵便|〒|zip)", lab, re.I):
             if digits(val) and digits(val) not in zipc: probs.append(f"郵便番号欄の値が違う({lab[:12]})")
+        elif re.search(r"(住所|番地|丁目|町名|市区町村)", lab) and typ in ("text", "textarea") and not re.search(r"(郵便|〒|都道府県を|メール|電話)", lab):
+            # 郵便番号の住所自動入力が番地以降を上書きすることがある(JA全農あきた)。番地の数字が欠けたまま送らない
+            need = digits(str(prof.get("address", "")))
+            if len(need) >= 2 and need not in digits(val): probs.append(f"住所欄に番地がない({lab[:12]})")
         elif re.search(r"(フリガナ|ふりがな|カナ)", lab) and typ != "select-one":
             if re.search(r"[\u4e00-\u9fff@\d]", val): probs.append(f"フリガナ欄に漢字や数字({lab[:12]})")
         elif re.search(r"(氏名|お名前|名前)", lab) and not re.search(r"(ニックネーム|ペンネーム|アカウント|商品|店)", lab):

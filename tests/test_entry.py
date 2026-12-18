@@ -34,6 +34,11 @@ with sync_playwright() as p:
     pg.set_content("<form><label>メールアドレス<input name='m' value='09012345678'></label>"
                    "<label>電話番号<input name='t' value='0311112222'></label><label>フリガナ<input name='k' value='山田'></label></form>")
     pr = entry.audit(pg, prof); print(pr); assert len(pr) == 3
+    # 郵便番号の自動入力で番地が消えた住所は不合格、番地ありは合格
+    pg.set_content("<form><label>都道府県に続くご住所<input name='a' value='千代田区'></label></form>")
+    pr = entry.audit(pg, prof); print(pr); assert len(pr) == 1 and "住所" in pr[0]
+    pg.set_content(f"<form><label>都道府県に続くご住所<input name='a' value='千代田区{prof['address']}'></label></form>")
+    assert entry.audit(pg, prof) == [], entry.audit(pg, prof)
     b.close()
 page = "北海道 The プレミアムケーキ フロマージュブリュレ を300名様にプレゼント。濃厚なクリームチーズと北海道産生クリームを使用。"
 good = "北海道産の生クリームとクリームチーズを使ったフロマージュブリュレ、写真を見ただけで濃厚さが伝わってきて心が躍りました。毎月こうして素敵なプレゼントを企画してくださることに感謝しています。当選したらぜひ家でゆっくり味わってみたいです。"
