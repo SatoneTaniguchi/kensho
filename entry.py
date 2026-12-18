@@ -238,6 +238,37 @@ def safe_click(el):
     try: el.click(timeout=10000)
     except Exception: el.evaluate("e => e.click()")
 
+AUDIT_JS = """() => [...document.querySelectorAll('input,textarea,select')].filter(e => e.offsetParent && !['hidden','radio','checkbox','submit','button','image'].includes(e.type))
+  .map(e => { const lab = ((e.labels && e.labels[0] ? e.labels[0].innerText : '') + ' ' + (e.name||'') + ' ' + (e.placeholder||'') + ' ' +
+              ((e.closest('tr,dl,li,.form-group,div')||{}).innerText||'').slice(0,40)).replace(/\\s+/g,' ');
+              return [lab, e.type, e.tagName === 'SELECT' ? (e.options[e.selectedIndex]||{}).text || '' : e.value]; })"""
+
+def audit(page, prof):
+    """送信前の読み返し。個人情報欄に別の種類の値が入っていないかを確かめ、おかしければ送信しない。"""
+    probs = []
+    email = str(prof.get("email", "")); digits = lambda s: re.sub(r"\D", "", s or "")
+    phone, zipc = digits(str(prof.get("phone", ""))), digits(str(prof.get("zip", "")))
+    try: rows = page.evaluate(AUDIT_JS)
+    except Exception: return []
+    for lab, typ, val in rows:
+        if not val: continue
+        if (typ == "email" or re.search(r"(メール|mail)", lab, re.I)) and not re.search(r"(アカウント|X|Twitter|ユーザー名)", lab):
+            if "@" in val and val != email: probs.append(f"メール欄の値が違う({lab[:12]})")
+            if "@" not in val and re.search(r"(メール|mail)", lab, re.I) and not re.search(r"(意見|感想|コメント|メッセージ)", lab): probs.append(f"メール欄に別の値({lab[:12]})")
+        elif re.search(r"(電話|TEL|携帯)", lab, re.I) and not re.search(r"(意見|感想)", lab):
+            if digits(val) and digits(val) not in phone: probs.append(f"電話欄の値が違う({lab[:12]})")
+        elif re.search(r"(郵便|〒|zip)", lab, re.I):
+            if digits(val) and digits(val) not in zipc: probs.append(f"郵便番号欄の値が違う({lab[:12]})")
+        elif re.search(r"(フリガナ|ふりがな|カナ)", lab) and typ != "select-one":
+            if re.search(r"[\u4e00-\u9fff@\d]", val): probs.append(f"フリガナ欄に漢字や数字({lab[:12]})")
+        elif re.search(r"(氏名|お名前|名前)", lab) and not re.search(r"(ニックネーム|ペンネーム|アカウント|商品|店)", lab):
+            if re.search(r"[@\d]", val): probs.append(f"名前欄に数字や@({lab[:12]})")
+    return probs
+
+def confirm_ok(body, prof):
+    """確認画面に本人のメールアドレスか姓が表示されているか(別人・空欄で送らない)。"""
+    return str(prof.get("email", "")) in body or str(prof.get("last_name", "")) in body
+
 def wizard(top, page, c, prof, cfg, auto):
     """クイズ→個人情報入力→確認→完了 のような複数画面を最大5画面まで進める。"""
     context = (c["title"] or "") + "\n" + top.inner_text("body")[:4000]
@@ -256,7 +287,10 @@ def wizard(top, page, c, prof, cfg, auto):
         if qs:
             # アンケート・クイズの必須回答は、自動では作らず「Claudeがチャットで仕上げる」枠に回す
             req = [q for q in qs if q["required"]]
-            try: ans = survey.answer([{k: v for k, v in q.items() if k != "_g"} for q in qs], context + "\n" + page.inner_text("body"), c["title"] or "", prof, cfg)
+            try:
+                ptext = context + "\n" + page.inner_text("body")
+                ans = survey.answer([{k: v for k, v in q.items() if k != "_g"} for q in qs], ptext, c["title"] or "", prof, cfg)
+                ans = survey.refine([q for q in qs], ans, ptext, c["title"] or "", prof, cfg)
             except Exception as ex:
                 if req: raise ManualNeeded(f"アンケート/クイズあり({len(req)}問): Claudeが仕上げ({str(ex)[:40]})")
                 ans = {}
@@ -279,6 +313,11 @@ def wizard(top, page, c, prof, cfg, auto):
         if step == 0 and n == 0 and not qs: raise RuntimeError(f"入力欄を十分に特定できず見送り(0項目) {diag(top)}")
         btn = find_submit(page) or (find_submit(top) if page is not top else None)
         if not btn: raise RuntimeError(f"送信ボタンが見つからない(画面{step + 1}) {top.url[:70]}")
+        if n > 0 and (probs := audit(page, prof)):
+            raise ManualNeeded(f"送信前チェックで不一致のため未送信: Claudeが仕上げ {probs[:2]}")
+        if n == 0 and filled_total >= 3 and re.search(r"(確認|confirm)", top.url + page.inner_text("body")[:600], re.I) \
+           and not confirm_ok(page.inner_text("body") + " " + top.inner_text("body"), prof):
+            raise ManualNeeded("確認画面に本人の情報が見当たらないため未送信: Claudeが仕上げ")
         if not auto:
             input(f"[{c['title']}] 内容を確認して送信し、Enterで次へ ▶ "); return "entered", "手動送信", qa_all
         safe_click(btn)

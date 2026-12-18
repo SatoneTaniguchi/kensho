@@ -55,6 +55,7 @@ SYSTEM = """あなたは懸賞応募者本人に代わってアンケートや�
 4-3. クイズの答えはページ内のヒント(「答え：＃とっておき○○○○」など)から探し、指定の文字種(カタカナ等)と文字数に合わせる。
 5. 感想・期待・応援の気持ちを問う自由記述は、ページ内容の具体的な点に触れながら、本人の言葉として温かく熱意のある自然な日本語で書く。目安は質問の求める量、指定がなければ120〜250字。誇張、虚偽、他社批判、個人情報、URLは書かない。
 5-2. 「ご意見・ご感想」「メッセージ」「応援コメント」「その他ご要望」など任意の自由記述欄も空欄にせず必ず書く。応募ページ(商品の特徴・産地・企画の思い・クイズの内容など)から具体的に2〜3点を拾い、「〇〇という点に惹かれました」「〜を楽しみにしています」のように熱意と感謝が伝わる文章にする(150〜250字、です・ます調)。食べた・使ったなど本人がしていない体験は書かず、「ぜひ味わってみたい」など期待の形で書く。純粋な「お問い合わせ」だけの欄は null。
+5-3. questions に previous と problem がある場合は、problem を直して書き直す。
 6. 選択式は options の文字列を一字一句そのまま返す(checkbox は配列)。
 出力は JSON のみ: {"answers": [{"id": "...", "value": ... }]}"""
 
@@ -85,6 +86,40 @@ def answer(qs, page_text, title, prof, cfg):
             return {a["id"]: a.get("value") for a in data.get("answers", []) if a.get("id")}
         except Exception as e: last = f"{model}: {str(e)[:80]}"
     raise RuntimeError(f"AIが使えない({last})")
+
+COMMENT_Q = r"(意見|感想|メッセージ|コメント|応援|ご要望|ひとこと|一言|自由記述|その他)"
+FAKE_EXP = r"(食べました|飲みました|使っています|使いました|愛用|購入しました|買いました|いつも(食べ|飲み|使)|毎日(食べ|飲み|使)|子ども|子供|息子|娘|夫|妻|主人|母|父|祖)"
+
+def check_comment(q, text, page_text, prof):
+    """自由記述の品質チェック。戻り値: 問題点(空なら合格)。"""
+    notes = str(prof.get("survey_notes", "") or "")
+    if len(text) < 60: return "短すぎる"
+    if len(text) > 400: return "長すぎる"
+    m = re.search(FAKE_EXP, text)
+    if m and m.group(0) not in notes: return f"本人がしていない体験の可能性:「{m.group(0)}」"
+    if re.search(r"(https?://|@|\d{3}-?\d{4})", text): return "URL・連絡先を含む"
+    words = set(re.findall(r"[ァ-ヶー]{3,}|[\u4e00-\u9fff]{2,}", page_text[:6000]))
+    hits = [w for w in words if w in text and len(w) >= 2]
+    if len(hits) < 2: return "ページの内容に触れていない"
+    return ""
+
+def refine(qs, ans, page_text, title, prof, cfg):
+    """自由記述をチェックし、不合格なら理由を添えて1回だけ書き直させる。それでも不合格なら任意欄は空欄に戻す。"""
+    bad = []
+    for q in qs:
+        v = ans.get(q["id"])
+        if q["kind"] in ("text", "textarea") and isinstance(v, str) and (q["kind"] == "textarea" or re.search(COMMENT_Q, q["question"])) \
+           and re.search(COMMENT_Q, q["question"]):
+            if why := check_comment(q, v, page_text, prof): bad.append(dict(q, previous=v, problem=why))
+    if not bad: return ans
+    try:
+        again = answer([{k: x for k, x in b.items() if k != "_g"} for b in bad], page_text, title, prof, cfg)
+    except Exception: again = {}
+    for b in bad:
+        v = again.get(b["id"])
+        if isinstance(v, str) and not check_comment(b, v, page_text, prof): ans[b["id"]] = v
+        elif not b["required"]: ans[b["id"]] = None   # 任意欄は無理に送らない
+    return ans
 
 def apply(page, qs, ans):
     """回答を入力。戻り値: (記録用Q&A, 答えられなかった必須質問)"""

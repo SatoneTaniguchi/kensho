@@ -25,3 +25,20 @@ with sync_playwright() as p:
     print(entry.check_blockers(pg, cfg2)); assert "決済" in entry.check_blockers(pg, cfg2)
     b.close()
 print("PASS2")
+# 送信前チェック: 正しく入力した状態は合格、取り違えは不合格
+import survey
+with sync_playwright() as p:
+    b = p.chromium.launch(); pg = b.new_page()
+    pg.goto(f"file://{T}/form.html"); entry.fill(pg, prof, cfg)
+    assert entry.audit(pg, prof) == [], entry.audit(pg, prof)
+    pg.set_content("<form><label>メールアドレス<input name='m' value='09012345678'></label>"
+                   "<label>電話番号<input name='t' value='0311112222'></label><label>フリガナ<input name='k' value='山田'></label></form>")
+    pr = entry.audit(pg, prof); print(pr); assert len(pr) == 3
+    b.close()
+page = "北海道 The プレミアムケーキ フロマージュブリュレ を300名様にプレゼント。濃厚なクリームチーズと北海道産生クリームを使用。"
+good = "北海道産の生クリームとクリームチーズを使ったフロマージュブリュレ、写真を見ただけで濃厚さが伝わってきて心が躍りました。毎月こうして素敵なプレゼントを企画してくださることに感謝しています。当選したらぜひ家でゆっくり味わってみたいです。"
+assert survey.check_comment({}, good, page, prof) == "", survey.check_comment({}, good, page, prof)
+assert "体験" in survey.check_comment({}, "いつも食べています。フロマージュブリュレが大好きで、北海道のケーキは家族みんなのお気に入りです。これからも応援しています！とても楽しみです。", page, prof)
+assert survey.check_comment({}, "応援しています。", page, prof) == "短すぎる"
+assert "触れていない" in survey.check_comment({}, "素敵な企画をありがとうございます。いつも楽しく拝見しております。これからも素晴らしい企画を期待しています。当選を心から願っております、よろしくお願いします。", page, prof)
+print("PASS3")
