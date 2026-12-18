@@ -80,7 +80,11 @@ def check_blockers(page, cfg):
        re.search(r"(IDでのログインが必要|ログインが必要です|ログインしてください|会員登録が必要)", page.inner_text("body")[:3000]):
         return "ログインが必要(ID制のフォームは対象外)"
     for sel in CAPTCHA_SELECTORS:
-        if page.query_selector(sel): raise CaptchaNeeded("reCAPTCHAなどの確認あり: 手動で仕上げ")
+        if page.query_selector(sel):
+            # 見えない reCAPTCHA(v3/invisible: 右下バッジのみ)はチェック操作不要。Chrome で仕上げ担当へ回す
+            if page.query_selector(".grecaptcha-badge") and not page.query_selector(".g-recaptcha:not([data-size='invisible']), iframe[src*='hcaptcha'], .h-captcha"):
+                raise CaptchaNeeded("見えないreCAPTCHA(チェック不要): Chromeで仕上げ")
+            raise CaptchaNeeded("reCAPTCHAなどの確認あり: 手動で仕上げ")
     body = page.inner_text("body")
     for w in (cfg["forbidden_terms"] if cfg.get("respect_bot_ban", True) else []):
         if w in body and re.search(w + r".{0,20}(禁止|無効|失格|ご遠慮)|(禁止|無効|失格).{0,20}" + w, body, re.S):

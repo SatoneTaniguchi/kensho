@@ -7,3 +7,5 @@ monthly:https://www.yamasa-tokei.co.jp/top_category/present.html
 monthly:https://www.toshocard.com/booktopics/quiz/
 monthly:https://www.iwasakishoten.co.jp/news/nc2010.html
 monthly:https://www.yamagata.nmai.org/present.html
+monthly:https://www.marinfood.co.jp/campaign/monthly/
+monthly:https://oishii.iijan.or.jp/present/
