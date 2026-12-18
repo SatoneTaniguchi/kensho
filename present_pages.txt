@@ -1,5 +1,3 @@
 # 雑誌・テレビ局・JA・自治体などの「プレゼント一覧ページ」(1行1URL)。
 # ここから個別のプレゼント記事を集めます。robots.txt で禁止されたページは取得しません。
-https://www.biteki.com/present/
-https://baila.hpplus.jp/present/
-https://360life.shinyusha.co.jp/
+# ログイン(小学館IDなど)が必要なサイトは対象外: 美的(biteki.com)、BAILA(hpplus.jp) は外しました(2026-12-18)

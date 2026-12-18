@@ -76,6 +76,9 @@ def check_blockers(page, cfg):
     for w in PAY_TERMS:
         if w in body0: return f"購入・決済・費用の可能性: {w}"
     if page.query_selector("input[type=password]"): return "ログインが必要(パスワード欄あり)"
+    if re.search(r"(id\.shogakukan\.co\.jp|login|signin|/gate$)", page.url, re.I) or \
+       re.search(r"(IDでのログインが必要|ログインが必要です|ログインしてください|会員登録が必要)", page.inner_text("body")[:3000]):
+        return "ログインが必要(ID制のフォームは対象外)"
     for sel in CAPTCHA_SELECTORS:
         if page.query_selector(sel): raise CaptchaNeeded("reCAPTCHAなどの確認あり: 手動で仕上げ")
     body = page.inner_text("body")
