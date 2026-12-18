@@ -22,6 +22,7 @@ SCAN_JS = r"""() => {
     const t = (e.type || e.tagName).toLowerCase();
     if (['hidden','submit','button','image','reset','file','password','checkbox'].includes(t)) return;
     if (!vis(e) || e.disabled || e.readOnly) return;
+    if (e.tabIndex < 0 || e.getAttribute('aria-hidden') === 'true' || /honeypot|hp_|trap|dummy/i.test(e.name + ' ' + e.className)) return;
     const r = rowOf(e); if (r && !rows.has(r)) rows.set(r, rid++);
     e.dataset.kenshoI = String(i);
     out.push({ i, tag: e.tagName.toLowerCase(), type: t,

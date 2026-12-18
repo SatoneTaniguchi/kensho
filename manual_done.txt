@@ -1,1 +1,2 @@
 # reCAPTCHA の懸賞を手動で送信し終えたら、その応募先URLを1行ずつ書く(次回から応募済み扱い)
+https://housefoods.jp/products/special/proquality/promo.html
