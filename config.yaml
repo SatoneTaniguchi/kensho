@@ -52,3 +52,5 @@ gemini_models: ["gemini-3.8-flash", "gemini-3.5-flash-lite"]
 rescan_per_run: 120
 # koubo の「主催者」が企業・団体のときは、許可リスト外のドメインでも候補にする(応募時にページ内の主催者名を確認)
 trust_by_sponsor: true
+# メルマガ・お知らせ配信は「希望する」にする(本人の希望。会員登録・ファンクラブ入会はしない)
+newsletter_optin: true

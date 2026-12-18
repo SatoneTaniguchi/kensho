@@ -146,6 +146,8 @@ def values_for(key, fields, prof):
         age = int(prof.get("age") or 0); return [f"{age // 10 * 10}代"] if age else [None]
     return [prof.get(key, "")] * n
 
+NEWSLETTER_OPTIN = True   # config.yaml の newsletter_optin で切替(entry.fill が設定)
+
 def fill(page, prof, agree=False):
     """個人情報を入力し、入力できた欄の数を返す。"""
     fields = page.evaluate(SCAN_JS)
@@ -161,11 +163,16 @@ def fill(page, prof, agree=False):
                 page.check(f'[data-kensho-i="{f["i"]}"]', force=True); filled += 1
             page.eval_on_selector(f'[data-kensho-i="{f["i"]}"]', "e => e.dataset.kenshoFilled = '1'")
     for f_ in fields:
-        if f_["key"] == "optout" and re.search(r"(希望しない|受け取らない|登録しない|入会しない|不要|いいえ|しない)", f_["own"] or ""):
-            page.check(f'[data-kensho-i="{f_["i"]}"]', force=True)
-            page.eval_on_selector(f'[data-kensho-i="{f_["i"]}"]', "e => e.dataset.kenshoFilled = '1'")
-        elif f_["key"] == "optout":
-            page.eval_on_selector(f'[data-kensho-i="{f_["i"]}"]', "e => e.dataset.kenshoFilled = '1'")
+        if f_["key"] != "optout": continue
+        # メルマガ・お知らせ配信は「希望する」(当選に不利にならないよう本人の希望)。会員登録・ファンクラブ入会は作らない(しない)
+        member = re.search(r"(会員登録|ファンクラブ|入会|アカウント)", f_.get("label", "") + " " + f_.get("ctx", ""))
+        if NEWSLETTER_OPTIN and not member:
+            want = re.search(r"^(希望する|受け取る|登録する|はい|購読する|配信を希望する|希望します)", (f_["own"] or "").strip()) and \
+                   not re.search(r"(しない|不要|いいえ|受け取らない|購読済)", f_["own"] or "")
+        else:
+            want = re.search(r"(希望しない|受け取らない|登録しない|入会しない|不要|いいえ|しない)", f_["own"] or "")
+        if want: page.check(f'[data-kensho-i="{f_["i"]}"]', force=True)
+        page.eval_on_selector(f'[data-kensho-i="{f_["i"]}"]', "e => e.dataset.kenshoFilled = '1'")
     # 同じ行・同じ種類でまとめる
     groups = {}
     for f in fields:
@@ -210,7 +217,10 @@ def fill(page, prof, agree=False):
         for cb in page.query_selector_all("input[type=checkbox]"):
             try:
                 lab = cb.evaluate("e => (e.labels && e.labels[0] ? e.labels[0].innerText : '') + ' ' + ((e.closest('label,p,div,li')||{}).innerText||'').slice(0,80)")
-                if re.search(r"(同意|規約|個人情報|プライバシー|承諾)", lab) and not re.search(r"(メール|メルマガ|配信|案内を受け)", lab):
+                news = re.search(r"(メール|メルマガ|配信|案内を受け|お知らせ)", lab)
+                member = re.search(r"(会員登録|ファンクラブ|入会|アカウント作成)", lab)
+                if member: continue
+                if (re.search(r"(同意|規約|個人情報|プライバシー|承諾)", lab) and not news) or (news and NEWSLETTER_OPTIN):
                     cb.check(force=True); cb.evaluate("e => e.dataset.kenshoFilled = '1'")
             except Exception: continue
     return filled

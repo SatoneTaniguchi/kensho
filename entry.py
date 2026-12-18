@@ -111,6 +111,7 @@ def check_blockers(page, cfg):
     return ""
 
 def fill(page, prof, cfg):
+    formfill.NEWSLETTER_OPTIN = bool(cfg.get("newsletter_optin", True))
     return formfill.fill(page, prof, agree=bool(prof.get("agree_terms")))
 
 SUBMIT_TEXT = re.compile(r"(送信|応募|確認|次へ|エントリー|申し込|申込|進む|完了|登録する)")
