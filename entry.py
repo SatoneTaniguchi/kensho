@@ -27,6 +27,7 @@ RULES = [
 CAPTCHA_SELECTORS = ["iframe[src*='recaptcha']", "iframe[src*='hcaptcha']", ".g-recaptcha", ".h-captcha", "[class*='captcha' i]"]
 class CaptchaNeeded(RuntimeError): pass
 class ManualNeeded(RuntimeError): pass
+class AlreadyEntered(RuntimeError): pass
 BLOCK_SELECTORS = ["iframe[src*='recaptcha']", "iframe[src*='hcaptcha']", ".g-recaptcha",
                    ".h-captcha", "[class*='captcha' i]", "input[type=password]"]
 
@@ -246,7 +247,7 @@ def scrub(text, prof):
     for k, v in (prof or {}).items():
         if k in ("agree_terms", "gender", "age", "birth_year", "birth_month", "birth_day", "survey_notes") or v in (None, ""): continue
         s = str(v).strip(); vals.add(s); vals.add(re.sub(r"\D", "", s) if re.search(r"\d{3,}", s) else s)
-        vals.update(p for p in re.split(r"[\s　\-]+", s) if len(p) >= 2)
+        vals.update(p for p in re.split(r"[\s　\-]+", s) if len(p) >= 2 and not (p.isdigit() and len(p) < 4))
     for s in sorted((v for v in vals if v and len(v) >= 2), key=len, reverse=True):
         t = t.replace(s, "＊")
     t = re.sub(r"\d{2,4}[-－]\d{2,4}[-－]\d{3,4}", "＊", t)       # 電話番号らしきもの
@@ -296,11 +297,16 @@ def run(args):
                 ok, why = host_ok(c["entry_url"], cfg)
                 if not ok: raise RuntimeError(why)
                 goto(page, c["entry_url"], cfg)
+                body0 = page.inner_text("body")[:20000].lower()
+                hit = next((ws for ws in already if all(w.lower() in body0 for w in ws)), None)
+                if hit: raise AlreadyEntered("他のサービス等で応募済み(ページ内に「" + " ".join(hit) + "」)")
                 if why := check_blockers(page, cfg): raise RuntimeError(why)
                 if find_form_page(page, cfg):
                     if not form_host_ok(page.url, cfg): raise RuntimeError("フォームが許可外ドメインに移動")
                     if why := check_blockers(page, cfg): raise RuntimeError(why)
                 status, note, qa = wizard(top, page, c, prof, cfg, auto)
+            except AlreadyEntered as e:
+                status, note = "skipped", str(e)
             except (CaptchaNeeded, ManualNeeded) as e:
                 status, note = "captcha", str(e)
             except Exception as e:
