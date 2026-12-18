@@ -23,6 +23,7 @@ SCAN_JS = r"""() => {
     if (['hidden','submit','button','image','reset','file','password','checkbox'].includes(t)) return;
     if (!vis(e) || e.disabled || e.readOnly) return;
     if (e.tabIndex < 0 || e.getAttribute('aria-hidden') === 'true' || /honeypot|hp_|trap|dummy/i.test(e.name + ' ' + e.className)) return;
+    if (/ignore this field|入力しないで|human/i.test((e.labels && e.labels[0] ? e.labels[0].innerText : '') + ' ' + (e.placeholder || ''))) return;
     const r = rowOf(e); if (r && !rows.has(r)) rows.set(r, rid++);
     e.dataset.kenshoI = String(i);
     out.push({ i, tag: e.tagName.toLowerCase(), type: t,
@@ -37,7 +38,11 @@ SCAN_JS = r"""() => {
 
 NOT_PERSONAL = r"(会社|企業|学校|店舗|団体|勤務|ニックネーム|nickname|ペンネーム|お子様|子ども|子供|ご家族|紹介者|コメント|感想|ご意見|質問|アンケート|理由|メッセージ)"
 
+PH_HINT = {"山田": "name", "太郎": "name", "やまだ": "kana", "たろう": "kana", "ヤマダ": "kana", "タロウ": "kana",
+           "mail@example.com": "email", "example@": "email", "09012345678": "phone", "090-1234-5678": "phone", "1234567": "zip", "123-4567": "zip"}
 def classify(f):
+    for k, v in PH_HINT.items():
+        if f["ph"].strip().startswith(k): return v
     a = (f["attrs"] + " " + f["ph"]).lower(); lab = f["label"] + " " + f["own"]; both = a + " " + lab
     if re.search(NOT_PERSONAL, lab, re.I): return None
     if f["type"] == "radio":
@@ -149,7 +154,23 @@ def fill(page, prof, agree=False):
     groups = {}
     for f in fields:
         if f["key"] and f["type"] != "radio": groups.setdefault((f["row"], f["key"]), []).append(f)
-    for (row, key), fs in groups.items():
+    import time as _t
+    order = sorted(groups.items(), key=lambda kv: 0 if kv[0][1] == "zip" else 1)
+    auto_city = ""
+    for (row, key), fs in order:
+        if key in ("city", "address") and not auto_city:
+            _t.sleep(1.0)   # 郵便番号から住所が自動入力されるのを待つ
+            for g in fields:
+                if g["key"] == "city":
+                    try: auto_city = page.eval_on_selector(f'[data-kensho-i="{g["i"]}"]', "e => e.value") or ""
+                    except Exception: pass
+        if key == "city" and auto_city.replace(" ", "").startswith(str(prof.get("city", ""))):
+            v0 = auto_city.replace(" ", "").replace("　", "")
+            page.fill(f'[data-kensho-i="{fs[0]["i"]}"]', v0); filled += 1; continue
+        if key == "address" and auto_city:
+            town = auto_city.replace(" ", "").replace("　", "")[len(str(prof.get("city", ""))):]
+            if town and str(prof.get("address", "")).startswith(town):
+                prof = dict(prof, address=str(prof["address"])[len(town):])
         if key == "email": vals = [prof.get("email", "")] * len(fs)   # 確認用欄も同じ
         else: vals = values_for(key, fs, prof)
         if key == "birth" and len(fs) >= 3:
