@@ -6,7 +6,7 @@
 import os, re, sys, time, yaml, argparse
 from playwright.sync_api import sync_playwright
 from db import connect
-import json, survey, formfill, prefs
+import json, survey, formfill, prefs, gforms
 
 # (プロフィールのキー, フォーム項目の手がかりとなる語)  上から順に評価
 RULES = [
@@ -194,7 +194,7 @@ def already_entered(c, rules):
     text = " ".join(str(c[k] or "") for k in ("title", "entry_url", "koubo_url")).lower()
     return any(all(w.lower() in text for w in ws) for ws in rules)
 
-DONE = re.compile(r"(応募(が|を)?(完了|受け付け)|受け付けました|受付けました|受付完了|送信(が)?完了|送信しました|ご応募ありがとう|ありがとうございました|thank you)", re.I)
+DONE = re.compile(r"(回答を記録しました|応募(が|を)?(完了|受け付け)|受け付けました|受付けました|受付完了|送信(が)?完了|送信しました|ご応募ありがとう|ありがとうございました|thank you)", re.I)
 ERR = re.compile(r"(入力してください|選択してください|正しく入力|入力エラー|エラーがあります|入力内容に誤り|不正解|正解ではありません)")
 
 def safe_click(el):
@@ -209,16 +209,32 @@ def wizard(top, page, c, prof, cfg, auto):
         page = form_frame(top, cfg) if not is_form(top) else top
         if why := check_blockers(top, cfg): raise RuntimeError(why)
         if page is not top and (why := check_blockers(page, cfg)): raise RuntimeError("iframe: " + why)
-        n = fill(page, prof, cfg); filled_total += n
-        qs = survey.collect(page, None)
+        if gforms.is_gform(page):
+            n, gqs = gforms.fill(page, prof); filled_total += n
+            if prof.get("agree_terms"): pass
+            qs = [dict(id=str(q["i"]), kind=q["kind"], question=q["title"], options=q["options"], required=q["required"], _g=q) for q in gqs]
+        else:
+            n = fill(page, prof, cfg); filled_total += n
+            qs = survey.collect(page, None)
         if qs:
             # アンケート・クイズの必須回答は、自動では作らず「Claudeがチャットで仕上げる」枠に回す
             req = [q for q in qs if q["required"]]
-            try: ans = survey.answer(qs, context + "\n" + page.inner_text("body"), c["title"] or "", prof, cfg)
+            try: ans = survey.answer([{k: v for k, v in q.items() if k != "_g"} for q in qs], context + "\n" + page.inner_text("body"), c["title"] or "", prof, cfg)
             except Exception as ex:
                 if req: raise ManualNeeded(f"アンケート/クイズあり({len(req)}問): Claudeが仕上げ({str(ex)[:40]})")
                 ans = {}
-            qa, missing = survey.apply(page, qs, ans); qa_all += qa
+            if gforms.is_gform(page):
+                qa, missing = [], []
+                for q in qs:
+                    v = ans.get(q["id"])
+                    if v in (None, "", []):
+                        if q["required"]: missing.append(q["question"][:40])
+                        continue
+                    try: gforms.choose(page, q["_g"], v); qa.append({"q": q["question"][:120], "a": v})
+                    except Exception: missing.append(q["question"][:40]) if q["required"] else None
+            else:
+                qa, missing = survey.apply(page, qs, ans)
+            qa_all += qa
             if missing: raise ManualNeeded(f"AIが答えられない必須質問あり: Claudeが仕上げ {missing[:2]}")
         empty = [hint(el)[:25] for el in page.query_selector_all("[required]:not([type=checkbox]):not([type=radio])")
                  if el.is_visible() and not el.evaluate("e => e.value")]
