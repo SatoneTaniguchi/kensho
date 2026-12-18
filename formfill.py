@@ -22,6 +22,7 @@ SCAN_JS = r"""() => {
     const t = (e.type || e.tagName).toLowerCase();
     if (['hidden','submit','button','image','reset','file','password','checkbox'].includes(t)) return;
     if (!vis(e) || e.disabled || e.readOnly) return;
+    const fm = e.closest('form'); if (fm && /(役に立ちましたか|見つけやすかったですか|ページの評価|サイト内検索)/.test(fm.innerText.slice(0, 400))) return;
     if (e.tabIndex < 0 || e.getAttribute('aria-hidden') === 'true' || /honeypot|hp_|trap|dummy/i.test(e.name + ' ' + e.className)) return;
     if (/ignore this field|入力しないで|human/i.test((e.labels && e.labels[0] ? e.labels[0].innerText : '') + ' ' + (e.placeholder || ''))) return;
     const r = rowOf(e); if (r && !rows.has(r)) rows.set(r, rid++);

@@ -127,7 +127,13 @@ def radio_groups(page):
     try: return page.evaluate("() => new Set([...document.querySelectorAll('input[type=radio]')].filter(e => e.offsetParent !== null || e.getClientRects().length).map(e => e.name)).size")
     except Exception: return 0
 
+NOT_ENTRY = re.compile(r"(役に立ちましたか|見つけやすかったですか|このページに関する|ページの評価|サイト内検索|お問い合わせフォーム)")
 def is_form(page):
+    if re.search(r"(feedback|enquete_site|contact|inquiry|toiawase|search)", page.url or "", re.I): return False
+    try:
+        forms = page.evaluate("() => [...document.querySelectorAll('form')].map(f => f.innerText.slice(0, 400))")
+        if forms and all(NOT_ENTRY.search(t) for t in forms): return False
+    except Exception: pass
     return count_inputs(page) >= 3 or (radio_groups(page) >= 1 and find_submit(page) is not None) or count_inputs(page) + radio_groups(page) >= 2
 
 def is_form_any(page, cfg):
@@ -320,6 +326,9 @@ def run(args):
                 hit = next((ws for ws in already if all(w.lower() in body0 for w in ws)), None)
                 if hit: raise AlreadyEntered("他のサービス等で応募済み(ページ内に「" + " ".join(hit) + "」)")
                 if why := region.restricted(page.inner_text("body")[:20000], prof.get("prefecture", "")): raise AlreadyEntered(why)
+                if re.search(r"フリーメール(アドレス)?(を除く|は(ご)?(利用|使用)?(不可|できません|お断り)|不可)", page.inner_text("body")[:20000]) and \
+                   re.search(r"@(gmail|yahoo|ymail|outlook|hotmail|icloud|me|live|aol)\.", str(prof.get("email", "")), re.I):
+                    raise AlreadyEntered("フリーメール不可のため対象外")
                 if why := check_blockers(page, cfg): raise RuntimeError(why)
                 if find_form_page(page, cfg):
                     if not form_host_ok(page.url, cfg): raise RuntimeError("フォームが許可外ドメインに移動")
