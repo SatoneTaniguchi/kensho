@@ -2,10 +2,12 @@
 
 失敗・未確認のものは、URLから手動で応募できます。
 
-## 🧩 Claudeと仕上げる(reCAPTCHA・アンケート・クイズあり。Claude がChromeで入力、確認と送信はご自身で)(19件)
+## 🧩 Claudeと仕上げる(reCAPTCHA・アンケート・クイズあり。Claude がChromeで入力、確認と送信はご自身で)(21件)
 
 | 更新 | 懸賞 | 締切 | 結果・理由 | 応募先 |
 |---|---|---|---|---|
+| 2026-12-19 03:18 | [一週間分のロカボナッツ 10周年記念キャンペーン](https://koubo.jp/contest/403154) | 2027-02-28 | AIが答えられない必須質問あり: Claudeが仕上げ ['応募規約および個人情報の取り扱いについて'] | [開く](https://www.delta-i.co.jp/special-locabo/) |
+| 2026-12-19 03:09 | [「VOGUE BEAUTY AWARDS 2026」開催記念キャンペーン](https://koubo.jp/contest/422398) | 2027-01-03 | reCAPTCHAなどの確認あり: 手動で仕上げ | [開く](https://www.vogue.co.jp/article/present-campaign-vba2026?utm_source=twitter&utm_medium=social&utm_campaign=dhtwitter&utm_content=null) |
 | 2026-12-18 17:41 | [東京都道路整備保全公社「TR-mag.」読者プレゼント](https://koubo.jp/contest/407287) | 2027-01-29 | 送信前チェックで不一致のため未送信: Claudeが仕上げ ['住所欄に番地がない(市区町村 必須 city)'] | [開く](https://tr-mag.jp/85/present.html#852) |
 | 2026-12-18 17:37 | [『Kids Well-being』VOL.03/2026年秋号《“国際教育”最新](https://koubo.jp/contest/424225) | 2026-12-20 | reCAPTCHAなどの確認あり: 手動で仕上げ | [開く](https://kidswellbeing.jp/49828/#802) |
 | 2026-12-18 17:25 | [11月のプレゼントクイズ](https://jakikuchi.jp/category/break-time/present-quiz) |  | 送信前チェックで不一致のため未送信: Claudeが仕上げ ['郵便番号欄の値が違う( addr 住所 ※ 〒)'] | [開く](https://jakikuchi.jp/174949.html) |
@@ -26,7 +28,7 @@
 | 2026-12-17 17:00 | [モニター募集](https://www.biteki.com/present/) |  | reCAPTCHAなどの確認あり: 手動で仕上げ | [開く](https://www.biteki.com/present/11626/) |
 | 2026-12-17 16:57 | [めんつゆ選びで重視するのは「味」67.1％「値段」62.5%｜LDK読者1,04](https://360life.shinyusha.co.jp/) |  | reCAPTCHAなどの確認あり: 手動で仕上げ | [開く](https://360life.shinyusha.co.jp/articles/-/57117) |
 
-## ✅ 応募済み(16件)
+## ✅ 応募済み(17件)
 
 | 更新 | 懸賞 | 締切 | 結果・理由 | 応募先 |
 |---|---|---|---|---|
@@ -46,6 +48,7 @@
 | 2026-12-17 17:29 | [伯方の塩 バスソルト (10名様) (伯方塩業)](https://lucky.jp/rdou.php?oid=40685) |  | 手動で送信(CAPTCHA) | [開く](https://www.hakatanoshio.co.jp/topics/) |
 | 2026-12-17 17:29 | [プロ クオリティシリーズ3種セット(50名様) (ハウス食品)](https://lucky.jp/rdou.php?oid=40753) |  | 手動で送信(CAPTCHA) | [開く](https://housefoods.jp/products/special/proquality/promo.html) |
 | 2026-12-17 16:55 | [図書カードネットギフト2000円分（30名様） (日本図書普及)](https://lucky.jp/rdou.php?oid=4780) |  | 手動で送信(CAPTCHA) | [開く](https://www.toshocard.com/booktopics/quiz/) |
+| 2026-12-17 16:44 | [茨城をたべよう　第625回プレゼント企画　ラ・リヴィエ・ドゥ・サーブル【DUO ](https://koubo.jp/contest/423028) | 2026-12-20 | 手動で送信(CAPTCHA) | [開く](https://www.ibaraki-shokusai.net/present) |
 
 ## ⚠️ 送信したが完了未確認(5件)
 
@@ -64,21 +67,37 @@
 
 </details>
 
-## ❌ 失敗(67件)
+## ❌ 失敗(79件)
 
 | 更新 | 懸賞 | 締切 | 結果・理由 | 応募先 |
 |---|---|---|---|---|
-| 2026-12-18 17:42 | [カミカゼ賞　2027春](https://koubo.jp/contest/424385) | 2027-04-30 | [再] 入力欄を十分に特定できず見送り(0項目) [フォーム0個/入力欄0/iframe0] https://inquiry.futabasha.co.jp/action_post/kamikaze2027/about 候補リンク:[['双 | [開く](https://inquiry.futabasha.co.jp/action_post/kamikaze2027/about) |
-| 2026-12-18 17:42 | [第2弾 HOKKAIDO LOVE!プレゼントキャンペーン](https://koubo.jp/contest/409168) | 2027-01-31 | [再] 入力欄を十分に特定できず見送り(0項目) [フォーム0個/入力欄0/iframe0] https://www.visit-hokkaido.jp/fuyutabi2026-cp/ 候補リンク:[['賞品紹介&応募方法', 'http | [開く](https://www.visit-hokkaido.jp/fuyutabi2026-cp/#259) |
-| 2026-12-18 17:41 | [第5回「日本みどりのゆび舞台芸術賞」](https://koubo.jp/contest/423276) | 2027-01-31 | Page.goto: Download is starting Call log:   - navigating to "https://np-foundation.or.jp/information/media/5th_midorinoy | [開く](https://np-foundation.or.jp/information/000445.html) |
+| 2026-12-19 03:18 | [カミカゼ賞　2027春](https://koubo.jp/contest/424385) | 2027-04-30 | [再] 入力欄を十分に特定できず見送り(0項目) [フォーム0個/入力欄0/iframe0] https://inquiry.futabasha.co.jp/action_post/kamikaze2027/about 候補リンク:[['双 | [開く](https://inquiry.futabasha.co.jp/action_post/kamikaze2027/about) |
+| 2026-12-19 03:17 | [CREA【ペア宿泊券をプレゼント】ラグジュアリーゴルフリゾート「PGMホテルリゾ](https://koubo.jp/contest/422377) | 2027-02-26 | 個人情報の入力欄にたどり着けず [フォーム2個/入力欄1/iframe2] https://crea.bunshun.jp/articles/-/60832 候補リンク:[['CREAからのお知らせ', 'https://crea.buns | [開く](https://crea.bunshun.jp/articles/-/60832#977) |
+| 2026-12-19 03:12 | [異能vation 2026年度ジェネレーションアワード](https://koubo.jp/contest/404021) | 2027-01-31 | 入力欄を十分に特定できず見送り(0項目) [フォーム0個/入力欄0/iframe0] https://inno-vation.jp/ 候補リンク:[['メールアドレス登録', 'https://form.inno-vation.jp/'], | [開く](https://inno-vation.jp/) |
+| 2026-12-19 03:12 | [第2弾 HOKKAIDO LOVE!プレゼントキャンペーン](https://koubo.jp/contest/409168) | 2027-01-31 | [再] 入力欄を十分に特定できず見送り(0項目) [フォーム0個/入力欄0/iframe0] https://www.visit-hokkaido.jp/fuyutabi2026-cp/ 候補リンク:[['賞品紹介&応募方法', 'http | [開く](https://www.visit-hokkaido.jp/fuyutabi2026-cp/#259) |
+| 2026-12-19 03:11 | [エシカルいばらき　「エシカル度チェック」キャンペーン2026](https://koubo.jp/contest/422122) | 2027-01-31 | 入力欄を十分に特定できず見送り(0項目) [フォーム0個/入力欄0/iframe0] https://ethical-ibaraki.pref.ibaraki.jp/ 候補リンク:[['エシカルクイズバナー', 'https://ethic | [開く](https://ethical-ibaraki.pref.ibaraki.jp/) |
+| 2026-12-19 03:11 | [第5回「日本みどりのゆび舞台芸術賞」](https://koubo.jp/contest/423276) | 2027-01-31 | [再] Page.goto: Download is starting Call log:   - navigating to "https://np-foundation.or.jp/information/media/5th_midor | [開く](https://np-foundation.or.jp/information/000445.html) |
+| 2026-12-19 03:11 | [水戸市協働事業提案制度「わくわくプロジェクト」](https://koubo.jp/contest/403723) | 2027-01-13 | 個人情報の入力欄にたどり着けず [フォーム2個/入力欄1/iframe2] https://www.city.mito.lg.jp/search.html 候補リンク:[] | [開く](https://www.city.mito.lg.jp/site/commit-hiroba/1953.html) |
+| 2026-12-19 03:09 | [旬を味わう！新潟県産促成山菜プレゼントキャンぺーン](https://koubo.jp/contest/423029) | 2027-01-13 | 許可外ドメインへ移動: www.google.com | [開く](https://www.zennoh.or.jp/nt/news/2026/111890.html) |
+| 2026-12-19 03:09 | [JA新いわて　今月のプレゼントクイズ](https://koubo.jp/contest/422599) | 2027-01-10 | 入力欄を十分に特定できず見送り(0項目) [フォーム2個/入力欄3/iframe0] https://www.jaiwate.or.jp/shin-iwate/present/ 候補リンク:[['', 'https://www.jaiwat | [開く](https://www.jaiwate.or.jp/shin-iwate/present/) |
+| 2026-12-19 03:09 | [2026冬号プレゼントキャンペーン](https://koubo.jp/contest/423393) | 2027-01-04 | [再] 入力欄を十分に特定できず見送り(0項目) [フォーム2個/入力欄1/iframe5] https://nakano-kinoko.com/news/6330 候補リンク:[['【2026冬号プレゼントキャン', 'https://n | [開く](https://nakano-kinoko.com/news/6330#378) |
+| 2026-12-19 03:08 | [カロフルキャンペーン第4弾](https://koubo.jp/contest/421708) | 2026-12-31 | [再] 入力欄を十分に特定できず見送り(0項目) [フォーム0個/入力欄0/iframe0] https://www.corolla-si.co.jp/coroful_cp/index.html 候補リンク:[['#カロフルの応募はコチラか | [開く](https://www.corolla-si.co.jp/coroful_cp/index.html) |
+| 2026-12-19 03:08 | [「ハキラ」　牧場の朝ヨーグルト風味、いちごヨーグルト風味発売記念キャンペーン](https://koubo.jp/contest/422015) | 2026-12-31 | 入力欄を十分に特定できず見送り(0項目) [フォーム2個/入力欄0/iframe0] https://www.mamecomi.jp/trial/302/detail 候補リンク:[['無料会員登録', 'https://www.mamec | [開く](https://www.mamecomi.jp/trial/302/detail#749) |
+| 2026-12-19 03:08 | [山形県産銘柄豚キャンペーン2026](https://koubo.jp/contest/422104) | 2026-12-31 | 個人情報の入力欄にたどり着けず [フォーム1個/入力欄1/iframe0] https://www.yamagata.nmai.org/oishii/information/261201/info.html 候補リンク:[['今月のプレゼン | [開く](https://www.yamagata.nmai.org/oishii/information/261201/info.html) |
+| 2026-12-19 03:07 | [最新＆人気アイテムプレゼントキャンペーン](https://koubo.jp/contest/424381) | 2026-12-31 | [再] 入力欄を十分に特定できず見送り(0項目) [フォーム0個/入力欄0/iframe3] https://www.golfdigest.co.jp/special/discover/sansan/2026/quiz/12/ 候補リンク: | [開く](https://www.golfdigest.co.jp/special/discover/sansan/2026/quiz/12/#096) |
+| 2026-12-19 03:07 | [(名称未取得)](https://koubo.jp/contest/425274) | 2026-12-31 | [再] 入力欄を十分に特定できず見送り(0項目) [フォーム0個/入力欄0/iframe0] https://www.mothers.or.jp/newssingle/20261215campaign 候補リンク:[['らくのうマザーズの宅 | [開く](https://www.mothers.or.jp/newssingle/20261215campaign) |
+| 2026-12-19 03:06 | [「THE ANSWER（ジアンサー）」プレゼント企画](https://koubo.jp/contest/422105) | 2026-12-28 | 主催者名(MimiBe)がページに見当たらないため見送り | [開く](https://mimitv.jp/campaign/27883#750) |
+| 2026-12-19 03:06 | [いい住まい研究プロジェクト](https://koubo.jp/contest/407724) | 2026-12-24 | [再] 入力欄を十分に特定できず見送り(0項目) [フォーム0個/入力欄0/iframe0] https://www.misawa.co.jp/homelounge/library/homeclub/research/ 候補リンク:[] | [開く](https://www.misawa.co.jp/homelounge/library/homeclub/research/#808) |
+| 2026-12-19 03:06 | [ヤマモリ　マイベストチョイスアワード　釜飯の素部門第1弾](https://koubo.jp/contest/422107) | 2026-12-23 | 入力欄を十分に特定できず見送り(0項目) [フォーム3個/入力欄0/iframe6] https://yamamori-official-ecshop.jp/pages/award_kamameshi01 候補リンク:[['投票する', ' | [開く](https://yamamori-official-ecshop.jp/pages/award_kamameshi01#740) |
+| 2026-12-19 03:06 | [冬アスパラガス（400g）(2名様) (JA新いわて)](https://lucky.jp/rdou.php?oid=8862) |  | [再] 入力欄を十分に特定できず見送り(0項目) [フォーム2個/入力欄3/iframe0] https://www.jaiwate.or.jp/shin-iwate/present/ 候補リンク:[['', 'https://www.ja | [開く](https://www.jaiwate.or.jp/shin-iwate/present/) |
+| 2026-12-19 03:06 | [「知れば知るほど！ソフトバンクの株」クイズキャンペーン](https://koubo.jp/contest/418144) | 2027-01-31 | [再] 入力欄を十分に特定できず見送り(0項目) [フォーム0個/入力欄0/iframe0] https://www.softbank.jp/corp/special/shareholders/equity-story/quiz/ 候補リン | [開く](https://www.softbank.jp/corp/special/shareholders/equity-story/quiz/#389) |
+| 2026-12-19 03:06 | [すすめ、さくのう！キャンペーン2026](https://koubo.jp/contest/422071) | 2027-01-12 | 入力欄を十分に特定できず見送り(0項目) [フォーム0個/入力欄0/iframe0] https://hosty-go-rakunou.jp/ 候補リンク:[] | [開く](https://hosty-go-rakunou.jp/#806) |
+| 2026-12-19 03:06 | [SKYWARD今月のアンケート・プレゼント](https://koubo.jp/contest/423260) | 2027-01-05 | [再] 購入・決済・費用の可能性: 送料 | [開く](https://www.jalbrand.co.jp/skyward202612/#155) |
+| 2026-12-19 03:06 | [【最大10万pt】こどもNISA開始記念キャンペーン](https://koubo.jp/contest/404812) | 2026-12-25 | 入力欄を十分に特定できず見送り(0項目) [フォーム0個/入力欄0/iframe0] https://info.monex.co.jp/news/2026/20261102_02.html 候補リンク:[] | [開く](https://info.monex.co.jp/news/2026/20261102_02.html#215) |
+| 2026-12-19 03:06 | [送って当たる！総額100万円年賀状お年玉キャンペーン](https://koubo.jp/contest/409828) | 2027-01-11 | [再] 入力欄を十分に特定できず見送り(0項目) [フォーム0個/入力欄0/iframe0] https://www.ecorica.jp/promotion/ 候補リンク:[['応募方法', 'https://www.ecorica.jp | [開く](https://www.ecorica.jp/promotion/#456) |
 | 2026-12-18 17:41 | [2026年下半期 DEPACOベストコスメプレゼントキャンペーン](https://koubo.jp/contest/423464) | 2027-01-10 | 主催者名(大丸松坂屋百)がページに見当たらないため見送り | [開く](https://depaco.daimaru-matsuzakaya.jp/shop/pages/snscampaign_bestcosme2612.aspx) |
-| 2026-12-18 17:40 | [2026冬号プレゼントキャンペーン](https://koubo.jp/contest/423393) | 2027-01-04 | 入力欄を十分に特定できず見送り(0項目) [フォーム2個/入力欄1/iframe5] https://nakano-kinoko.com/news/6330 候補リンク:[['【2026冬号プレゼントキャン', 'https://nakan | [開く](https://nakano-kinoko.com/news/6330#378) |
-| 2026-12-18 17:40 | [カロフルキャンペーン第4弾](https://koubo.jp/contest/421708) | 2026-12-31 | [再] 入力欄を十分に特定できず見送り(0項目) [フォーム0個/入力欄0/iframe0] https://www.corolla-si.co.jp/coroful_cp/index.html 候補リンク:[['#カロフルの応募はコチラか | [開く](https://www.corolla-si.co.jp/coroful_cp/index.html) |
 | 2026-12-18 17:40 | [Tokyofm　今月のプレゼント](https://koubo.jp/contest/423270) | 2026-12-31 | 送信ボタンが見つからない(画面1) https://www.tfm.co.jp/present/ | [開く](https://www.tfm.co.jp/present/) |
-| 2026-12-18 17:38 | [最新＆人気アイテムプレゼントキャンペーン](https://koubo.jp/contest/424381) | 2026-12-31 | [再] 入力欄を十分に特定できず見送り(0項目) [フォーム0個/入力欄0/iframe3] https://www.golfdigest.co.jp/special/discover/sansan/2026/quiz/12/ 候補リンク: | [開く](https://www.golfdigest.co.jp/special/discover/sansan/2026/quiz/12/#096) |
-| 2026-12-18 17:38 | [(名称未取得)](https://koubo.jp/contest/425274) | 2026-12-31 | [再] 入力欄を十分に特定できず見送り(0項目) [フォーム0個/入力欄0/iframe0] https://www.mothers.or.jp/newssingle/20261215campaign 候補リンク:[['らくのうマザーズの宅 | [開く](https://www.mothers.or.jp/newssingle/20261215campaign) |
 | 2026-12-18 17:38 | [Volkswagen TREASURES ～年末スペシャルエディション～](https://koubo.jp/contest/423271) | 2026-12-27 | Page.check: Clicking the checkbox did not change its state Call log:   - waiting for locator("[data-kensho-i=\"7\"]")    | [開く](https://www.tfm.co.jp/f/treasures/special_edition) |
-| 2026-12-18 17:37 | [いい住まい研究プロジェクト](https://koubo.jp/contest/407724) | 2026-12-24 | 入力欄を十分に特定できず見送り(0項目) [フォーム0個/入力欄0/iframe0] https://www.misawa.co.jp/homelounge/library/homeclub/research/ 候補リンク:[] | [開く](https://www.misawa.co.jp/homelounge/library/homeclub/research/#808) |
 | 2026-12-18 17:36 | [10月のプレゼントクイズ](https://jakikuchi.jp/category/break-time/present-quiz) |  | 送信ボタンが見つからない(画面1) https://jakikuchi.jp/148213.html | [開く](https://jakikuchi.jp/148213.html) |
 | 2026-12-18 17:34 | [11月のプレゼントクイズ](https://jakikuchi.jp/category/break-time/present-quiz) |  | 送信ボタンが見つからない(画面1) https://jakikuchi.jp/150186.html | [開く](https://jakikuchi.jp/150186.html) |
 | 2026-12-18 17:34 | [12月のプレゼントクイズ](https://jakikuchi.jp/category/break-time/present-quiz) |  | 送信ボタンが見つからない(画面1) https://jakikuchi.jp/152228.html | [開く](https://jakikuchi.jp/152228.html) |
@@ -92,13 +111,9 @@
 | 2026-12-18 17:27 | [8月のプレゼントクイズ](https://jakikuchi.jp/category/break-time/present-quiz) |  | 送信ボタンが見つからない(画面1) https://jakikuchi.jp/168689.html | [開く](https://jakikuchi.jp/168689.html) |
 | 2026-12-18 17:26 | [9月のプレゼントクイズ](https://jakikuchi.jp/category/break-time/present-quiz) |  | 送信ボタンが見つからない(画面1) https://jakikuchi.jp/170925.html | [開く](https://jakikuchi.jp/170925.html) |
 | 2026-12-18 17:25 | [10月のプレゼントクイズ](https://jakikuchi.jp/category/break-time/present-quiz) |  | 送信ボタンが見つからない(画面1) https://jakikuchi.jp/172974.html | [開く](https://jakikuchi.jp/172974.html) |
-| 2026-12-18 17:23 | [冬アスパラガス（400g）(2名様) (JA新いわて)](https://lucky.jp/rdou.php?oid=8862) |  | [再] 入力欄を十分に特定できず見送り(0項目) [フォーム2個/入力欄3/iframe0] https://www.jaiwate.or.jp/shin-iwate/present/ 候補リンク:[['', 'https://www.ja | [開く](https://www.jaiwate.or.jp/shin-iwate/present/) |
 | 2026-12-18 17:23 | [新潟県産促成山菜３種（たらの芽、うるい、ふきのとう）詰め合わせ(10名様) (Ｊ](https://lucky.jp/rdou.php?oid=40203) |  | [再] 許可外ドメインへ移動: www.google.com | [開く](https://www.zennoh.or.jp/nt/news/2026/111890.html) |
-| 2026-12-18 17:21 | [「知れば知るほど！ソフトバンクの株」クイズキャンペーン](https://koubo.jp/contest/418144) | 2027-01-31 | [再] 入力欄を十分に特定できず見送り(0項目) [フォーム0個/入力欄0/iframe0] https://www.softbank.jp/corp/special/shareholders/equity-story/quiz/ 候補リン | [開く](https://www.softbank.jp/corp/special/shareholders/equity-story/quiz/#389) |
-| 2026-12-18 17:21 | [SKYWARD今月のアンケート・プレゼント](https://koubo.jp/contest/423260) | 2027-01-05 | [再] 購入・決済・費用の可能性: 送料 | [開く](https://www.jalbrand.co.jp/skyward202612/#155) |
 | 2026-12-18 17:21 | [豪華キャスト＆監督登壇！スペシャルナイトペアご招待企画](https://koubo.jp/contest/423474) | 2026-12-20 | 主催者名(東映)がページに見当たらないため見送り | [開く](https://mw.cinecon.jp/sonzai-movie-premiere/#189) |
 | 2026-12-18 17:21 | [送る人も！受け取る人も！どっちもありがとう祭](https://koubo.jp/contest/423476) | 2027-01-17 | 購入・決済・費用の可能性: クレジットカード | [開く](https://takkyubin-50th-cp.com/hellokitty_campaign_03/#493) |
-| 2026-12-18 17:21 | [送って当たる！総額100万円年賀状お年玉キャンペーン](https://koubo.jp/contest/409828) | 2027-01-11 | [再] 入力欄を十分に特定できず見送り(0項目) [フォーム0個/入力欄0/iframe0] https://www.ecorica.jp/promotion/ 候補リンク:[['応募方法', 'https://www.ecorica.jp | [開く](https://www.ecorica.jp/promotion/#456) |
 | 2026-12-18 03:04 | [Dreamトレイン 2027概要](https://koubo.jp/contest/425602) | 2027-01-31 | 主催者名(PRTIME)がページに見当たらないため見送り | [開く](https://aprildream.jp/dreamtrain2027-entry/) |
 | 2026-12-18 03:04 | [NADESHIKO NIPPON 2027](https://koubo.jp/contest/424877) | 2027-01-31 | 購入・決済・費用の可能性: 参加費 | [開く](https://nadeshiko-nippon.com/entry/) |
 | 2026-12-18 03:03 | [モニプラ【海の精あらしお】プレゼントキャンペーン](https://koubo.jp/contest/425845) | 2027-01-13 | 主催者名(アライドアー)がページに見当たらないため見送り | [開く](https://monipla.jp/uminosei/20261217/#451) |
@@ -146,9 +161,9 @@
 
 | ドメイン | 件数 | 懸賞の例 |
 |---|---|---|
+| www.instagram.com | 15 | 第12回『未来のケアを考える月間』企画 |
 | 1484machinaka.jp | 1 | とよはしキラキラ☆イルミネーション2026 |
 | x.com | 22 | 『に野村知也（しるなり）』公開記念キャンペーン |
-| www.instagram.com | 14 | PISOLA福袋発売記念キャンペーン |
 | www.hottomotto.com | 1 | 『冬の旅プレゼントキャンペーン』 |
 | mailmagazine.agripark.tokyo | 1 | JA東京アグリパーク 第28回プレゼント企画 |
 | ksnmix.jp | 1 | 気仙沼ファンクラブ会員3万人突破記念！「私の好きな気仙沼」コメントキャンペーン |
@@ -169,4 +184,4 @@
 
 ## 集計
 
-captcha: 19 / entered: 16 / entered?: 5 / expired: 849 / failed: 67 / skipped: 1071
+captcha: 21 / entered: 17 / entered?: 5 / expired: 1024 / failed: 79 / skipped: 1131
