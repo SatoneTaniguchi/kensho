@@ -133,7 +133,7 @@ def find_submit(page):
     cands.sort(key=lambda x: -x[0])
     return cands[0][1] if cands else None
 
-ENTRY_LINK = re.compile(r"(応募(する|フォーム|はこちら|画面|ページ)?|エントリー|ご応募|応募に進む|今すぐ応募)")
+ENTRY_LINK = re.compile(r"(応募(する|フォーム|は?(こちら|コチラ)|画面|ページ)?|エントリー|ご応募|応募に進む|今すぐ応募|クイズに(挑戦|チャレンジ)|チャレンジスタート)")
 
 def count_inputs(page):
     return len([el for el in page.query_selector_all("input:not([type=hidden]):not([type=submit]):not([type=checkbox]):not([type=radio]), textarea")
@@ -142,6 +142,11 @@ def count_inputs(page):
 def goto(page, url, cfg):
     page.goto(url, timeout=45000, wait_until="domcontentloaded")
     try: page.wait_for_load_state("networkidle", timeout=10000)
+    except Exception: pass
+    # JSで後から描画されるフォーム(SPA・iframe)向け: 入力欄が0なら最大6秒だけ待つ
+    try:
+        if count_inputs(page) == 0 and not page.query_selector("iframe"):
+            page.wait_for_selector("input:not([type=hidden]), textarea, iframe", timeout=6000)
     except Exception: pass
     time.sleep(cfg["request_interval_sec"])
 
