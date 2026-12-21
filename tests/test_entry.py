@@ -69,3 +69,9 @@ assert entry.form_host_ok("https://ss.nmai.org/x", cfgt) and not entry.form_host
 assert not entry.form_host_ok("https://evil-nmai.org/x", cfgt)
 entry.SESSION_BASES.clear()
 print("PASS5")
+
+# PASS6: Microsoft Forms を応募フォーム置き場として許可
+import entry as _e6
+assert _e6.form_host_ok("https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=x", {}), "MS Forms"
+assert not _e6.form_host_ok("http://forms.cloud.microsoft/x", {}), "http不可"
+print("PASS6")
