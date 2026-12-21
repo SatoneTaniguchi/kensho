@@ -290,6 +290,23 @@ def sns_only(body):
         return "SNS(X/Instagram/LINE)で応募する懸賞のため対象外(Museの担当)"
     return ""
 
+NEEDS_PROOF = re.compile(r"(レシート(の|を)?(画像|写真|撮影|アップロード|添付|送付)|(ご?利用|購入|ご?搭乗)(の)?証明|購入証明|シリアル(コード|ナンバー)(の)?入力|"
+                         r"LINE(公式)?(アカウント)?を(友だち|友達)(追加|登録)の上|友だち追加(が|を)必要|友だち追加して応募)")
+def not_automatable(body):
+    """購入・レシート・LINE友だち追加が前提の懸賞は自動では応募できない(毎回の再試行を避けるため先に除外)。"""
+    m = NEEDS_PROOF.search(body)
+    return f"購入証明・レシート・LINE登録が必要な懸賞のため対象外({m.group(0)[:20]})" if m else ""
+
+class TempDown(Exception): pass
+def under_maintenance(page):
+    """フォーム提供側が緊急メンテナンス中か(入力欄が無く、メンテナンスの告知だけがある)。"""
+    try:
+        t = page.inner_text("body")[:1500]
+        if count_inputs(page) == 0 and re.search(r"(メンテナンス(中|を行なって|を実施)|ただいま.{0,6}メンテ|サービス(を)?一時(停止|休止)|アクセスが集中)", t):
+            return "メンテナンス中のため後で再試行"
+    except Exception: pass
+    return ""
+
 def wizard(top, page, c, prof, cfg, auto):
     """クイズ→個人情報入力→確認→完了 のような複数画面を最大5画面まで進める。"""
     context = (c["title"] or "") + "\n" + top.inner_text("body")[:4000]
@@ -434,17 +451,22 @@ def run(args):
                 if hit: raise AlreadyEntered("他のサービス等で応募済み(ページ内に「" + " ".join(hit) + "」)")
                 if why := notion_log.duplicate(c["title"] or "", page.url): raise AlreadyEntered(why)
                 if why := sns_only(page.inner_text("body")[:20000]): raise AlreadyEntered(why)
+                if why := not_automatable(page.inner_text("body")[:20000]): raise AlreadyEntered(why)
                 if why := region.restricted(page.inner_text("body")[:20000], prof.get("prefecture", "")): raise AlreadyEntered(why)
                 if re.search(r"フリーメール(アドレス)?(を除く|は(ご)?(利用|使用)?(不可|できません|お断り)|不可)", page.inner_text("body")[:20000]) and \
                    re.search(r"@(gmail|yahoo|ymail|outlook|hotmail|icloud|me|live|aol)\.", str(prof.get("email", "")), re.I):
                     raise AlreadyEntered("フリーメール不可のため対象外")
                 if why := check_blockers(page, cfg): raise RuntimeError(why)
+                if why := under_maintenance(page): raise TempDown(why)
                 if find_form_page(page, cfg):
                     if not form_host_ok(page.url, cfg): raise RuntimeError("フォームが許可外ドメインに移動")
                     if why := check_blockers(page, cfg): raise RuntimeError(why)
+                if why := under_maintenance(page): raise TempDown(why)
                 status, note, qa = wizard(top, page, c, prof, cfg, auto)
             except AlreadyEntered as e:
                 status, note = "skipped", str(e)
+            except TempDown as e:
+                status, note = "approved", str(e)   # 失敗にせず、次回また試す
             except (CaptchaNeeded, ManualNeeded) as e:
                 status, note = "captcha", str(e)
             except Exception as e:

@@ -47,3 +47,16 @@ assert "体験" in survey.check_comment({}, "いつも食べています。フ�
 assert survey.check_comment({}, "応援しています。", page, prof) == "短すぎる"
 assert "触れていない" in survey.check_comment({}, "素敵な企画をありがとうございます。いつも楽しく拝見しております。これからも素晴らしい企画を期待しています。当選を心から願っております、よろしくお願いします。", page, prof)
 print("PASS3")
+# 自動では取れない懸賞の判定(購入証明・LINE登録)と、メンテナンス中の検出
+assert entry.not_automatable("応募には対象交通機関のご利用証明が必要です。ご搭乗券を添付"), "利用証明"
+assert entry.not_automatable("レシートの画像をアップロードしてください")
+assert entry.not_automatable("公式LINEアカウントを友だち追加して応募")
+assert entry.not_automatable("お名前とメールアドレスを入力して応募してください") == ""
+with sync_playwright() as p:
+    b = p.chromium.launch(); pg = b.new_page()
+    pg.set_content("<body>ただいま、12月11日から緊急メンテナンスを行なっております。</body>")
+    assert entry.under_maintenance(pg), "メンテ検出"
+    pg.set_content("<body><h1>メンテナンスのお知らせ</h1><form><input name=a><input name=b><input name=c></form></body>")
+    assert entry.under_maintenance(pg) == "", "入力欄があればメンテ扱いにしない"
+    b.close()
+print("PASS4")
