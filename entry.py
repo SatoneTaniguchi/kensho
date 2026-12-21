@@ -24,6 +24,7 @@ RULES = [
     ("age", r"(age|年齢)"),
     ("x_account", r"(twitter|x.?アカウント|Xアカウント|ツイッター|SNS.*(ID|アカウント))"),
 ]
+ENTRY_REV = 3   # 入力・フォーム検出のコードを改良したら上げる(失敗分を1回だけ再挑戦する)
 CAPTCHA_SELECTORS = ["iframe[src*='recaptcha']", "iframe[src*='hcaptcha']", ".g-recaptcha", ".h-captcha", "[class*='captcha' i]"]
 class CaptchaNeeded(RuntimeError): pass
 class ManualNeeded(RuntimeError): pass
@@ -379,9 +380,14 @@ def run(args):
         ok, why = host_ok(r_["entry_url"], cfg, r_["sponsor"] or "")
         if not ok: db.execute("UPDATE campaigns SET status='skipped', note=? WHERE id=?", (why, r_["id"]))
     db.commit()
-    db.execute("UPDATE campaigns SET status='approved', note='再挑戦' WHERE status='failed' AND (note LIKE '入力欄%' OR note LIKE 'Page.goto%' OR note LIKE '%送料%' OR note LIKE '%NoneType%' OR note LIKE 'AIの%' OR note LIKE 'ElementHandle%')")
-    # 旧AI(終了したサービス)が原因で失敗したものは、Gemini に切り替えたのでもう一度だけ試す
-    db.execute("UPDATE campaigns SET status='approved', note='再挑戦' WHERE status='failed' AND (note LIKE '[再] AIの応答が不正%' OR note LIKE '[再] 入力欄を十分に特定できず%')")
+    # 失敗の再挑戦: 「入力欄が見つからない」などの技術的な失敗だけを、コードを改良した(ENTRY_REV を上げた)ときに1回だけやり直す。
+    # (購入・ログイン・SNS・レシートなど、自動では取れないものは再試行しない)
+    RETRY_REASONS = ("入力欄", "個人情報の入力欄", "Page.goto", "NoneType", "AIの", "ElementHandle", "Timeout")
+    for r_ in db.execute("SELECT id, note FROM campaigns WHERE status='failed'").fetchall():
+        m = re.match(r"^\[再(?:r(\d+))?\]\s*", r_["note"] or ""); body = (r_["note"] or "")[m.end():] if m else (r_["note"] or "")
+        done_rev = int(m.group(1) or 0) if m else -1
+        if any(body.startswith(w) for w in RETRY_REASONS) and done_rev < ENTRY_REV:
+            db.execute("UPDATE campaigns SET status='approved', note='再挑戦' WHERE id=?", (r_["id"],))
     # 以前の記録で CAPTCHA により失敗扱いだったものは「手動で仕上げ」に移す
     db.execute("UPDATE campaigns SET status='captcha', note='reCAPTCHAなどの確認あり: 手動で仕上げ' WHERE status='failed' AND note LIKE '%captcha%'")
     # 手動で送信済み(manual_done.txt にURLを書いたもの)は応募済みにする
@@ -443,7 +449,7 @@ def run(args):
                 status, note = "captcha", str(e)
             except Exception as e:
                 status, note = "failed", str(e)[:200]
-                if c["note"] == "再挑戦": note = "[再] " + note   # 再挑戦は1回まで
+                if c["note"] == "再挑戦": note = f"[再r{ENTRY_REV}] " + note   # 再挑戦は ENTRY_REV ごとに1回まで
             note = scrub(note, prof)
             db.execute("UPDATE campaigns SET status=?, note=?, answers=?, updated=CURRENT_TIMESTAMP WHERE id=?",
                        (status, note, json.dumps(locals().get("qa") or [], ensure_ascii=False), c["id"]))
