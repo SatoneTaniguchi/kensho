@@ -60,3 +60,12 @@ with sync_playwright() as p:
     assert entry.under_maintenance(pg) == "", "入力欄があればメンテ扱いにしない"
     b.close()
 print("PASS4")
+# 応募ページと同じ組織の別サブドメインのフォームを許可する(例: www.yamagata.nmai.org -> ss.nmai.org)
+cfgt = {"blocked_domains": [], "strict_mode": True}
+assert entry.base_domain("www.yamagata.nmai.org") == "nmai.org" and entry.base_domain("www.jaiwate.or.jp") == "jaiwate.or.jp"
+assert not entry.form_host_ok("https://ss.nmai.org/x", cfgt)
+entry.SESSION_BASES.add("nmai.org")
+assert entry.form_host_ok("https://ss.nmai.org/x", cfgt) and not entry.form_host_ok("http://ss.nmai.org/x", cfgt)
+assert not entry.form_host_ok("https://evil-nmai.org/x", cfgt)
+entry.SESSION_BASES.clear()
+print("PASS5")

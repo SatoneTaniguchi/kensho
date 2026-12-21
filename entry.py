@@ -24,7 +24,7 @@ RULES = [
     ("age", r"(age|年齢)"),
     ("x_account", r"(twitter|x.?アカウント|Xアカウント|ツイッター|SNS.*(ID|アカウント))"),
 ]
-ENTRY_REV = 4   # 入力・フォーム検出のコードを改良したら上げる(失敗分を1回だけ再挑戦する)
+ENTRY_REV = 5   # 入力・フォーム検出のコードを改良したら上げる(失敗分を1回だけ再挑戦する)
 CAPTCHA_SELECTORS = ["iframe[src*='recaptcha']", "iframe[src*='hcaptcha']", ".g-recaptcha", ".h-captcha", "[class*='captcha' i]"]
 class CaptchaNeeded(RuntimeError): pass
 class ManualNeeded(RuntimeError): pass
@@ -55,6 +55,10 @@ FREE_HOSTS = ("x.com", "twitter.com", "instagram.com", "facebook.com", "tiktok.c
               "ameblo.jp", "fc2.com", "coocan.jp", "wixsite.com", "jimdofree.com", "jimdo.com", "note.com", "hatenablog.com",
               "blogspot.com", "wordpress.com", "livedoor.jp", "seesaa.net", "peraichi.com", "studio.site", "base.shop", "stores.jp")
 SESSION_TRUSTED = set()   # 応募中の懸賞で主催者名を確認できたドメイン
+SESSION_BASES = set()     # 応募中の懸賞ページ(許可済み)の登録ドメイン。同じ組織の別サブドメインのフォーム(例: ss.nmai.org)を許可する
+def base_domain(h):
+    p = (h or "").lower().split(".")
+    return ".".join(p[-3:]) if len(p) >= 3 and ".".join(p[-2:]) in ("co.jp", "or.jp", "ne.jp", "go.jp", "lg.jp", "ac.jp", "ed.jp") else ".".join(p[-2:])
 
 def sponsor_core(s):
     s = re.sub(r"(株式会社|有限会社|合同会社|（株）|\(株\)|一般|公益|社団法人|財団法人|[\s　・])", "", s or "")
@@ -85,6 +89,8 @@ def form_host_ok(url, cfg):
     h = (urlparse(url).hostname or "").lower()
     if urlparse(url).scheme == "https" and any(under(h, d) for d in FORM_PLATFORMS):
         return (not h.endswith("docs.google.com")) or "/forms/" in url
+    u = urlparse(url)
+    if u.scheme == "https" and h and base_domain(h) in SESSION_BASES: return True
     return host_ok(url, cfg)[0]
 
 def check_blockers(page, cfg):
@@ -447,10 +453,11 @@ def run(args):
                 db.execute("UPDATE campaigns SET status='skipped', note='他のサービス等で応募済み(already_entered.txt)' WHERE id=?", (c["id"],))
                 db.commit(); print("skip(応募済み)", c["title"]); continue
             page = top = b.new_page(user_agent=cfg["user_agent"]); qa = []
-            SESSION_TRUSTED.clear()
+            SESSION_TRUSTED.clear(); SESSION_BASES.clear()
             try:
                 ok, why = host_ok(c["entry_url"], cfg, c["sponsor"] or "")
                 if not ok: raise RuntimeError(why)
+                SESSION_BASES.add(base_domain(urlparse(c["entry_url"]).hostname))   # host_ok を通った応募ページと同じ組織のドメイン
                 goto(page, c["entry_url"], cfg)
                 if why == "主催者確認つき":
                     # 許可リスト外のドメインは、ページ内に主催者名がある(=公式ページ)ときだけ続ける
