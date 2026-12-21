@@ -24,7 +24,7 @@ RULES = [
     ("age", r"(age|年齢)"),
     ("x_account", r"(twitter|x.?アカウント|Xアカウント|ツイッター|SNS.*(ID|アカウント))"),
 ]
-ENTRY_REV = 3   # 入力・フォーム検出のコードを改良したら上げる(失敗分を1回だけ再挑戦する)
+ENTRY_REV = 4   # 入力・フォーム検出のコードを改良したら上げる(失敗分を1回だけ再挑戦する)
 CAPTCHA_SELECTORS = ["iframe[src*='recaptcha']", "iframe[src*='hcaptcha']", ".g-recaptcha", ".h-captcha", "[class*='captcha' i]"]
 class CaptchaNeeded(RuntimeError): pass
 class ManualNeeded(RuntimeError): pass
@@ -197,6 +197,17 @@ def find_form_page(page, cfg):
             a.click(); time.sleep(cfg["request_interval_sec"])
         if is_form_any(page, cfg): return t
         if href and page.url != start: goto(page, start, cfg)
+    # 応募フォームのURLがリンクになっておらず「文字」だけで書かれているページ(例: questant.jp/q/XXXX)
+    for u in dict.fromkeys(re.findall(r"https://[A-Za-z0-9._-]+/[A-Za-z0-9/_.\-?=&%]+", page.inner_text("body"))):
+        try:
+            if not any(under((urlparse(u).hostname or ""), d) for d in FORM_PLATFORMS) or not form_host_ok(u, cfg): continue
+            goto(page, u, cfg)
+            start_btn = page.query_selector("a:has-text('回答する'), a:has-text('回答をはじめる')")
+            if start_btn and not is_form_any(page, cfg):   # アンケートの「開始」画面
+                start_btn.click(); time.sleep(cfg["request_interval_sec"])
+            if is_form_any(page, cfg): return "文字のURL: " + u[:40]
+            goto(page, start, cfg)
+        except Exception: continue
     # お知らせ一覧(例: /topics/)が応募先のとき: 今月の「クイズ/プレゼント」記事に1回だけ入って、もう一度探す
     if not getattr(page, "_kensho_hop", False):
         month = f"{datetime.date.today().month}月"
