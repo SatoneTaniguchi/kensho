@@ -75,3 +75,9 @@ import entry as _e6
 assert _e6.form_host_ok("https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=x", {}), "MS Forms"
 assert not _e6.form_host_ok("http://forms.cloud.microsoft/x", {}), "http不可"
 print("PASS6")
+
+# PASS7: メール認証の二段階応募・新フォーム置き場
+import entry as _e7
+assert _e7.not_automatable("応募フォームでメールアドレスを登録後、届いたメールに記載のURLから必要事項を入力し"), "mail-url"
+assert _e7.form_host_ok("https://i-moni.jp/enquete/1/", {}), "i-moni"
+print("PASS7")
