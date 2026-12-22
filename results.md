@@ -85,20 +85,21 @@
 
 </details>
 
-## ❌ 失敗(146件)
+## ❌ 失敗(147件)
 
 | 更新 | 懸賞 | 締切 | 結果・理由 | 応募先 |
 |---|---|---|---|---|
+| 2026-12-22 18:42 | [「つたえる県ながさき」R8.12月号プレゼント](https://koubo.jp/contest/411808) | 2026-12-31 | [再r7] 入力欄を十分に特定できず見送り(0項目) [フォーム1個/入力欄1/iframe1] https://www.pref.nagasaki.jp/doc/55167.html 候補リンク:[['プレゼントの応募（広報誌）', 'h | [開く](https://www.pref.nagasaki.jp/doc/55167.html) |
+| 2026-12-22 18:42 | [JAしまね　12月は「島根県産原木乾椎茸こうこ」が当たる！](https://koubo.jp/contest/411809) | 2026-12-23 | [再r7] 入力欄を十分に特定できず見送り(0項目) [フォーム1個/入力欄1/iframe0] https://ja-shimane.jp/archives/6924/ 候補リンク:[['応募はこちら', 'https://pro.for | [開く](https://ja-shimane.jp/archives/6924/) |
+| 2026-12-22 18:41 | [救Ｑ隊Ｃｕｂｅ発売記念キャンペーン](https://koubo.jp/contest/385342) | 2026-12-22 | [再r7] 入力欄を十分に特定できず見送り(0項目) [フォーム0個/入力欄0/iframe0] https://cloud.mail.am.sumitomolife.co.jp/campaign-line 候補リンク:[] | [開く](https://cloud.mail.am.sumitomolife.co.jp/campaign-line#015) |
+| 2026-12-22 18:41 | [軽自動車理解促進キャンペーン](https://koubo.jp/contest/411610) | 2026-12-31 | [再r7] 入力欄を十分に特定できず見送り(0項目) [フォーム0個/入力欄0/iframe1] https://www.zenkeijikyo.or.jp/campaign/2026/quiz/ 候補リンク:[['', 'https:// | [開く](https://www.zenkeijikyo.or.jp/campaign/2026/quiz/) |
+| 2026-12-22 18:41 | [海外旅行応援キャンペーン](https://koubo.jp/contest/384715) | 2026-12-23 | ログインが必要(パスワード欄あり) | [開く](https://www.ana.co.jp/ja/jp/mycampaign/int_tkt_present/#069) |
 | 2026-12-22 05:38 | [「つたえる県ながさき」R9.1月号プレゼント](https://koubo.jp/contest/428363) | 2027-01-31 | [再r7] 入力欄を十分に特定できず見送り(0項目) [フォーム1個/入力欄1/iframe1] https://www.pref.nagasaki.jp/doc/56264.html 候補リンク:[['プレゼントの応募（広報誌）', 'h | [開く](https://www.pref.nagasaki.jp/doc/56264.html#604) |
 | 2026-12-22 05:37 | [テレビ大阪ネクストIPプロジェクト](https://koubo.jp/contest/411873) | 2027-01-11 | ログインが必要(パスワード欄あり) | [開く](https://www.tv-osaka.co.jp/1okuenproject/) |
 | 2026-12-22 05:37 | [2027 Miss SAKE Japan](https://koubo.jp/contest/385541) | 2026-12-31 | 主催者名(MissSA)がページに見当たらないため見送り | [開く](https://www.misssake.org/miss-sake-audition/) |
 | 2026-12-22 05:37 | [タカラトミー　クリスマスには素敵なドラマがあるキャンペーン](https://koubo.jp/contest/428355) | 2026-12-31 | [再r7] 入力欄を十分に特定できず見送り(0項目) [フォーム1個/入力欄0/iframe7] https://www.takaratomy.co.jp/event/t2xmasdrama2026cp/ 候補リンク:[['お客様アンケート | [開く](https://www.takaratomy.co.jp/event/t2xmasdrama2026cp/#386) |
-| 2026-12-22 05:37 | [「つたえる県ながさき」R8.12月号プレゼント](https://koubo.jp/contest/411808) | 2026-12-31 | 入力欄を十分に特定できず見送り(0項目) [フォーム1個/入力欄1/iframe1] https://www.pref.nagasaki.jp/doc/55167.html 候補リンク:[['プレゼントの応募（広報誌）', 'https:/ | [開く](https://www.pref.nagasaki.jp/doc/55167.html) |
 | 2026-12-22 05:36 | [ドリームスローチャレンジ](https://koubo.jp/contest/428321) | 2026-12-26 | [再r7] 入力欄を十分に特定できず見送り(0項目) [フォーム0個/入力欄0/iframe2] https://northern-happinets.com/news/detail/id=23145 候補リンク:[] | [開く](https://northern-happinets.com/news/detail/id=23145#793) |
-| 2026-12-22 05:36 | [JAしまね　12月は「島根県産原木乾椎茸こうこ」が当たる！](https://koubo.jp/contest/411809) | 2026-12-23 | 入力欄を十分に特定できず見送り(0項目) [フォーム1個/入力欄1/iframe0] https://ja-shimane.jp/archives/6924/ 候補リンク:[['応募はこちら', 'https://pro.form-mail | [開く](https://ja-shimane.jp/archives/6924/) |
-| 2026-12-22 05:36 | [救Ｑ隊Ｃｕｂｅ発売記念キャンペーン](https://koubo.jp/contest/385342) | 2026-12-22 | 入力欄を十分に特定できず見送り(0項目) [フォーム0個/入力欄0/iframe1] https://cloud.mail.am.sumitomolife.co.jp/campaign-line 候補リンク:[['応募する', 'https | [開く](https://cloud.mail.am.sumitomolife.co.jp/campaign-line#015) |
 | 2026-12-22 05:36 | [第18回 関西国際空港・神戸空港発 「学生と旅行会社でつくる」海外旅行企画](https://koubo.jp/contest/411907) | 2027-02-28 | 購入・決済・費用の可能性: 有料 | [開く](https://www.jata-net.or.jp/about/jata-branch/about05_05/2026-18th-kansaigakusei/) |
-| 2026-12-22 05:36 | [軽自動車理解促進キャンペーン](https://koubo.jp/contest/411610) | 2026-12-31 | 入力欄を十分に特定できず見送り(0項目) [フォーム0個/入力欄0/iframe1] https://www.zenkeijikyo.or.jp/campaign/2026/quiz/ 候補リンク:[['', 'https://www.ze | [開く](https://www.zenkeijikyo.or.jp/campaign/2026/quiz/) |
 | 2026-12-22 05:36 | [#TAC出版 資格総選挙 2027](https://koubo.jp/contest/428345) | 2026-12-31 | [再r7] 入力欄を十分に特定できず見送り(0項目) [フォーム0個/入力欄0/iframe0] https://tacpub.jp/lp2/shikaku-sousenkyo/ 候補リンク:[] | [開く](https://tacpub.jp/lp2/shikaku-sousenkyo/#257) |
 | 2026-12-22 05:13 | [カミカゼ賞　2027春](https://koubo.jp/contest/424385) | 2027-04-30 | [再r7] 入力欄を十分に特定できず見送り(0項目) [フォーム0個/入力欄0/iframe0] https://inquiry.futabasha.co.jp/action_post/kamikaze2027/about 候補リンク:[[ | [開く](https://inquiry.futabasha.co.jp/action_post/kamikaze2027/about) |
 | 2026-12-22 05:13 | [第22回文芸思潮エッセイ賞](https://koubo.jp/contest/423482) | 2027-03-31 | [再r7] Page.goto: Download is starting Call log:   - navigating to "https://www.asiawave.co.jp/bungeishichoo/essaysyoubos | [開く](https://www.asiawave.co.jp/bungeishichoo/essaysyoubosyu2027.pdf) |
@@ -246,10 +247,13 @@
 
 | ドメイン | 件数 | 懸賞の例 |
 |---|---|---|
+| x.com | 80 | Kstyle × 韓国観光公社 韓国推し旅キャンペーン |
+| www.instagram.com | 52 | 豪華賞品プレゼントキャンペーン |
+| www.sogo-seibu.jp | 1 | Gift Relay Campaign　～聖夜のスペシャルギフトストーリー。 X |
+| tokusengai.com | 1 | 「特選街web」わくわくプレゼントキャンペーン |
+| dr-fischer.jp | 1 | ドクター・フィッシャー クリスマスキャンペーン |
 | tsk-tv.com | 1 | 第3期 DOPAMINE |
 | note.com | 1 | お題企画「#いい働き方ってなんだろう」 |
-| x.com | 58 | #2026年最後に食べたいびっくりドンキー キャンペーン |
-| www.instagram.com | 45 | フィッシングショーOSAKA2027 開催記念キャンペーン |
 | www.sugi-net.jp | 1 | LINEお友だちキャンペーン |
 | www.club-t.com | 1 | 10,000円の旅行券が当たる LINE＆メルマガ＆Xキャンペーン |
 | croissant.buzz | 1 | 2026年末2027年始何みる？キャンペーン |
@@ -283,10 +287,7 @@
 | www.beach.jp | 1 | 人が行き交う、街がつながる★見て、知って、語ってみよう！街育キャンペーン |
 | www.keibalovechikusan.com | 1 | 【第5期】銘柄和牛１万円相当(20名様) (馬事畜産振興協議会) |
 | minicraft.la.coocan.jp | 1 | 図書カード5000円分(5名様) (ミニクラフト) |
-| www.jbrc-mob.com | 1 | JCBギフトカード1万円分(50名様) (JBRC) |
-| kogeisha.com | 1 | 腕輪念珠「花好み・初日の出」(12名様) (宗教工芸社) |
-| www.shutoko.jp | 1 | 茶器＋高級茶セットや静岡のお菓子盛り合わせ、首都高サーモタンブラー、檜扇菖蒲の刺 |
 
 ## 集計
 
-captcha: 36 / entered: 20 / entered?: 5 / expired: 2636 / failed: 146 / skipped: 1716
+captcha: 36 / entered: 20 / entered?: 5 / expired: 2824 / failed: 147 / skipped: 1777
