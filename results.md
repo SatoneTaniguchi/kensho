@@ -85,10 +85,13 @@
 
 </details>
 
-## ❌ 失敗(147件)
+## ❌ 失敗(150件)
 
 | 更新 | 懸賞 | 締切 | 結果・理由 | 応募先 |
 |---|---|---|---|---|
+| 2026-12-23 04:15 | [ニッスイ・トラベルアワード](https://koubo.jp/contest/381217) | 2027-02-28 | 個人情報の入力欄にたどり着けず [フォーム0個/入力欄7/iframe0] https://forms.cloud.microsoft/Pages/ResponsePage.aspx 候補リンク:[] | [開く](https://www.nissui.co.jp/news/20260916.html) |
+| 2026-12-23 04:12 | [令和8年度　東京アニメピッチグランプリ](https://koubo.jp/contest/380854) | 2027-01-07 | 購入・決済・費用の可能性: 参加費 | [開く](https://anime-tokyo.com/program/#grandprix) |
+| 2026-12-23 04:12 | [お菓子クイズキャンペーン](https://koubo.jp/contest/380492) | 2027-01-15 | 入力欄を十分に特定できず見送り(0項目) [フォーム0個/入力欄0/iframe4] https://www.okashi-navi.com/quiz2026/ 候補リンク:[['クイズをはじめる', 'https://www14.webc | [開く](https://www.okashi-navi.com/quiz2026/) |
 | 2026-12-22 18:42 | [「つたえる県ながさき」R8.12月号プレゼント](https://koubo.jp/contest/411808) | 2026-12-31 | [再r7] 入力欄を十分に特定できず見送り(0項目) [フォーム1個/入力欄1/iframe1] https://www.pref.nagasaki.jp/doc/55167.html 候補リンク:[['プレゼントの応募（広報誌）', 'h | [開く](https://www.pref.nagasaki.jp/doc/55167.html) |
 | 2026-12-22 18:42 | [JAしまね　12月は「島根県産原木乾椎茸こうこ」が当たる！](https://koubo.jp/contest/411809) | 2026-12-23 | [再r7] 入力欄を十分に特定できず見送り(0項目) [フォーム1個/入力欄1/iframe0] https://ja-shimane.jp/archives/6924/ 候補リンク:[['応募はこちら', 'https://pro.for | [開く](https://ja-shimane.jp/archives/6924/) |
 | 2026-12-22 18:41 | [救Ｑ隊Ｃｕｂｅ発売記念キャンペーン](https://koubo.jp/contest/385342) | 2026-12-22 | [再r7] 入力欄を十分に特定できず見送り(0項目) [フォーム0個/入力欄0/iframe0] https://cloud.mail.am.sumitomolife.co.jp/campaign-line 候補リンク:[] | [開く](https://cloud.mail.am.sumitomolife.co.jp/campaign-line#015) |
@@ -247,6 +250,9 @@
 
 | ドメイン | 件数 | 懸賞の例 |
 |---|---|---|
+| citysales.city.kurashiki.okayama.jp | 1 | 倉敷の特産品（ぶっかけうどん、ジャムセット、mtセット、ワイン）(合計14名様) |
+| www.tokyoartfair.com | 1 | TOKYO × SAKURA ART PRIZE オンラインアート展覧会 ― ア |
+| funabashi.mypl.net | 1 | ふなばし冬ほたるミラージュ2026 |
 | x.com | 80 | Kstyle × 韓国観光公社 韓国推し旅キャンペーン |
 | www.instagram.com | 52 | 豪華賞品プレゼントキャンペーン |
 | www.sogo-seibu.jp | 1 | Gift Relay Campaign　～聖夜のスペシャルギフトストーリー。 X |
@@ -284,10 +290,7 @@
 | ksnmix.jp | 1 | 気仙沼ファンクラブ会員3万人突破記念！「私の好きな気仙沼」コメントキャンペーン |
 | www.the-shinshu.com | 1 | 信州の特産品を抽選でプレゼント |
 | www.discoveryjapan.jp | 1 | 感想書いて、旅しよう！プレゼントキャンペーン |
-| www.beach.jp | 1 | 人が行き交う、街がつながる★見て、知って、語ってみよう！街育キャンペーン |
-| www.keibalovechikusan.com | 1 | 【第5期】銘柄和牛１万円相当(20名様) (馬事畜産振興協議会) |
-| minicraft.la.coocan.jp | 1 | 図書カード5000円分(5名様) (ミニクラフト) |
 
 ## 集計
 
-captcha: 36 / entered: 20 / entered?: 5 / expired: 2824 / failed: 147 / skipped: 1777
+captcha: 36 / entered: 20 / entered?: 5 / expired: 3037 / failed: 150 / skipped: 1818
