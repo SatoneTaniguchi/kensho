@@ -2,10 +2,11 @@
 
 失敗・未確認のものは、URLから手動で応募できます。
 
-## 🧩 Claudeと仕上げる(reCAPTCHA・アンケート・クイズあり。Claude がChromeで入力、確認と送信はご自身で)(36件)
+## 🧩 Claudeと仕上げる(reCAPTCHA・アンケート・クイズあり。Claude がChromeで入力、確認と送信はご自身で)(37件)
 
 | 更新 | 懸賞 | 締切 | 結果・理由 | 応募先 |
 |---|---|---|---|---|
+| 2026-12-24 04:08 | [とちぎJAプラザプレゼントキャンペーン　2026年12月](https://koubo.jp/contest/430391) | 2026-12-28 | reCAPTCHAなどの確認あり: 手動で仕上げ | [開く](https://www.shimotsuke.co.jp/feature/special/for-you#568) |
 | 2026-12-22 05:38 | [渡辺パイプ陸上教室](https://koubo.jp/contest/411852) | 2027-01-22 | 見えないreCAPTCHA(チェック不要): Chromeで仕上げ | [開く](https://www.sedia-system.co.jp/news/66053) |
 | 2026-12-22 05:08 | [ハウス　とっておきプロクオキャンペーン](https://koubo.jp/contest/428390) | 2027-01-25 | 送信前チェックで不一致のため未送信: Claudeが仕上げ ['住所欄に番地がない( response_da)'] | [開く](https://housefoods.jp/products/special/proquality/promo.html#701) |
 | 2026-12-22 05:07 | [よつ葉HAPPY60thBirthdayキャンペーン](https://koubo.jp/contest/428337) | 2027-01-23 | 送信前チェックで不一致のため未送信: Claudeが仕上げ ['住所欄に番地がない(市区町村 Require)'] | [開く](https://www.yotsuba.co.jp/campaign/yotsuba-60th/) |
@@ -85,10 +86,12 @@
 
 </details>
 
-## ❌ 失敗(152件)
+## ❌ 失敗(154件)
 
 | 更新 | 懸賞 | 締切 | 結果・理由 | 応募先 |
 |---|---|---|---|---|
+| 2026-12-24 04:08 | [暮らしアップデートキャンペーン](https://koubo.jp/contest/430323) | 2027-03-23 | 入力欄を十分に特定できず見送り(0項目) [フォーム0個/入力欄0/iframe1] https://cloud.mail.am.sumitomolife.co.jp/campaign-line 候補リンク:[['応募する', 'https | [開く](https://cloud.mail.am.sumitomolife.co.jp/campaign-line#667) |
+| 2026-12-24 04:08 | [コピック アクレア イラコン](https://koubo.jp/contest/430486) | 2027-01-24 | 主催者名(TooMar)がページに見当たらないため見送り | [開く](https://copic.jp/news/event-info/20261223/) |
 | 2026-12-23 18:43 | [ニッスイ・トラベルアワード](https://koubo.jp/contest/381217) | 2027-02-28 | [再r7] 個人情報の入力欄にたどり着けず [フォーム0個/入力欄7/iframe0] https://forms.cloud.microsoft/Pages/ResponsePage.aspx 候補リンク:[] | [開く](https://www.nissui.co.jp/news/20260916.html) |
 | 2026-12-23 18:40 | [わが家のおせちグランプリ2027](https://koubo.jp/contest/429959) | 2027-01-15 | 主催者名(ヤマサ醤油)がページに見当たらないため見送り | [開く](https://www.yamasa.com/grandprix/osechi2027/) |
 | 2026-12-23 18:39 | [お菓子クイズキャンペーン](https://koubo.jp/contest/380492) | 2027-01-15 | [再r7] 入力欄を十分に特定できず見送り(0項目) [フォーム0個/入力欄0/iframe4] https://www.okashi-navi.com/quiz2026/ 候補リンク:[['クイズをはじめる', 'https://www1 | [開く](https://www.okashi-navi.com/quiz2026/) |
@@ -252,9 +255,13 @@
 
 | ドメイン | 件数 | 懸賞の例 |
 |---|---|---|
+| x.com | 98 | ディズニープラス『ナイト・テイルズ・クラブ』公開記念企画「一行奇譚」 |
+| karatsu-dx.jp | 1 | 唐津スタートアップ PITCH CONTEST 2027 |
+| www.shibuyamov.com | 1 | 登龍モヴ2027 |
+| www.instagram.com | 62 | 冬旅キャンペーン |
+| limo.media | 1 | EPEIOS「ペット向け空気清浄機｜EPAP001」が抽選で当たる【LIMO読者 |
+| i-oita.net | 1 | iナビおおいた今月の市町村プレゼント |
 | www.yappamiyazaki.jp | 1 | みやざき食のもったいないキャンペーン |
-| x.com | 83 | 新CM公開記念Loop間違いクイズキャンペーン |
-| www.instagram.com | 58 | 新作「冷蔵庫」が当たるキャンペーン |
 | sutekinaanohito.jp | 1 | 素敵なあの人公式SNSフォロワー限定プレゼントキャンペーン |
 | fujimaki-select.com | 1 | 藤巻百貨店 プレゼントキャンペーン |
 | citysales.city.kurashiki.okayama.jp | 1 | 倉敷の特産品（ぶっかけうどん、ジャムセット、mtセット、ワイン）(合計14名様) |
@@ -288,11 +295,7 @@
 | 946tanchou-aigokai.com | 1 | 第30回　阿寒丹頂の里鶴クイズ |
 | www.nishikawa-store.com | 1 | 休むために出かけようキャンペーン |
 | chef-1gp.com | 1 | CHEF-1グランプリ2027 |
-| mishima-skywalk.jp | 1 | ベストサンセットキャンペーン |
-| hirugamionsen.jp | 1 | ACHI PHOTO CONTEST 2026 in PHOTO×TRAVEL |
-| 1484machinaka.jp | 1 | とよはしキラキラ☆イルミネーション2026 |
-| www.hottomotto.com | 1 | 『冬の旅プレゼントキャンペーン』 |
 
 ## 集計
 
-captcha: 36 / entered: 20 / entered?: 5 / expired: 3227 / failed: 152 / skipped: 1878
+captcha: 37 / entered: 20 / entered?: 5 / expired: 3413 / failed: 154 / skipped: 1939
