@@ -2,10 +2,12 @@
 
 失敗・未確認のものは、URLから手動で応募できます。
 
-## 🧩 Claudeと仕上げる(reCAPTCHA・アンケート・クイズあり。Claude がChromeで入力、確認と送信はご自身で)(37件)
+## 🧩 Claudeと仕上げる(reCAPTCHA・アンケート・クイズあり。Claude がChromeで入力、確認と送信はご自身で)(39件)
 
 | 更新 | 懸賞 | 締切 | 結果・理由 | 応募先 |
 |---|---|---|---|---|
+| 2026-12-25 18:19 | [冬の味覚の王者「越前がに」](https://koubo.jp/contest/431311) | 2027-01-23 | reCAPTCHAなどの確認あり: 手動で仕上げ | [開く](https://plus.chunichi.co.jp/present/article/73/25982/) |
+| 2026-12-25 18:19 | [東京新聞冬のプレゼントキャンペーン 2026-2027](https://koubo.jp/contest/430816) | 2027-01-31 | reCAPTCHAなどの確認あり: 手動で仕上げ | [開く](https://www.tokyo-np.co.jp/koudoku/2026huyu) |
 | 2026-12-24 04:08 | [とちぎJAプラザプレゼントキャンペーン　2026年12月](https://koubo.jp/contest/430391) | 2026-12-28 | reCAPTCHAなどの確認あり: 手動で仕上げ | [開く](https://www.shimotsuke.co.jp/feature/special/for-you#568) |
 | 2026-12-22 05:38 | [渡辺パイプ陸上教室](https://koubo.jp/contest/411852) | 2027-01-22 | 見えないreCAPTCHA(チェック不要): Chromeで仕上げ | [開く](https://www.sedia-system.co.jp/news/66053) |
 | 2026-12-22 05:08 | [ハウス　とっておきプロクオキャンペーン](https://koubo.jp/contest/428390) | 2027-01-25 | 送信前チェックで不一致のため未送信: Claudeが仕上げ ['住所欄に番地がない( response_da)'] | [開く](https://housefoods.jp/products/special/proquality/promo.html#701) |
@@ -44,10 +46,11 @@
 | 2026-12-17 17:00 | [モニター募集](https://www.biteki.com/present/) |  | reCAPTCHAなどの確認あり: 手動で仕上げ | [開く](https://www.biteki.com/present/11626/) |
 | 2026-12-17 16:57 | [めんつゆ選びで重視するのは「味」67.1％「値段」62.5%｜LDK読者1,04](https://360life.shinyusha.co.jp/) |  | reCAPTCHAなどの確認あり: 手動で仕上げ | [開く](https://360life.shinyusha.co.jp/articles/-/57117) |
 
-## ✅ 応募済み(20件)
+## ✅ 応募済み(21件)
 
 | 更新 | 懸賞 | 締切 | 結果・理由 | 応募先 |
 |---|---|---|---|---|
+| 2026-12-25 17:59 | [マリンフードのキャンペーン](https://koubo.jp/contest/431509) | 2027-01-24 | 手動で送信(CAPTCHA) | [開く](https://www.marinfood.co.jp/campaign/monthly/) |
 | 2026-12-18 17:20 | [キャンペーン情報 素材のおいしさクイズキャンペーン](https://www.eat-and.jp/foods/enjoy/information/) | 2026-12-23 | 手動で送信(CAPTCHA) | [開く](https://www.eat-and.jp/foods/enjoy/information/27.html) |
 | 2026-12-18 17:18 | [クイズ＆プレゼント / FARM STATION FUKUOKA(12月)](https://www.fs-fukuoka.com/enjoy/present) |  | 手動で送信(CAPTCHA) | [開く](https://www.fs-fukuoka.com/enjoy/present) |
 | 2026-12-18 03:04 | [セメダインC 米寿記念キャンペーン](https://koubo.jp/contest/409697) | 2027-01-18 | 手動で送信(CAPTCHA) | [開く](https://www.cemedine.co.jp/special/corp/campaign/c88.html) |
@@ -86,10 +89,11 @@
 
 </details>
 
-## ❌ 失敗(157件)
+## ❌ 失敗(158件)
 
 | 更新 | 懸賞 | 締切 | 結果・理由 | 応募先 |
 |---|---|---|---|---|
+| 2026-12-25 18:19 | [日本発国際線航空券が合計60名様にあたる！海外旅行応援キャンペーン](https://koubo.jp/contest/430849) | 2027-03-31 | ログインが必要(パスワード欄あり) | [開く](https://www.ana.co.jp/ja/jp/mycampaign/int_tkt_present/#979) |
 | 2026-12-25 03:50 | [第2回　KADOKAWA WORLD MANGA CONTEST](https://koubo.jp/contest/374683) | 2027-02-28 | [再r7] 入力欄を十分に特定できず見送り(0項目) [フォーム1個/入力欄0/iframe2] https://group.kadokawa.co.jp/information/promotional_topics/article-15  | [開く](https://group.kadokawa.co.jp/information/promotional_topics/article-15616.html) |
 | 2026-12-25 03:50 | [おうちでアンパンマンを観よう！ウィンターキャンペーン](https://koubo.jp/contest/430397) | 2027-01-11 | [再r7] 入力欄を十分に特定できず見送り(0項目) [フォーム1個/入力欄1/iframe0] https://www.vap.co.jp/anpan/campaign/ 候補リンク:[['応募フォームへ', 'https://quest | [開く](https://www.vap.co.jp/anpan/campaign/#746) |
 | 2026-12-24 18:21 | [暮らしアップデートキャンペーン](https://koubo.jp/contest/430323) | 2027-03-23 | [再r7] 入力欄を十分に特定できず見送り(0項目) [フォーム0個/入力欄0/iframe1] https://cloud.mail.am.sumitomolife.co.jp/campaign-line 候補リンク:[['応募する',  | [開く](https://cloud.mail.am.sumitomolife.co.jp/campaign-line#667) |
@@ -258,9 +262,12 @@
 
 | ドメイン | 件数 | 懸賞の例 |
 |---|---|---|
+| www.kikkoman.com | 1 | おいしい記憶クイズキャンペーン |
+| x.com | 133 | 年間搭乗者1,000万人達成記念キャンペーン |
+| www.instagram.com | 75 | どっちが欲しい？⁠ モニターキャンペーン |
+| genki-mama.com | 1 | 元気ママ応援プロジェクト【抽選で3名様にプレゼント】「IN MIST Kids  |
+| www.orangepage.net | 1 | 鈴木靴下 NUKATOシリーズ「しっとり包まれるインナー 長袖」を進呈！【メンバ |
 | www.toynes.jp | 1 | おもちゃカレンダー2027(50名様) (おもちゃ情報net) |
-| x.com | 103 | 「USJ25周年フィナーレ」 ご招待キャンペーン |
-| www.instagram.com | 66 | 26AW #冬コーデ プレゼントキャンペーン |
 | karatsu-dx.jp | 1 | 唐津スタートアップ PITCH CONTEST 2027 |
 | www.shibuyamov.com | 1 | 登龍モヴ2027 |
 | limo.media | 1 | EPEIOS「ペット向け空気清浄機｜EPAP001」が抽選で当たる【LIMO読者 |
@@ -295,10 +302,7 @@
 | brochure.mamari.jp | 1 | プレママ・ママ・パパ限定　豪華商品プレゼントキャンペーン |
 | www.kawagoe.com | 1 | 小江戸川越七福神オリジナル手ぬぐい(30名様) (小江戸川越七福神霊場会) |
 | www.web.tokyochuo.net | 1 | 日本橋美人商品やクッキー、羊羹、フライパン、枕など(合計17名様) (東京中央ネ |
-| mailmagazine.agripark.tokyo | 2 | 東京産イチゴ(10名様) (JA東京アグリパーク) |
-| 946tanchou-aigokai.com | 1 | 第30回　阿寒丹頂の里鶴クイズ |
-| www.nishikawa-store.com | 1 | 休むために出かけようキャンペーン |
 
 ## 集計
 
-captcha: 37 / entered: 20 / entered?: 5 / expired: 3864 / failed: 157 / skipped: 1993
+captcha: 39 / entered: 21 / entered?: 5 / expired: 4015 / failed: 158 / skipped: 2088
