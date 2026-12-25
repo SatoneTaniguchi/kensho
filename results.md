@@ -90,10 +90,10 @@
 
 | 更新 | 懸賞 | 締切 | 結果・理由 | 応募先 |
 |---|---|---|---|---|
+| 2026-12-25 03:50 | [第2回　KADOKAWA WORLD MANGA CONTEST](https://koubo.jp/contest/374683) | 2027-02-28 | [再r7] 入力欄を十分に特定できず見送り(0項目) [フォーム1個/入力欄0/iframe2] https://group.kadokawa.co.jp/information/promotional_topics/article-15  | [開く](https://group.kadokawa.co.jp/information/promotional_topics/article-15616.html) |
+| 2026-12-25 03:50 | [おうちでアンパンマンを観よう！ウィンターキャンペーン](https://koubo.jp/contest/430397) | 2027-01-11 | [再r7] 入力欄を十分に特定できず見送り(0項目) [フォーム1個/入力欄1/iframe0] https://www.vap.co.jp/anpan/campaign/ 候補リンク:[['応募フォームへ', 'https://quest | [開く](https://www.vap.co.jp/anpan/campaign/#746) |
 | 2026-12-24 18:21 | [暮らしアップデートキャンペーン](https://koubo.jp/contest/430323) | 2027-03-23 | [再r7] 入力欄を十分に特定できず見送り(0項目) [フォーム0個/入力欄0/iframe1] https://cloud.mail.am.sumitomolife.co.jp/campaign-line 候補リンク:[['応募する',  | [開く](https://cloud.mail.am.sumitomolife.co.jp/campaign-line#667) |
-| 2026-12-24 18:20 | [第2回　KADOKAWA WORLD MANGA CONTEST](https://koubo.jp/contest/374683) | 2027-02-28 | 入力欄を十分に特定できず見送り(0項目) [フォーム1個/入力欄0/iframe2] https://group.kadokawa.co.jp/information/promotional_topics/article-15 候補リンク: | [開く](https://group.kadokawa.co.jp/information/promotional_topics/article-15616.html) |
 | 2026-12-24 18:20 | [日本作曲家協会創立70周年記念事業「全国歌謡選手権大会」](https://koubo.jp/contest/372604) | 2027-01-31 | 購入・決済・費用の可能性: 銀行振込 | [開く](https://www.jacompa.or.jp/blog/article/000325.php) |
-| 2026-12-24 18:20 | [おうちでアンパンマンを観よう！ウィンターキャンペーン](https://koubo.jp/contest/430397) | 2027-01-11 | 入力欄を十分に特定できず見送り(0項目) [フォーム1個/入力欄1/iframe0] https://www.vap.co.jp/anpan/campaign/ 候補リンク:[['応募フォームへ', 'https://questant.jp | [開く](https://www.vap.co.jp/anpan/campaign/#746) |
 | 2026-12-24 04:08 | [コピック アクレア イラコン](https://koubo.jp/contest/430486) | 2027-01-24 | 主催者名(TooMar)がページに見当たらないため見送り | [開く](https://copic.jp/news/event-info/20261223/) |
 | 2026-12-23 18:43 | [ニッスイ・トラベルアワード](https://koubo.jp/contest/381217) | 2027-02-28 | [再r7] 個人情報の入力欄にたどり着けず [フォーム0個/入力欄7/iframe0] https://forms.cloud.microsoft/Pages/ResponsePage.aspx 候補リンク:[] | [開く](https://www.nissui.co.jp/news/20260916.html) |
 | 2026-12-23 18:40 | [わが家のおせちグランプリ2027](https://koubo.jp/contest/429959) | 2027-01-15 | 主催者名(ヤマサ醤油)がページに見当たらないため見送り | [開く](https://www.yamasa.com/grandprix/osechi2027/) |
@@ -301,4 +301,4 @@
 
 ## 集計
 
-captcha: 37 / entered: 20 / entered?: 5 / expired: 3633 / failed: 157 / skipped: 1974
+captcha: 37 / entered: 20 / entered?: 5 / expired: 3864 / failed: 157 / skipped: 1993
