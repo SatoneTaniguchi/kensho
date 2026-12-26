@@ -144,3 +144,18 @@ co-trip.jp
 shinyusha.co.jp
 bunshun.jp
 nikkeibp.co.jp
+# Muse の共有ログ(2026-12-25〜26)でログイン不要と確認された、公式の雑誌・放送・JA・団体のドメイン
+okaze-gatta.jp
+mbs.jp
+bsfuji.tv
+rcc.jp
+myjcom.jp
+saga-ja.jp
+otaru.gr.jp
+prkcps.com
+kyushu-qdh.jp
+crea.bunshun.jp
+imabari-towel.jp
+yunker.jp
+epinard.jp
+nmai.org

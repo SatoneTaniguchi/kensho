@@ -88,3 +88,9 @@ assert _e8.form_host_ok("https://from.shinyusha.co.jp/n/form/zrpb/x", {}), "shin
 assert _e8.not_automatable("「週刊文春WOMAN」をご購読いただいた方へ、アンケートを実施しております"), "購読者限定"
 assert not _e8.not_automatable("アンケートにお答えいただいた方の中から抽選でプレゼント"), "通常アンケートは対象"
 print("PASS8")
+
+# PASS9: 雑誌・団体のフォーム置き場
+import entry as _e9
+assert _e9.form_host_ok("https://ws.formzu.net/fgen/S1/", {}), "formzu"
+assert _e9.form_host_ok("https://logoform.jp/form/8vMX/1", {}), "logoform"
+print("PASS9")
