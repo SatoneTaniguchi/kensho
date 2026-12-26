@@ -104,7 +104,14 @@ def benign_fees_removed(text):
 def check_blockers(page, cfg):
     ok, why = (form_host_ok(page.url, cfg), f"許可外ドメインへ移動: {urlparse(page.url).hostname}") if page.url.startswith("http") else (True, "")
     if not ok: return why
-    body0 = benign_fees_removed(page.inner_text("body"))
+    # ヘッダー・フッター・ナビ(通販サイト共通の「お支払い方法」「有料」など)は決済判定から外し、本文だけで判断する
+    try:
+        main_text = page.evaluate("""() => { const b = document.body.cloneNode(true);
+            b.querySelectorAll('script,style,noscript,template,header,footer,nav,aside,[role=navigation],[class*=footer],[class*=Footer],[id*=footer],[id*=Footer],[class*=gnav],[id*=gnav]').forEach(e => e.remove());
+            return b.textContent || ''; }""")
+        if len(main_text) < 200: main_text = page.inner_text("body")
+    except Exception: main_text = page.inner_text("body")
+    body0 = benign_fees_removed(main_text)
     for w in PAY_TERMS:
         if w in body0: return f"購入・決済・費用の可能性: {w}"
     if page.query_selector("input[type=password]"): return "ログインが必要(パスワード欄あり)"
@@ -424,7 +431,7 @@ def run(args):
     db.commit()
     # 失敗の再挑戦: 「入力欄が見つからない」などの技術的な失敗だけを、コードを改良した(ENTRY_REV を上げた)ときに1回だけやり直す。
     # (購入・ログイン・SNS・レシートなど、自動では取れないものは再試行しない)
-    RETRY_REASONS = ("入力欄", "個人情報の入力欄", "Page.goto", "NoneType", "AIの", "ElementHandle", "Timeout", "許可リスト外", "購入・決済・費用の可能性: 手数料", "購入・決済・費用の可能性: 有料")
+    RETRY_REASONS = ("入力欄", "個人情報の入力欄", "Page.goto", "NoneType", "AIの", "ElementHandle", "Timeout", "許可リスト外", "Expecting value", "購入・決済・費用の可能性", "購入・決済・費用の可能性: 手数料", "購入・決済・費用の可能性: 有料")
     for r_ in db.execute("SELECT id, note FROM campaigns WHERE status='failed'").fetchall():
         m = re.match(r"^\[再(?:r(\d+))?\]\s*", r_["note"] or ""); body = (r_["note"] or "")[m.end():] if m else (r_["note"] or "")
         done_rev = int(m.group(1) or 0) if m else -1
