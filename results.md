@@ -305,4 +305,4 @@
 
 ## 集計
 
-captcha: 39 / entered: 21 / entered?: 5 / expired: 4015 / failed: 158 / skipped: 2088
+captcha: 39 / entered: 21 / entered?: 5 / expired: 4253 / failed: 158 / skipped: 2100
