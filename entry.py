@@ -24,7 +24,7 @@ RULES = [
     ("age", r"(age|年齢)"),
     ("x_account", r"(twitter|x.?アカウント|Xアカウント|ツイッター|SNS.*(ID|アカウント))"),
 ]
-ENTRY_REV = 10   # 入力・フォーム検出のコードを改良したら上げる(失敗分を1回だけ再挑戦する)
+ENTRY_REV = 11   # 入力・フォーム検出のコードを改良したら上げる(失敗分を1回だけ再挑戦する)
 CAPTCHA_SELECTORS = ["iframe[src*='recaptcha']", "iframe[src*='hcaptcha']", ".g-recaptcha", ".h-captcha", "[class*='captcha' i]"]
 class CaptchaNeeded(RuntimeError): pass
 class ManualNeeded(RuntimeError): pass
@@ -140,7 +140,7 @@ def find_submit(page):
     cands.sort(key=lambda x: -x[0])
     return cands[0][1] if cands else None
 
-ENTRY_LINK = re.compile(r"(応募(する|フォーム|は?(こちら|コチラ)|画面|ページ)?|エントリー|ご応募|応募に進む|今すぐ応募|クイズに(挑戦|チャレンジ)|チャレンジスタート)")
+ENTRY_LINK = re.compile(r"(応募(する|フォーム|は?(こちら|コチラ)|画面|ページ)?|エントリー|ご応募|応募に進む|今すぐ応募|クイズに(挑戦|チャレンジ)|チャレンジスタート|フォームに進む|フォームへ(進む)?|アンケートに(答える|回答)|プレゼントに応募|クイズ(を|に)?(はじめる|スタート|答える)|投票(する|はこちら)|エントリーする)")
 
 def count_inputs(page):
     return len([el for el in page.query_selector_all("input:not([type=hidden]):not([type=submit]):not([type=checkbox]):not([type=radio]), textarea")
@@ -488,8 +488,11 @@ def run(args):
             except (CaptchaNeeded, ManualNeeded) as e:
                 status, note = "captcha", str(e)
             except Exception as e:
-                status, note = "failed", str(e)[:200]
-                if c["note"] == "再挑戦": note = f"[再r{ENTRY_REV}] " + note   # 再挑戦は ENTRY_REV ごとに1回まで
+                if "Download is starting" in str(e):   # PDFなどのファイルへのリンクは応募フォームではない
+                    status, note = "skipped", "ダウンロード(PDF等)のページで応募フォームではないため対象外"
+                else:
+                    status, note = "failed", str(e)[:200]
+                    if c["note"] == "再挑戦": note = f"[再r{ENTRY_REV}] " + note   # 再挑戦は ENTRY_REV ごとに1回まで
             note = scrub(note, prof)
             db.execute("UPDATE campaigns SET status=?, note=?, answers=?, updated=CURRENT_TIMESTAMP WHERE id=?",
                        (status, note, json.dumps(locals().get("qa") or [], ensure_ascii=False), c["id"]))

@@ -101,3 +101,10 @@ for u in ("https://pro.form-mailer.jp/fms/78a648d6358611", "https://www14.webcas
     assert _e10.form_host_ok(u, {}), u
 assert not _e10.form_host_ok("http://rsch.jp/x", {}), "http不可"
 print("PASS10")
+
+# PASS11: 応募リンクの文言を拡張(ログ分析)
+import entry as _e11
+for t in ("アンケートフォームに進む", "プレゼントに応募", "クイズをはじめる", "投票する", "応募フォームへ"):
+    assert _e11.ENTRY_LINK.search(t), t
+assert not _e11.ENTRY_LINK.search("会社概要"), "無関係リンクは対象外"
+print("PASS11")
