@@ -1,0 +1,30 @@
+name: db-report
+on:
+  workflow_dispatch: {}
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 応募履歴(DB)を復元(読み取りのみ)
+        uses: actions/cache/restore@v4
+        with:
+          path: kensho.db
+          key: kensho-db-none
+          restore-keys: kensho-db-
+      - name: 状態の集計
+        run: |
+          python3 - <<'PY'
+          import sqlite3
+          db = sqlite3.connect("kensho.db"); db.row_factory = sqlite3.Row
+          print("== status別 ==")
+          for r in db.execute("SELECT status, COUNT(*) n FROM campaigns GROUP BY status ORDER BY n DESC"): print(r["status"], r["n"])
+          print("== skipped/expired の理由上位 ==")
+          for r in db.execute("SELECT status, substr(note,1,60) note, COUNT(*) n FROM campaigns WHERE status IN ('skipped','expired') GROUP BY 1,2 ORDER BY n DESC LIMIT 25"): print(r["status"], r["note"], r["n"])
+          print("== 最近のkoubo ID ==")
+          ids = ["428397","427189","425045","424223","422599","421609","421552","420659","417320","412006","410886","398443","399105","399334","399107","411531","405109"]
+          for i in ids:
+              r = db.execute("SELECT id,status,substr(note,1,50) note,substr(entry_url,1,60) u,deadline FROM campaigns WHERE id=?", (i,)).fetchone()
+              print(i, dict(r) if r else "未収録")
+          print("最大ID:", db.execute("SELECT MAX(CAST(id AS INTEGER)) FROM campaigns WHERE id GLOB '[0-9]*'").fetchone()[0])
+          PY
