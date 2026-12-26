@@ -94,3 +94,10 @@ import entry as _e9
 assert _e9.form_host_ok("https://ws.formzu.net/fgen/S1/", {}), "formzu"
 assert _e9.form_host_ok("https://logoform.jp/form/8vMX/1", {}), "logoform"
 print("PASS9")
+
+# PASS10: ログ分析で見つかったフォーム置き場
+import entry as _e10
+for u in ("https://pro.form-mailer.jp/fms/78a648d6358611", "https://www14.webcas.net/form/pub/okashinavi/quiz1", "https://rsch.jp/fe154f571e32a"):
+    assert _e10.form_host_ok(u, {}), u
+assert not _e10.form_host_ok("http://rsch.jp/x", {}), "http不可"
+print("PASS10")
