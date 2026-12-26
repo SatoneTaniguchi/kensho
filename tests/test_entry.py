@@ -117,3 +117,15 @@ for _r in [("monthly-x-202612", "https://a/", "approved"), ("monthly-x-202701", 
 _db.execute("UPDATE campaigns SET status='skipped' WHERE entry_url=? AND status IN ('new','approved','failed') AND (id NOT LIKE 'monthly-%' OR id LIKE ?)", ("https://a/", "%-202612"))
 assert dict(_db.execute("select id,status from campaigns").fetchall()) == {"monthly-x-202612": "skipped", "monthly-x-202701": "approved", "c1": "skipped", "c2": "approved"}
 print("PASS12")
+
+# PASS13: 手数料・参加費無料などの記述では「購入」と誤判定しない / koubo の「審査員: 抽選」で作品募集と誤判定しない
+import entry as _e
+assert "手数料" not in _e.benign_fees_removed("インターネット接続に必要な通信料・手数料はお客様のご負担となります。")
+assert "手数料" not in _e.benign_fees_removed("ご応募の手数料はかかりません。")
+assert "有料" in _e.benign_fees_removed("有料会員限定のプレゼント")
+assert "クレジットカード" in _e.benign_fees_removed("クレジットカード番号を入力")
+import discover as _d
+_html = "<html><title>関西電気保安協会 ホアンくんクイズ</title><body><h1>関西電気保安協会 ホアンくんクイズ</h1>締切日\n2026年12月31日(木)\n正解者の中から抽選で10名さまにQUOカード千円分を進呈\n応募時の会員登録\n不要\n審査員\n抽選\n<a href='https://www.ksdh.or.jp/form/quiz/'>主催者サイト</a></body></html>"
+_c = _d.parse(_html, "https://koubo.jp/contest/399107")
+assert _c and not _c.get("contest") and _c["entry_url"].endswith("/form/quiz/"), _c
+print("PASS13")

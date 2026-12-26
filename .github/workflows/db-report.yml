@@ -21,10 +21,10 @@ jobs:
           for r in db.execute("SELECT status, COUNT(*) n FROM campaigns GROUP BY status ORDER BY n DESC"): print(r["status"], r["n"])
           print("== skipped/expired の理由上位 ==")
           for r in db.execute("SELECT status, substr(note,1,60) note, COUNT(*) n FROM campaigns WHERE status IN ('skipped','expired') GROUP BY 1,2 ORDER BY n DESC LIMIT 25"): print(r["status"], r["note"], r["n"])
-          print("== 最近のkoubo ID ==")
-          ids = ["428397","427189","425045","424223","422599","421609","421552","420659","417320","412006","410886","398443","399105","399334","399107","411531","405109"]
-          for i in ids:
-              r = db.execute("SELECT id,status,substr(note,1,50) note,substr(entry_url,1,60) u,deadline FROM campaigns WHERE id=?", (i,)).fetchone()
-              print(i, dict(r) if r else "未収録")
-          print("最大ID:", db.execute("SELECT MAX(CAST(id AS INTEGER)) FROM campaigns WHERE id GLOB '[0-9]*'").fetchone()[0])
+          print("== failed の理由上位 ==")
+          for r in db.execute("SELECT substr(note,1,70) note, COUNT(*) n FROM campaigns WHERE status='failed' GROUP BY 1 ORDER BY n DESC LIMIT 20"): print(r["n"], r["note"])
+          print("== failed 一覧(URL) ==")
+          for r in db.execute("SELECT id, substr(title,1,30) t, substr(entry_url,1,80) u, substr(note,1,40) n FROM campaigns WHERE status='failed' ORDER BY CAST(id AS INTEGER) DESC LIMIT 60"): print(r["id"], r["t"], r["u"], r["n"])
+          print("== skipped(理由なし)の例 ==")
+          for r in db.execute("SELECT id, substr(title,1,30) t, substr(entry_url,1,80) u FROM campaigns WHERE status='skipped' AND (note='' OR note IS NULL) AND deadline>='2026-12-26' ORDER BY CAST(id AS INTEGER) DESC LIMIT 25"): print(r["id"], r["t"], r["u"])
           PY

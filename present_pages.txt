@@ -38,3 +38,5 @@ https://www.sdh.or.jp/information/public_relations/howan_quiz/index.html
 https://www.kyushu-qdh.jp/quiz/
 https://www.ksdh.or.jp/form/quiz/
 https://www.prkcps.com/cookingsalt50th/
+# --- 2026-12-26 追加(東武グループ 読者プレゼント&アンケート: 号ごとに入れ替わる宿泊券など) ---
+https://www.tobu.co.jp/memot/present

@@ -24,7 +24,7 @@ RULES = [
     ("age", r"(age|年齢)"),
     ("x_account", r"(twitter|x.?アカウント|Xアカウント|ツイッター|SNS.*(ID|アカウント))"),
 ]
-ENTRY_REV = 12   # 入力・フォーム検出のコードを改良したら上げる(失敗分を1回だけ再挑戦する)
+ENTRY_REV = 13   # 入力・フォーム検出のコードを改良したら上げる(失敗分を1回だけ再挑戦する)
 CAPTCHA_SELECTORS = ["iframe[src*='recaptcha']", "iframe[src*='hcaptcha']", ".g-recaptcha", ".h-captcha", "[class*='captcha' i]"]
 class CaptchaNeeded(RuntimeError): pass
 class ManualNeeded(RuntimeError): pass
@@ -93,10 +93,18 @@ def form_host_ok(url, cfg):
     if u.scheme == "https" and h and base_domain(h) in SESSION_BASES: return True
     return host_ok(url, cfg)[0]
 
+def benign_fees_removed(text):
+    """「通信料・手数料はお客様負担」「参加費無料」など、購入ではない費用の記述を除いてから決済の語を探す。"""
+    t = re.sub(r"送料(無料|は?(当社|弊社|主催者|当方)(が)?負担|込み)", "", text)
+    t = re.sub(r"(通信|接続|パケット|インターネット)[^。\n]{0,25}(手数料|費用|料金)", "", t)
+    t = re.sub(r"(手数料|参加費|応募料|費用)(は|も)?(一切)?(かかりません|かかりませんので|不要|無料|いりません)", "", t)
+    t = re.sub(r"(参加費|応募)(は)?無料", "", t)
+    return t
+
 def check_blockers(page, cfg):
     ok, why = (form_host_ok(page.url, cfg), f"許可外ドメインへ移動: {urlparse(page.url).hostname}") if page.url.startswith("http") else (True, "")
     if not ok: return why
-    body0 = re.sub(r"送料(無料|は?(当社|弊社|主催者|当方)(が)?負担|込み)", "", page.inner_text("body"))
+    body0 = benign_fees_removed(page.inner_text("body"))
     for w in PAY_TERMS:
         if w in body0: return f"購入・決済・費用の可能性: {w}"
     if page.query_selector("input[type=password]"): return "ログインが必要(パスワード欄あり)"
@@ -416,7 +424,7 @@ def run(args):
     db.commit()
     # 失敗の再挑戦: 「入力欄が見つからない」などの技術的な失敗だけを、コードを改良した(ENTRY_REV を上げた)ときに1回だけやり直す。
     # (購入・ログイン・SNS・レシートなど、自動では取れないものは再試行しない)
-    RETRY_REASONS = ("入力欄", "個人情報の入力欄", "Page.goto", "NoneType", "AIの", "ElementHandle", "Timeout")
+    RETRY_REASONS = ("入力欄", "個人情報の入力欄", "Page.goto", "NoneType", "AIの", "ElementHandle", "Timeout", "許可リスト外", "購入・決済・費用の可能性: 手数料", "購入・決済・費用の可能性: 有料")
     for r_ in db.execute("SELECT id, note FROM campaigns WHERE status='failed'").fetchall():
         m = re.match(r"^\[再(?:r(\d+))?\]\s*", r_["note"] or ""); body = (r_["note"] or "")[m.end():] if m else (r_["note"] or "")
         done_rev = int(m.group(1) or 0) if m else -1

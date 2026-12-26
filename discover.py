@@ -56,7 +56,8 @@ def parse(html, url):
                              r"賞$|賞[\s　(（]|募集)", title)
     # koubo の詳細ページは全件に「作品規定」「募集内容」の見出しがあるため、見出しの有無ではなく中身で判定する
     rule = field(text, "作品規定")
-    contest_body = re.search(r"((作品|原稿)(を|の)?(応募|募集|提出)|審査員|選考方法|未発表|字数|文字以内|応募作品)", text) or \
+    text_c = re.sub(r"審査員\s*\n?\s*抽選", "", text)   # koubo の「審査員: 抽選」はプレゼント懸賞にも付く欄
+    contest_body = re.search(r"((作品|原稿)(を|の)?(応募|募集|提出)|審査員|選考方法|未発表|字数|文字以内|応募作品)", text_c) or \
                    re.search(r"(作品|原稿|サイズ|枚数|字数|データ形式|画素)", rule)
     present_word = re.search(r"(抽選で|名様|プレゼント|当たる|当選)", title + text)
     is_present = bool(present_word) and not contest_word and not contest_body
@@ -66,7 +67,7 @@ def parse(html, url):
     return dict(priority=pr, id=url.rsplit("/", 1)[1], koubo_url=url, title=title, entry_url=src, sponsor=sponsor,
                 deadline=deadline, no_signup=int(bool(signup and signup[1] == "不要")))
 
-RULES_VERSION = 2   # 判定ルールを変えたら上げる。以前「対象外」にした締切前の懸賞を新ルールで再判定する
+RULES_VERSION = 3   # 判定ルールを変えたら上げる。以前「対象外」にした締切前の懸賞を新ルールで再判定する
 
 def rescan(client, cfg, db, today):
     """以前のルールで見送った(作品募集扱い・許可外ドメイン)懸賞のうち、締切前のものを取り直して再判定する。"""
