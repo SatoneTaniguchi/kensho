@@ -108,3 +108,12 @@ for t in ("アンケートフォームに進む", "プレゼントに応募", "�
     assert _e11.ENTRY_LINK.search(t), t
 assert not _e11.ENTRY_LINK.search("会社概要"), "無関係リンクは対象外"
 print("PASS11")
+
+# PASS12: muse_done.txt の月別・重複回避(SQLの動作確認)
+import sqlite3 as _sq
+_db = _sq.connect(":memory:"); _db.execute("create table campaigns(id,entry_url,status,note)")
+for _r in [("monthly-x-202612", "https://a/", "approved"), ("monthly-x-202701", "https://a/", "approved"), ("c1", "https://a/", "approved"), ("c2", "https://b/", "approved")]:
+    _db.execute("insert into campaigns values(?,?,?,'')", _r)
+_db.execute("UPDATE campaigns SET status='skipped' WHERE entry_url=? AND status IN ('new','approved','failed') AND (id NOT LIKE 'monthly-%' OR id LIKE ?)", ("https://a/", "%-202612"))
+assert dict(_db.execute("select id,status from campaigns").fetchall()) == {"monthly-x-202612": "skipped", "monthly-x-202701": "approved", "c1": "skipped", "c2": "approved"}
+print("PASS12")

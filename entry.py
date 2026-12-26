@@ -24,7 +24,7 @@ RULES = [
     ("age", r"(age|年齢)"),
     ("x_account", r"(twitter|x.?アカウント|Xアカウント|ツイッター|SNS.*(ID|アカウント))"),
 ]
-ENTRY_REV = 11   # 入力・フォーム検出のコードを改良したら上げる(失敗分を1回だけ再挑戦する)
+ENTRY_REV = 12   # 入力・フォーム検出のコードを改良したら上げる(失敗分を1回だけ再挑戦する)
 CAPTCHA_SELECTORS = ["iframe[src*='recaptcha']", "iframe[src*='hcaptcha']", ".g-recaptcha", ".h-captcha", "[class*='captcha' i]"]
 class CaptchaNeeded(RuntimeError): pass
 class ManualNeeded(RuntimeError): pass
@@ -428,6 +428,13 @@ def run(args):
     try:
         for u in [l.strip() for l in open("manual_done.txt", encoding="utf-8") if l.strip() and not l.startswith("#")]:
             db.execute("UPDATE campaigns SET status='entered', note='手動で送信(CAPTCHA)' WHERE entry_url=? AND status!='entered'", (u,))
+    except FileNotFoundError: pass
+    # Muse が応募済みの公式ページ(muse_done.txt)。毎月更新のページ(id が monthly- で始まる)はその月の分だけ見送る
+    try:
+        for l in [l.strip() for l in open("muse_done.txt", encoding="utf-8") if l.strip() and not l.startswith("#")]:
+            ym, _, u = l.partition("|")
+            db.execute("UPDATE campaigns SET status='skipped', note='Museが応募済み(共有ログ)のため見送り' WHERE entry_url=? AND status IN ('new','approved','failed') "
+                       "AND (id NOT LIKE 'monthly-%' OR id LIKE ?)", (u, f"%-{ym}"))
     except FileNotFoundError: pass
     if cfg.get("auto_approve"): db.execute("UPDATE campaigns SET status='approved' WHERE status='new'"); db.commit()
     done_today = db.execute("SELECT COUNT(*) FROM campaigns WHERE status IN ('entered','entered?') "
