@@ -1,8 +1,8 @@
 name: kensho-daily
 on:
   schedule:
-    - cron: "47 23 * * *"   # 毎日 8:47 JST(混雑する毎時0分を避ける)
-    - cron: "47 11 * * *"   # 毎日 20:47 JST(1日の上限30件は共通)
+    - cron: "0 0 * * *"    # 毎日 9:00 JST(GitHub側の混雑で数十分遅れることあり)
+    - cron: "0 12 * * *"   # 毎日 21:00 JST(1日の上限30件は共通)
   workflow_dispatch: {}
 permissions:
   contents: write
