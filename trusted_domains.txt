@@ -139,3 +139,8 @@ ibaraki-shokusai.net
 eat-and.jp
 qubo.jp
 co-trip.jp
+
+# 雑誌系(ログイン不要の読者プレゼント・アンケート。Museの共有メモ 2026-12-25 を参考)
+shinyusha.co.jp
+bunshun.jp
+nikkeibp.co.jp

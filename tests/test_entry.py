@@ -81,3 +81,10 @@ import entry as _e7
 assert _e7.not_automatable("応募フォームでメールアドレスを登録後、届いたメールに記載のURLから必要事項を入力し"), "mail-url"
 assert _e7.form_host_ok("https://i-moni.jp/enquete/1/", {}), "i-moni"
 print("PASS7")
+
+# PASS8: 雑誌系フォームの許可と「購読者限定」の見送り
+import entry as _e8
+assert _e8.form_host_ok("https://from.shinyusha.co.jp/n/form/zrpb/x", {}), "shinyusha form"
+assert _e8.not_automatable("「週刊文春WOMAN」をご購読いただいた方へ、アンケートを実施しております"), "購読者限定"
+assert not _e8.not_automatable("アンケートにお答えいただいた方の中から抽選でプレゼント"), "通常アンケートは対象"
+print("PASS8")
