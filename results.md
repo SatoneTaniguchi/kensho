@@ -115,10 +115,12 @@
 
 </details>
 
-## ❌ 失敗(127件)
+## ❌ 失敗(129件)
 
 | 更新 | 懸賞 | 締切 | 結果・理由 | 応募先 |
 |---|---|---|---|---|
+| 2026-12-27 18:18 | [カミカゼ賞　2027春](https://koubo.jp/contest/424385) | 2027-04-30 | [再r13] 入力欄を十分に特定できず見送り(0項目) [フォーム0個/入力欄0/iframe0] https://inquiry.futabasha.co.jp/action_post/kamikaze2027/about 候補リンク:[ | [開く](https://inquiry.futabasha.co.jp/action_post/kamikaze2027/about) |
+| 2026-12-27 18:18 | [ドッチの情熱価格セットがほしい!? 選べるプレゼントキャンペーン](https://koubo.jp/contest/428397) | 2026-12-31 | 入力欄を十分に特定できず見送り(0項目) [フォーム1個/入力欄0/iframe1] https://www.donki.com/qr/PB/newspaper/01/ 候補リンク:[['ご応募はこちら', 'https://webform | [開く](https://www.donki.com/qr/PB/newspaper/01/#388) |
 | 2026-12-27 04:17 | [暮らしアップデートキャンペーン](https://koubo.jp/contest/430323) | 2027-03-23 | [再r13] 入力欄を十分に特定できず見送り(0項目) [フォーム0個/入力欄0/iframe1] https://cloud.mail.am.sumitomolife.co.jp/campaign-line 候補リンク:[['応募する', | [開く](https://cloud.mail.am.sumitomolife.co.jp/campaign-line#667) |
 | 2026-12-27 04:17 | [Sign Expression Award 2027](https://koubo.jp/contest/396496) | 2027-03-20 | [再r13] 入力欄を十分に特定できず見送り(0項目) [フォーム0個/入力欄0/iframe0] https://www.daikan.ne.jp/seaward/ 候補リンク:[['応募要項', 'https://www.daikan. | [開く](https://www.daikan.ne.jp/seaward/) |
 | 2026-12-27 04:16 | [第2回　KADOKAWA WORLD MANGA CONTEST](https://koubo.jp/contest/374683) | 2027-02-28 | [再r13] 入力欄を十分に特定できず見送り(0項目) [フォーム1個/入力欄0/iframe2] https://group.kadokawa.co.jp/information/promotional_topics/article-15 | [開く](https://group.kadokawa.co.jp/information/promotional_topics/article-15616.html) |
@@ -247,11 +249,9 @@
 | 2026-12-17 17:50 | [１２月度プレゼントキャンペーン](https://koubo.jp/contest/420380) | 2026-12-31 | [再] 未入力の必須項目あり(自動では埋められない): [' Your answer', ' Your answer', ' Your answer'] | [開く](https://chugokucgc.co.jp/2026/12/01/%ef%bc%91%ef%bc%92%e6%9c%88%e5%ba%a6%e3%83%97%e3%83%ac%e3%82%bc%e3%83%b3%e3%83%88%e3%82%ad%e3%83%a3%e3%83%b3%e3%83%9a%e3%83%bc%e3%83%b3/#510) |
 | 2026-12-17 17:31 | [ルル75周年 かぜのマストアイテム プレゼントキャンペーン](https://koubo.jp/contest/421530) | 2026-12-23 | [再] 送信時のエラー表示: 3.お名前を入力してください。 Required | [開く](https://www.daiichisankyo-hc.co.jp/site_lulu/lulu-a/75th/#418) |
 
-## ⏳ 応募待ち(1件)
+## ⏳ 応募待ち(0件)
 
-| 更新 | 懸賞 | 締切 | 結果・理由 | 応募先 |
-|---|---|---|---|---|
-| 2026-12-26 10:22 | [カミカゼ賞　2027春](https://koubo.jp/contest/424385) | 2027-04-30 | 再挑戦 | [開く](https://inquiry.futabasha.co.jp/action_post/kamikaze2027/about) |
+なし
 
 ## 🔎 許可リスト外で見送った応募先
 
@@ -285,7 +285,6 @@
 | croissant.buzz | 1 | 2026年末2027年始何みる？キャンペーン |
 | s3jumaru.jp | 1 | 食の3重丸　試食モニター『蜂の恵』 |
 | saikyooh-election.gakken.jp | 1 | 最強王図鑑キャラクター総選挙 |
-| www.donki.com | 1 | ドッチの情熱価格セットがほしい!? 選べるプレゼントキャンペーン |
 | utage-system.com | 1 | Luluconteプレゼントキャンペーン |
 | nagasaki-iju.jp | 1 | #長崎の宝物フォトキャンペーン |
 | hugkum.sho.jp | 1 | HugKum年末年始ハッピープレゼントキャンペーン |
@@ -299,7 +298,8 @@
 | brochure.mamari.jp | 1 | プレママ・ママ・パパ限定　豪華商品プレゼントキャンペーン |
 | www.kawagoe.com | 1 | 小江戸川越七福神オリジナル手ぬぐい(30名様) (小江戸川越七福神霊場会) |
 | www.web.tokyochuo.net | 1 | 日本橋美人商品やクッキー、羊羹、フライパン、枕など(合計17名様) (東京中央ネ |
+| mailmagazine.agripark.tokyo | 2 | 東京産イチゴ(10名様) (JA東京アグリパーク) |
 
 ## 集計
 
-approved: 1 / captcha: 38 / entered: 32 / entered?: 6 / expired: 4979 / failed: 127 / skipped: 2161
+captcha: 38 / entered: 32 / entered?: 6 / expired: 5224 / failed: 129 / skipped: 2165
