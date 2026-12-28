@@ -259,6 +259,7 @@
 
 | ドメイン | 件数 | 懸賞の例 |
 |---|---|---|
+| sko-2026hashtag.campaign-miyazaki.com | 1 | ソボカタムキオオクエ Instagramハッシュタグキャンペーン |
 | www.kikkoman.com | 1 | おいしい記憶クイズキャンペーン |
 | x.com | 127 | 年間搭乗者1,000万人達成記念キャンペーン |
 | www.instagram.com | 74 | どっちが欲しい？⁠ モニターキャンペーン |
@@ -298,8 +299,7 @@
 | brochure.mamari.jp | 1 | プレママ・ママ・パパ限定　豪華商品プレゼントキャンペーン |
 | www.kawagoe.com | 1 | 小江戸川越七福神オリジナル手ぬぐい(30名様) (小江戸川越七福神霊場会) |
 | www.web.tokyochuo.net | 1 | 日本橋美人商品やクッキー、羊羹、フライパン、枕など(合計17名様) (東京中央ネ |
-| mailmagazine.agripark.tokyo | 2 | 東京産イチゴ(10名様) (JA東京アグリパーク) |
 
 ## 集計
 
-captcha: 38 / entered: 32 / entered?: 6 / expired: 5451 / failed: 129 / skipped: 2188
+captcha: 38 / entered: 32 / entered?: 6 / expired: 5690 / failed: 129 / skipped: 2204
