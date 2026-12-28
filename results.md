@@ -119,8 +119,8 @@
 
 | 更新 | 懸賞 | 締切 | 結果・理由 | 応募先 |
 |---|---|---|---|---|
+| 2026-12-28 04:21 | [ドッチの情熱価格セットがほしい!? 選べるプレゼントキャンペーン](https://koubo.jp/contest/428397) | 2026-12-31 | [再r13] 入力欄を十分に特定できず見送り(0項目) [フォーム1個/入力欄0/iframe1] https://www.donki.com/qr/PB/newspaper/01/ 候補リンク:[['ご応募はこちら', 'https:// | [開く](https://www.donki.com/qr/PB/newspaper/01/#388) |
 | 2026-12-27 18:18 | [カミカゼ賞　2027春](https://koubo.jp/contest/424385) | 2027-04-30 | [再r13] 入力欄を十分に特定できず見送り(0項目) [フォーム0個/入力欄0/iframe0] https://inquiry.futabasha.co.jp/action_post/kamikaze2027/about 候補リンク:[ | [開く](https://inquiry.futabasha.co.jp/action_post/kamikaze2027/about) |
-| 2026-12-27 18:18 | [ドッチの情熱価格セットがほしい!? 選べるプレゼントキャンペーン](https://koubo.jp/contest/428397) | 2026-12-31 | 入力欄を十分に特定できず見送り(0項目) [フォーム1個/入力欄0/iframe1] https://www.donki.com/qr/PB/newspaper/01/ 候補リンク:[['ご応募はこちら', 'https://webform | [開く](https://www.donki.com/qr/PB/newspaper/01/#388) |
 | 2026-12-27 04:17 | [暮らしアップデートキャンペーン](https://koubo.jp/contest/430323) | 2027-03-23 | [再r13] 入力欄を十分に特定できず見送り(0項目) [フォーム0個/入力欄0/iframe1] https://cloud.mail.am.sumitomolife.co.jp/campaign-line 候補リンク:[['応募する', | [開く](https://cloud.mail.am.sumitomolife.co.jp/campaign-line#667) |
 | 2026-12-27 04:17 | [Sign Expression Award 2027](https://koubo.jp/contest/396496) | 2027-03-20 | [再r13] 入力欄を十分に特定できず見送り(0項目) [フォーム0個/入力欄0/iframe0] https://www.daikan.ne.jp/seaward/ 候補リンク:[['応募要項', 'https://www.daikan. | [開く](https://www.daikan.ne.jp/seaward/) |
 | 2026-12-27 04:16 | [第2回　KADOKAWA WORLD MANGA CONTEST](https://koubo.jp/contest/374683) | 2027-02-28 | [再r13] 入力欄を十分に特定できず見送り(0項目) [フォーム1個/入力欄0/iframe2] https://group.kadokawa.co.jp/information/promotional_topics/article-15 | [開く](https://group.kadokawa.co.jp/information/promotional_topics/article-15616.html) |
@@ -302,4 +302,4 @@
 
 ## 集計
 
-captcha: 38 / entered: 32 / entered?: 6 / expired: 5224 / failed: 129 / skipped: 2165
+captcha: 38 / entered: 32 / entered?: 6 / expired: 5451 / failed: 129 / skipped: 2188
