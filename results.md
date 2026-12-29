@@ -302,4 +302,4 @@
 
 ## 集計
 
-captcha: 38 / entered: 32 / entered?: 6 / expired: 5690 / failed: 129 / skipped: 2204
+captcha: 38 / entered: 32 / entered?: 6 / expired: 5919 / failed: 129 / skipped: 2225
