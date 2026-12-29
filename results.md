@@ -259,6 +259,7 @@
 
 | ドメイン | 件数 | 懸賞の例 |
 |---|---|---|
+| camnet.jp | 1 | 三朝ロイヤルホテル[鳥取県]宿泊券他(合計43名様) (月刊CAMNET) |
 | sko-2026hashtag.campaign-miyazaki.com | 1 | ソボカタムキオオクエ Instagramハッシュタグキャンペーン |
 | www.kikkoman.com | 1 | おいしい記憶クイズキャンペーン |
 | x.com | 127 | 年間搭乗者1,000万人達成記念キャンペーン |
@@ -298,8 +299,7 @@
 | www.cinemasunrise.com | 1 | 第4回 ひたち映画祭 |
 | brochure.mamari.jp | 1 | プレママ・ママ・パパ限定　豪華商品プレゼントキャンペーン |
 | www.kawagoe.com | 1 | 小江戸川越七福神オリジナル手ぬぐい(30名様) (小江戸川越七福神霊場会) |
-| www.web.tokyochuo.net | 1 | 日本橋美人商品やクッキー、羊羹、フライパン、枕など(合計17名様) (東京中央ネ |
 
 ## 集計
 
-captcha: 38 / entered: 32 / entered?: 6 / expired: 5919 / failed: 129 / skipped: 2225
+captcha: 38 / entered: 32 / entered?: 6 / expired: 6162 / failed: 129 / skipped: 2235
