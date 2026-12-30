@@ -115,10 +115,11 @@
 
 </details>
 
-## ❌ 失敗(129件)
+## ❌ 失敗(130件)
 
 | 更新 | 懸賞 | 締切 | 結果・理由 | 応募先 |
 |---|---|---|---|---|
+| 2026-12-30 04:35 | [「イトウのタルト」20周年  クイズキャンペーン](https://koubo.jp/contest/346081) | 2026-12-31 | Page.goto: Timeout 45000ms exceeded. Call log:   - navigating to "https://www.mr-ito.jp/taruto-20thlp/", waiting until " | [開く](https://www.mr-ito.jp/taruto-20thlp/) |
 | 2026-12-28 04:21 | [ドッチの情熱価格セットがほしい!? 選べるプレゼントキャンペーン](https://koubo.jp/contest/428397) | 2026-12-31 | [再r13] 入力欄を十分に特定できず見送り(0項目) [フォーム1個/入力欄0/iframe1] https://www.donki.com/qr/PB/newspaper/01/ 候補リンク:[['ご応募はこちら', 'https:// | [開く](https://www.donki.com/qr/PB/newspaper/01/#388) |
 | 2026-12-27 18:18 | [カミカゼ賞　2027春](https://koubo.jp/contest/424385) | 2027-04-30 | [再r13] 入力欄を十分に特定できず見送り(0項目) [フォーム0個/入力欄0/iframe0] https://inquiry.futabasha.co.jp/action_post/kamikaze2027/about 候補リンク:[ | [開く](https://inquiry.futabasha.co.jp/action_post/kamikaze2027/about) |
 | 2026-12-27 04:17 | [暮らしアップデートキャンペーン](https://koubo.jp/contest/430323) | 2027-03-23 | [再r13] 入力欄を十分に特定できず見送り(0項目) [フォーム0個/入力欄0/iframe1] https://cloud.mail.am.sumitomolife.co.jp/campaign-line 候補リンク:[['応募する', | [開く](https://cloud.mail.am.sumitomolife.co.jp/campaign-line#667) |
@@ -302,4 +303,4 @@
 
 ## 集計
 
-captcha: 38 / entered: 32 / entered?: 6 / expired: 6162 / failed: 129 / skipped: 2235
+captcha: 38 / entered: 32 / entered?: 6 / expired: 6393 / failed: 130 / skipped: 2254
