@@ -2,10 +2,11 @@
 
 失敗・未確認のものは、URLから手動で応募できます。
 
-## 🧩 Claudeと仕上げる(reCAPTCHA・アンケート・クイズあり。Claude がChromeで入力、確認と送信はご自身で)(38件)
+## 🧩 Claudeと仕上げる(reCAPTCHA・アンケート・クイズあり。Claude がChromeで入力、確認と送信はご自身で)(39件)
 
 | 更新 | 懸賞 | 締切 | 結果・理由 | 応募先 |
 |---|---|---|---|---|
+| 2026-12-31 20:05 | [1月のプレゼントクイズ](https://jakikuchi.jp/category/break-time/present-quiz) |  | 送信前チェックで不一致のため未送信: Claudeが仕上げ ['郵便番号欄の値が違う( addr 住所 ※ 〒)'] | [開く](https://jakikuchi.jp/195285.html) |
 | 2026-12-27 04:02 | [JAしまね　12月は「島根県産原木乾椎茸こうこ」が当たる！](https://koubo.jp/contest/411809) | 2026-12-23 | 送信前チェックで不一致のため未送信: Claudeが仕上げ ['住所欄に番地がない(市区町村 field_5)'] | [開く](https://ja-shimane.jp/archives/6924/) |
 | 2026-12-26 10:02 | [フリーペーパー「hug」 / ＪＡグループ熊本(12月)](https://www.ja-kumamoto.or.jp/freepaper/) |  | 見えないreCAPTCHA(チェック不要): Chromeで仕上げ | [開く](https://www.ja-kumamoto.or.jp/freepaper/) |
 | 2026-12-25 18:19 | [冬の味覚の王者「越前がに」](https://koubo.jp/contest/431311) | 2027-01-23 | reCAPTCHAなどの確認あり: 手動で仕上げ | [開く](https://plus.chunichi.co.jp/present/article/73/25982/) |
@@ -260,11 +261,11 @@
 
 | ドメイン | 件数 | 懸賞の例 |
 |---|---|---|
+| www.instagram.com | 75 | 函館のご当地グルメプレゼントキャンペーン |
 | camnet.jp | 1 | 三朝ロイヤルホテル[鳥取県]宿泊券他(合計43名様) (月刊CAMNET) |
 | sko-2026hashtag.campaign-miyazaki.com | 1 | ソボカタムキオオクエ Instagramハッシュタグキャンペーン |
 | www.kikkoman.com | 1 | おいしい記憶クイズキャンペーン |
 | x.com | 127 | 年間搭乗者1,000万人達成記念キャンペーン |
-| www.instagram.com | 74 | どっちが欲しい？⁠ モニターキャンペーン |
 | genki-mama.com | 1 | 元気ママ応援プロジェクト【抽選で3名様にプレゼント】「IN MIST Kids  |
 | www.orangepage.net | 1 | 鈴木靴下 NUKATOシリーズ「しっとり包まれるインナー 長袖」を進呈！【メンバ |
 | www.toynes.jp | 1 | おもちゃカレンダー2027(50名様) (おもちゃ情報net) |
@@ -303,4 +304,4 @@
 
 ## 集計
 
-captcha: 38 / entered: 32 / entered?: 6 / expired: 6878 / failed: 130 / skipped: 2270
+captcha: 39 / entered: 32 / entered?: 6 / expired: 7114 / failed: 130 / skipped: 2284
