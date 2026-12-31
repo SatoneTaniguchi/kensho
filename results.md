@@ -303,4 +303,4 @@
 
 ## 集計
 
-captcha: 38 / entered: 32 / entered?: 6 / expired: 6637 / failed: 130 / skipped: 2260
+captcha: 38 / entered: 32 / entered?: 6 / expired: 6878 / failed: 130 / skipped: 2270
