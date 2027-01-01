@@ -2,10 +2,11 @@
 
 失敗・未確認のものは、URLから手動で応募できます。
 
-## 🧩 Claudeと仕上げる(reCAPTCHA・アンケート・クイズあり。Claude がChromeで入力、確認と送信はご自身で)(39件)
+## 🧩 Claudeと仕上げる(reCAPTCHA・アンケート・クイズあり。Claude がChromeで入力、確認と送信はご自身で)(40件)
 
 | 更新 | 懸賞 | 締切 | 結果・理由 | 応募先 |
 |---|---|---|---|---|
+| 2027-01-01 05:13 | [今月のプレゼント - 株式会社岩崎書店 この1冊が未来をつくる(01月)](https://www.iwasakishoten.co.jp/news/nc2010.html) |  | 見えないreCAPTCHA(チェック不要): Chromeで仕上げ | [開く](https://www.iwasakishoten.co.jp/news/nc2010.html) |
 | 2026-12-31 20:05 | [1月のプレゼントクイズ](https://jakikuchi.jp/category/break-time/present-quiz) |  | 送信前チェックで不一致のため未送信: Claudeが仕上げ ['郵便番号欄の値が違う( addr 住所 ※ 〒)'] | [開く](https://jakikuchi.jp/195285.html) |
 | 2026-12-27 04:02 | [JAしまね　12月は「島根県産原木乾椎茸こうこ」が当たる！](https://koubo.jp/contest/411809) | 2026-12-23 | 送信前チェックで不一致のため未送信: Claudeが仕上げ ['住所欄に番地がない(市区町村 field_5)'] | [開く](https://ja-shimane.jp/archives/6924/) |
 | 2026-12-26 10:02 | [フリーペーパー「hug」 / ＪＡグループ熊本(12月)](https://www.ja-kumamoto.or.jp/freepaper/) |  | 見えないreCAPTCHA(チェック不要): Chromeで仕上げ | [開く](https://www.ja-kumamoto.or.jp/freepaper/) |
@@ -46,10 +47,19 @@
 | 2026-12-17 17:00 | [モニター募集](https://www.biteki.com/present/) |  | reCAPTCHAなどの確認あり: 手動で仕上げ | [開く](https://www.biteki.com/present/11626/) |
 | 2026-12-17 16:57 | [めんつゆ選びで重視するのは「味」67.1％「値段」62.5%｜LDK読者1,04](https://360life.shinyusha.co.jp/) |  | reCAPTCHAなどの確認あり: 手動で仕上げ | [開く](https://360life.shinyusha.co.jp/articles/-/57117) |
 
-## ✅ 応募済み(32件)
+## ✅ 応募済み(41件)
 
 | 更新 | 懸賞 | 締切 | 結果・理由 | 応募先 |
 |---|---|---|---|---|
+| 2027-01-01 05:04 | [ユンケルクイズチャレンジ クイズに答えてユンケルオリジナルデザインQUOカードP](https://www.yunker.jp/quiz_cp/) |  | 手動で送信(CAPTCHA) | [開く](https://www.yunker.jp/quiz_cp/) |
+| 2027-01-01 05:04 | [コメルくんの挑戦状 - JA堺市（堺市農業協同組合）(01月)](https://www.ja-sakai.or.jp/tanken/present/) |  | 手動で送信(CAPTCHA) | [開く](https://www.ja-sakai.or.jp/tanken/present/) |
+| 2027-01-01 05:02 | [クイズ＆プレゼント / FARM STATION FUKUOKA(01月)](https://www.fs-fukuoka.com/enjoy/present) |  | 手動で送信(CAPTCHA) | [開く](https://www.fs-fukuoka.com/enjoy/present) |
+| 2027-01-01 05:02 | [あなたのとっておき、「推し」信州産を教えてください！(01月)](https://oishii.iijan.or.jp/present/) |  | 手動で送信(CAPTCHA) | [開く](https://oishii.iijan.or.jp/present/) |
+| 2027-01-01 05:02 | [毎月のプレゼント－キャンペーン・プレゼント / マーガリン・チーズ・ホットケーキ](https://www.marinfood.co.jp/campaign/monthly/) |  | 手動で送信(CAPTCHA) | [開く](https://www.marinfood.co.jp/campaign/monthly/) |
+| 2027-01-01 05:02 | [今月のプレゼント｜おいしい山形ホームページ(01月)](https://www.yamagata.nmai.org/present.html) |  | 手動で送信(CAPTCHA) | [開く](https://www.yamagata.nmai.org/present.html) |
+| 2027-01-01 05:02 | [今月のクイズ / 図書カードNEXT(01月)](https://www.toshocard.com/booktopics/quiz/) |  | 手動で送信(CAPTCHA) | [開く](https://www.toshocard.com/booktopics/quiz/) |
+| 2027-01-01 05:02 | [【12月】アンケートで万歩計®プレゼント!!(01月)](https://www.yamasa-tokei.co.jp/top_category/present.html) |  | 手動で送信(CAPTCHA) | [開く](https://www.yamasa-tokei.co.jp/top_category/present.html) |
+| 2027-01-01 05:02 | [今月のプレゼント / ナカバヤシ株式会社：アルバム・製本・シュレッダー・情報整理](https://www.nakabayashi.co.jp/product/present/) |  | 手動で送信(CAPTCHA) | [開く](https://www.nakabayashi.co.jp/product/present/) |
 | 2026-12-27 03:46 | [カタラーナ4個入り1箱(300名様) (マリンフード)](https://lucky.jp/rdou.php?oid=5168) |  | 手動で送信(CAPTCHA) | [開く](https://www.marinfood.co.jp/campaign/monthly/) |
 | 2026-12-26 10:13 | [すき焼のたれ＆しゃぶしゃぶ プレゼントキャンペーン](https://koubo.jp/contest/414648) | 2026-12-31 | 手動で送信(CAPTCHA) | [開く](https://www.moranbong.co.jp/knowenjoy/detail/12083.html) |
 | 2026-12-26 09:57 | [お菓子クイズキャンペーン](https://koubo.jp/contest/380492) | 2027-01-15 | 手動で送信(CAPTCHA) | [開く](https://www.okashi-navi.com/quiz2026/) |
@@ -304,4 +314,4 @@
 
 ## 集計
 
-captcha: 39 / entered: 32 / entered?: 6 / expired: 7114 / failed: 130 / skipped: 2284
+captcha: 40 / entered: 41 / entered?: 6 / expired: 7351 / failed: 130 / skipped: 2300
