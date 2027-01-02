@@ -314,4 +314,4 @@
 
 ## 集計
 
-captcha: 40 / entered: 41 / entered?: 6 / expired: 7590 / failed: 130 / skipped: 2311
+captcha: 40 / entered: 41 / entered?: 6 / expired: 7837 / failed: 130 / skipped: 2314
